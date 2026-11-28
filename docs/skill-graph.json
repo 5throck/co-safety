@@ -1445,7 +1445,7 @@
       "name": "script-lifecycle-manager",
       "scope": "root",
       "capability": "script-lifecycle-manager",
-      "content_hash": "219618bff7c66983",
+      "content_hash": "a1d0eae508b32218",
       "version": "1.2.3",
       "mirrors": [
         "skills/script-lifecycle-manager/SKILL.md",
@@ -1512,7 +1512,7 @@
       "name": "skill-lifecycle-manager",
       "scope": "root",
       "capability": "skill-lifecycle-manager",
-      "content_hash": "0cadfa104f83e706",
+      "content_hash": "0d3c898ea44cd598",
       "version": "1.5.2",
       "mirrors": [
         "skills/skill-lifecycle-manager/SKILL.md",
@@ -1566,8 +1566,8 @@
       "name": "sync",
       "scope": "root",
       "capability": "sync",
-      "content_hash": "80a9c66a71aac4f1",
-      "version": "1.10.0",
+      "content_hash": "f6ea2e3d62847cd0",
+      "version": "1.11.0",
       "mirrors": [
         "skills/sync/SKILL.md",
         ".claude/skills/sync/SKILL.md",

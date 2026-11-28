@@ -66,6 +66,28 @@ co-safety/
 └── .agents/              # Antigravity settings, skills
 ```
 
+## File Organization Policy
+<!-- VARIANT-INJECT: file-organization -->
+
+```
+co-safety/
+├── agents/              # Role-based agent definitions (flat core: pm/SGM/SWM, _shared/, domains/)
+├── skills/              # Reusable workflow skills (SSOT for all platforms)
+├── workflows/           # Per-domain workflow schema.yaml + README.md pairs
+├── evidence-models/     # JSON schemas for evidence records
+├── regulations/         # Regulatory reference data (KR/*.yaml — KR country profile; international/ is jurisdiction-neutral)
+├── industry-profiles/   # Industry-specific profile configs (26 profiles)
+├── policies/            # CSO-approved governance policy documents
+├── docs/countries/      # KR.md — active country profile (see docs/countries/KR.md, common/docs/country-profiles.md)
+├── docs/                # context.md (SSOT) + co-safety.context.md (this file)
+├── scripts/              # Automation scripts (TypeScript via bun)
+├── memory/               # Session logs (MEMORY.md index + daily logs)
+├── mcp/                  # Project-local MCP server implementations
+├── .claude/              # Claude Code settings, commands, skills
+├── .gemini/              # Gemini CLI settings, commands, skills
+└── .agents/              # Antigravity settings, skills
+```
+<!-- END VARIANT-INJECT -->
 ## Domain Rules
 
 ### Regulatory Framework
