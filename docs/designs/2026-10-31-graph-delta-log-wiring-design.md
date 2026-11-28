@@ -1,6 +1,6 @@
 # Design: wire graph-delta-log.ts into the project sync pipeline (T-20261030-007)
 
-- **Status**: approved (per PM mandate; ticket T-20261030-007)
+- **Status**: superseded (registry SSOT 2026-11-29; successor-of-record T-20261119-003; capability follow-up U-20261129-005). Lifecycle: approved 2026-10-31 (per PM mandate; ticket T-20261030-007) → implemented 2026-10-31 as step 4.64 (PR #226, commit c638920) → project-local wiring evicted 2026-11-19 by the template 0.30.0 adopt-template adjudication T-20261119-003 (core-script standardization: variant content inside the delivered `scripts/dev-sync.ts` is not a sustainable L3 state). The §"Wiring spec (D1)" placement remains technically valid; a compliant re-delivery needs an upstream template step or a variant-owned hook script (pluggable hook per variant.json script_manifest), tracked in U-20261129-005.
 - **Date**: 2026-10-31
 - **Source**: governance ticket T-20261030-007 — `scripts/graph-delta-log.ts` v1.1.0 is standalone: no invocation anywhere in this project's `scripts/dev-sync.ts`, so `docs/graph-deltas/` has never received a record (empty by design-absence, not by quiescence). Consequence: native M2/M4 Graph Delta Log verification of the cycle-1 evidence-plane pair (DEC-20261030-01 follow-up condition) is structurally unreachable.
 - **ADR of record**: docs/adr/0084-actor-model-evidence-backporting-graph-delta-log.md Decision 7 (workspace root)
