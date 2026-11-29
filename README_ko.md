@@ -1,4 +1,6 @@
 ---
+sync_version: 1
+translated_from_hash: e143da0a885f264f4262f20fa0cc026d83cf137bd735b789dbfe0f51ce694420
 lang: ko
 lang_reason: source-material
 ---
@@ -194,9 +196,9 @@ Claude Code 또는 Gemini CLI에서 프로젝트 디렉토리를 엽니다. `.mc
 ### Rule-Based 스킬 (실행 가능 TypeScript)
 
 ```bash
-bun skills/domains/industry/gmp/qrm/fmea-scoring.ts                        # FMEA 위해 평가
-bun skills/domains/functional/msds/ghs-classifier/ghs-classifier.ts          # GHS 위해 분류
-bun skills/domains/industry/ehsconst/fall-hazard-assessor/fall-hazard-assessor.ts  # 추락 위해 평가
+bun skills/gmp-qrm/fmea-scoring.ts                # FMEA 위해 평가 (GMP QRM)
+bun skills/ghs-classifier/ghs-classifier.ts       # GHS 위해 분류
+bun skills/fall-hazard-assessor/fall-hazard-assessor.ts  # 추락 위해 평가 (건설)
 ```
 
 ### 테스트 스위트
@@ -217,12 +219,13 @@ bun scripts/dev-sync.ts "feat: 변경 내용 설명"
 ## 폴더 구조
 
 ```
-agents/domains/functional/     ← PSM, MSDS, Training, contractor-safety, occupational-health 에이전트
-agents/domains/industry/       ← GxP (GMP/GDP/GLP/GCP/GVP), ehsconst, ehschem, gasterm, powergen, meddevice 에이전트
+agents/domains/functional/     ← PSM, MSDS, Training 에이전트
+agents/domains/industry/       ← GxP (GMP/GDP/GLP/GCP/GVP), ehsconst, ehschem, gasterm, powergen, meddevice 에이전트 (22개 산업 도메인)
 workflows/domains/functional/  ← 산업 무관 워크플로우
 workflows/domains/industry/    ← 산업 특화 워크플로우
 evidence-models/domains/       ← JSON 스키마 (functional/ + industry/)
-skills/domains/                ← SKILL.md + 실행 가능 .ts 스킬
+skills/                        ← SKILL.md 스킬 (도메인 46 + 워크플로우 10) + 실행 가능 .ts 플래너
+scripts/co-safety/             ← 변형 스크립트 (safety-audit, 도메인 스캐폴딩, 시나리오 테스트)
 workflows/emergency/           ← 9개 공통 비상 대응 시나리오
 workflows/daily/               ← 6개 일일 EHS 워크플로우 (daily/manufacturing/ 하위)
 workflows/compliance/          ← 구조화된 컴플라이언스 체크리스트 예약 공간 (아직 미작성)
@@ -236,6 +239,48 @@ regulations/international/     ← ICH, OECD, GHS
 
 약사법, 산업안전보건법 (OSHA-KR), 중대재해처벌법 (SAPA), K-REACH, GHS Rev 9, ICH E6(R3)/E2 series, OECD GLP (MAD), PIC/S GDP, 건설기술진혁법, 고압가스법, 전기사업법, 화학물질관리법, 대기/수질환경보전법, 의료기기법.
 
+## 에이전트 팀과 스킬
+
+매트릭스 구조에 따라 조직된 45개 에이전트 명단(`AGENTS.md` 및 `variant.json` 참조): PM 오케스트레이션, 기능 도메인 에이전트(PSM, MSDS, Training), 22개 산업 도메인 에이전트(GxP + EHS/중공업 + 첨단 제조/인프라), 플랫폼 에이전트(아키텍처, QA, DevOps, 보안, i18n, 공공 데이터).
+
+스킬 목록(자동 생성 인덱스: [`skills/SKILLS.md`](skills/SKILLS.md)):
+
+- **도메인 스킬 46개** — 위해 시나리오별 플래너/분석기 (예: `arc-flash-analyzer`, `gas-dispersion-analyzer`, `ess-fire-risk-assessor`, `sae-causality-assessor`, `gmp-qrm`, `psm-loto`, `tar-planning`)
+- **워크플로우 스킬 10개** — permit-to-work, risk-assessment, hazop-analysis, emergency-response, root-cause-analysis, contractor-onboarding, compliance-gap, audit-preparation, asset-integrity-check, tool-box-meeting
+- **플릿 스킬** — 프로세스(sync, gateguard, 라이프사이클 매니저, meeting-facilitation), 품질(i18n-audit, accessibility-audit), 구현(documentation-writing, api-documentation), KR 공공데이터(k-dart, k-law, k-ecos, k-kosis, k-krx, k-opendata), 계약 게이트(zod-contract-gate)
+
+도메인 스킬 3개는 규칙 기반 점수/분류를 수행하는 실행형 TypeScript를 포함합니다: `gmp-qrm/fmea-scoring.ts`, `ghs-classifier/ghs-classifier.ts`, `fall-hazard-assessor/fall-hazard-assessor.ts` (k-ecos 스킬은 fetch/verify 도우미 스크립트를 별도로 포함).
+
+## 자동화와 스크립트
+
+핵심 스크립트는 `scripts/`에서 `templates/common`을 미러링하고(레지스트리: [`scripts/SCRIPTS.md`](scripts/SCRIPTS.md)), 변형 스크립트는 [`scripts/co-safety/`](scripts/co-safety/SCRIPTS.md)에 있습니다:
+
+- `safety-audit.ts` — Safety OS 검증기: 워크플로우 스키마, 규제 신선도(90일 창), 레지스트리 마이그레이션 추적 (640+ 파일)
+- `new-domain.ts` / `scaffold-industry.ts` — 11단계 도메인 온보딩 스캐폴딩 (v1.1.0: 입력 검증 + 덮어쓰기 방지)
+- `risk-register-rollup.ts` — 도메인 간 위험 등록부 집계 (v1.0.1: 감사 추적 가드)
+- `training-ingest.ts` — 교육 기록 수집
+- `start-mcp.ts` — kr_safety MCP 서버 런처 (`.mcp.json` 참조)
+- `test-domain-scenarios.ts` / `test-cross-domain-integration.ts` — 5개 실전 시나리오(56 검증) + 도메인 간 통합 무결성(8 검증)
+
+## 테스트와 CI
+
+`.github/workflows/`에 두 개의 워크플로우가 있습니다:
+
+| 워크플로우 | 잡 |
+|------------|-----|
+| `ci.yml` (플릿 패리티) | Documentation Audit (`bun scripts/audit.ts`) · Dependency Audit · Secret Scan (gitleaks) · Unit Tests (`bun scripts/test-runner.ts all`, 선언 시 OS 레그) |
+| `safety-audit.yml` (Safety OS Audit) | 브랜치명 검증 · `bun scripts/co-safety/safety-audit.ts` + 스코프 문서 커버리지 점검 · 시나리오 테스트 스위트 — 모든 PR과 `main` 푸시에서 실행 |
+
+로컬에서는 `scripts/co-safety/test-*.ts`의 시나리오·통합 스위트와 프로필 스위트(`test-chemical-handling-profile.ts`, `test-pharma-general-profile.ts`, `test-runtime-tools.ts`)를 사용합니다.
+
+## 새 소식 (2026-11)
+
+- **템플릿 동기화 v0.31.0** (2026-11-27) — 플릿 템플릿 엔진에서 35개 파일 전달.
+- **프로젝트 리뷰 보완** (2026-11-12) — `.mcp.json`의 kr_safety 블록 복원, `docs/phase-definitions.md` Phase 4 복원, AGENTS.md §6 스킬 레지스트리 완성, `new-domain.ts` v1.1.0(입력 검증 + 덮어쓰기 방지), `risk-register-rollup.ts` v1.0.1(감사 추적 가드). 스펙: 2026-11-12-project-review-remediation-design.
+- **템플릿 동기화 v0.30.0** (2026-11-18) — 328개 파일 대량 전달; graft 등록 폐지 (`.mcp.json` trail-only, 2026-11-08).
+- **미팅 명령 포크 선언** (2026-11-10) — co-safety 미팅 스킬 포크 스코프를 SKILL.md에 선언 (T-20261109-003).
+- **템플릿 동기화 v0.27.0** (2026-11-01) — 31개 파일 전달.
+
 ## 라이선스
 
 Safety OS는 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0)에 따라 배포됩니다. 이 소프트웨어를 수정하여 네트워크 서비스로 제공하는 경우, 해당 서비스 이용자에게 수정본의 전체 소스코드를 제공해야 합니다.
@@ -244,4 +289,4 @@ Safety OS는 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0)에 따
 
 본 시스템은 워크플로우 자동화 지원만 제공합니다. 규제 해석 및 최종 컴플라이언스 판단은 자격을 갖춘 법률/EHS/GxP 전문가의 책임입니다.
 
-*Last Updated: 2026-10-28*
+*최근 갱신: 2026-11-29*
