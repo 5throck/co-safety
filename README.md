@@ -1,5 +1,5 @@
 ---
-content_hash: 747972a37514b5eda29687455d3a4b45ec276bad40d98a002c1ab70196c84f40
+content_hash: e143da0a885f264f4262f20fa0cc026d83cf137bd735b789dbfe0f51ce694420
 ---
 # Safety OS
 
@@ -206,10 +206,12 @@ Statute content queries go through the `k-law` skill (MoLeg Open API). No additi
 ### Rule-Based Skills (executable TypeScript)
 
 ```bash
-bun skills/domains/industry/gmp/qrm/fmea-scoring.ts                        # FMEA risk scoring
-bun skills/domains/functional/msds/ghs-classifier/ghs-classifier.ts          # GHS hazard classification
-bun skills/domains/industry/ehsconst/fall-hazard-assessor/fall-hazard-assessor.ts  # Fall hazard assessment
+bun skills/gmp-qrm/fmea-scoring.ts                # FMEA risk scoring (GMP QRM)
+bun skills/ghs-classifier/ghs-classifier.ts       # GHS hazard classification
+bun skills/fall-hazard-assessor/fall-hazard-assessor.ts  # Fall hazard assessment (construction)
 ```
+
+Domain and workflow skills are indexed in [`skills/SKILLS.md`](skills/SKILLS.md) — 46 domain skills (one planner/analyzer per hazard scenario), 10 workflow skills (permit-to-work, HAZOP, RCA, …), plus the fleet process/quality skills.
 
 ### Test Suites
 
@@ -229,12 +231,13 @@ bun scripts/dev-sync.ts "feat: description of changes"
 ## Repository Structure
 
 ```
-agents/domains/functional/     ← PSM, MSDS, Training, contractor-safety, occupational-health agents
-agents/domains/industry/       ← GxP (GMP/GDP/GLP/GCP/GVP), ehsconst, ehschem, gasterm, powergen, meddevice agents
+agents/domains/functional/     ← PSM, MSDS, Training agents
+agents/domains/industry/       ← GxP (GMP/GDP/GLP/GCP/GVP), ehsconst, ehschem, gasterm, powergen, meddevice agents (22 industry domains)
 workflows/domains/functional/  ← cross-industry workflows
 workflows/domains/industry/    ← industry-specific workflows
 evidence-models/domains/       ← JSON schemas (functional/ + industry/)
-skills/domains/                ← SKILL.md + executable .ts skills
+skills/                        ← SKILL.md skills (46 domain + 10 workflow) + executable .ts planners
+scripts/co-safety/             ← variant scripts (safety-audit, domain scaffolding, scenario tests)
 workflows/emergency/           ← 9 cross-cutting emergency scenarios
 workflows/daily/               ← 6 daily EHS workflows (under daily/manufacturing/)
 workflows/compliance/          ← reserved for structured compliance checklists (not yet populated)
@@ -248,6 +251,48 @@ regulations/international/     ← ICH, OECD, GHS
 
 Pharmaceutical Affairs Act, Occupational Safety and Health Act (OSHA-KR), Serious Accidents Punishment Act (SAPA), K-REACH (ARECS), GHS Rev 9, ICH E6(R3)/E2 series, OECD GLP (MAD), PIC/S GDP, Construction Technology Promotion Act, High-Pressure Gas Safety Control Act, Electric Utility Act, Chemicals Control Act (CCA), Clean Air & Water Quality Conservation Acts, Medical Device Act.
 
+## Agent Team and Skills
+
+A 45-agent roster (see `AGENTS.md` and `variant.json`) organized by the matrix: PM orchestration, functional-domain agents (PSM, MSDS, Training), 22 industry-domain agents (GxP + EHS/heavy industry + advanced manufacturing/infrastructure), and platform agents (architecture, QA, DevOps, security, i18n, public data).
+
+Skills inventory (auto-generated index: [`skills/SKILLS.md`](skills/SKILLS.md)):
+
+- **46 domain skills** — one planner/analyzer per hazard scenario (e.g. `arc-flash-analyzer`, `gas-dispersion-analyzer`, `ess-fire-risk-assessor`, `sae-causality-assessor`, `gmp-qrm`, `psm-loto`, `tar-planning`)
+- **10 workflow skills** — permit-to-work, risk-assessment, hazop-analysis, emergency-response, root-cause-analysis, contractor-onboarding, compliance-gap, audit-preparation, asset-integrity-check, tool-box-meeting
+- **Fleet skills** — process (sync, gateguard, lifecycle managers, meeting-facilitation), quality (i18n-audit, accessibility-audit), implementation (documentation-writing, api-documentation), KR public data (k-dart, k-law, k-ecos, k-kosis, k-krx, k-opendata), contract gate (zod-contract-gate)
+
+Three domain skills ship executable TypeScript (rule-based scoring/classification): `gmp-qrm/fmea-scoring.ts`, `ghs-classifier/ghs-classifier.ts`, `fall-hazard-assessor/fall-hazard-assessor.ts` (the k-ecos skill additionally carries its fetch/verify helper scripts).
+
+## Automation and Scripts
+
+Core scripts mirror `templates/common` in `scripts/` (registry: [`scripts/SCRIPTS.md`](scripts/SCRIPTS.md)); variant scripts live in [`scripts/co-safety/`](scripts/co-safety/SCRIPTS.md):
+
+- `safety-audit.ts` — Safety OS validator: workflows schema, regulation freshness (90-day window), registry migration tracking (640+ files)
+- `new-domain.ts` / `scaffold-industry.ts` — 11-step domain onboarding scaffolding (v1.1.0: input validation + overwrite guard)
+- `risk-register-rollup.ts` — cross-domain risk register aggregation (v1.0.1: audit trail guard)
+- `training-ingest.ts` — training-record ingestion
+- `start-mcp.ts` — kr_safety MCP server launcher (see `.mcp.json`)
+- `test-domain-scenarios.ts` / `test-cross-domain-integration.ts` — 5 real-world scenarios (56 checks) + cross-domain integrity (8 checks)
+
+## Testing and CI
+
+Two workflows in `.github/workflows/`:
+
+| Workflow | Jobs |
+|----------|------|
+| `ci.yml` (fleet parity) | Documentation Audit (`bun scripts/audit.ts`) · Dependency Audit · Secret Scan (gitleaks) · Unit Tests (`bun scripts/test-runner.ts all`, + declared-only OS leg) |
+| `safety-audit.yml` (Safety OS Audit) | Branch-name validation · `bun scripts/co-safety/safety-audit.ts` + scope-doc coverage check · scenario test suite — runs on every PR and push to `main` |
+
+Locally: the scenario and integration suites under `scripts/co-safety/test-*.ts`, plus the profile suites (`test-chemical-handling-profile.ts`, `test-pharma-general-profile.ts`, `test-runtime-tools.ts`).
+
+## What's New (2026-11)
+
+- **Template sync v0.31.0** (2026-11-27) — 35 files delivered from the fleet template engine.
+- **Project review remediation** (2026-11-12) — kr_safety MCP block restored in `.mcp.json`, Phase 4 restored in `docs/phase-definitions.md`, AGENTS.md §6 skill registry completed, `new-domain.ts` v1.1.0 (input validation + overwrite guard), `risk-register-rollup.ts` v1.0.1 (audit-trail guard). Spec: 2026-11-12-project-review-remediation-design.
+- **Template sync v0.30.0** (2026-11-18) — 328-file delivery wave; graft registration retired (`.mcp.json` trail-only, 2026-11-08).
+- **Meeting command fork declared** (2026-11-10) — co-safety meeting skill fork scope declared in SKILL.md (T-20261109-003).
+- **Template sync v0.27.0** (2026-11-01) — 31 files.
+
 ## License
 
 Safety OS is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). If you run a modified version of this software as a network service, you must make the complete corresponding source code available to users of that service.
@@ -256,4 +301,4 @@ Safety OS is licensed under the [GNU Affero General Public License v3.0](LICENSE
 
 This system provides workflow automation assistance only. Regulatory interpretation and final compliance decisions are the responsibility of qualified legal/EHS/GxP professionals.
 
-*Last Updated: 2026-10-28*
+*Last Updated: 2026-11-29*
