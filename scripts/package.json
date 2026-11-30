@@ -13,7 +13,7 @@
     "dispatch:serial": "bun scripts/dispatch.ts serial"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^5.5.0"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
