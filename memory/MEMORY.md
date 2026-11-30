@@ -9,12 +9,13 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-01](2026-12-01.md) | ci(ci): workspace sync (6 files) |
 | [2026-11-30](2026-11-30.md) | docs(docs): workspace sync (3 files) |
 | [2026-11-29](2026-11-29.md) | upgrade template to 0.32.2 |
 | [2026-11-28](2026-11-28.md) | chore: upgrade template to 0.31.0 - nightly sync wave 2026-11-28 (core scripts + common skills mirrors) |
 | [2026-11-27](2026-11-27.md) | chore(skills): workspace sync — delivery wave 3 (8 adjudicated skill rows + script bumps) |
 | [2026-11-26](2026-11-26.md) | chore(scripts): workspace sync (31 files) |
-| [2026-11-23](2026-11-23.md) | chore(sync): re-project pm.md agent mirror after L0 SSOT hardening (default-branch restore) |
+| 2026-11-23 | chore(sync): re-project pm.md agent mirror after L0 SSOT hardening (default-branch restore) |
 | 2026-11-22 | chore(upgrade): template 0.30.0 wave delivery (2026-11-22 runner, dry-run resolved) |
 | 2026-11-20 | chore(upgrade): template wave delivery (2026-11-20 runner, dry-run clean) |
 | 2026-11-18 | chore: deliver common agents (i18n-specialist, automation-engineer, contract-gate-engineer, design-system-lead, public-data-analyst) + registry registration (T-20261112-008) |

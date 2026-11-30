@@ -95,6 +95,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `co-safety/test-cross-domain-integration.ts` | L2 | 1.0.1 | active | — | — | L2-only | — |
 | `co-safety/test-domain-scenarios.ts` | L2 | 1.1.0 | active | — | — | L2-only | — |
 | `co-safety/test-pharma-general-profile.ts` | L2 | 1.0.1 | active | — | — | L2-only | — |
+| `toolchain-check.ts` | L0 | 2.0.1 | active | —| —| L0+L1 | —|
 | `test-runner.ts` | — | 1.24.0 | active | — | — | — | — |
 | `co-safety/test-runtime-tools.ts` | L2 | 1.0.1 | active | — | — | L2-only | — |
 | `translate-readme.ts` | — | 1.0.0 | active | — | — | — | — |
