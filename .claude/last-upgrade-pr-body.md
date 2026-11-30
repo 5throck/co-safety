@@ -3,23 +3,29 @@
 Auto-composed from `.claude/last-upgrade-delivery.json` at delivery time — this body describes exactly the merged content.
 
 - Variant: co-safety
-- Template: 0.31.0 → 0.32.2
-- Delivered: 49 file(s) at 2026-11-28T22:23:53.097Z
+- Template: 0.32.2 → 0.32.2
+- Delivered: 75 file(s) at 2026-11-30T23:41:07.067Z
 
 ### Delivery footprint
 
-- scripts/ — 15 file(s)
-- skills/ — 6 file(s)
-- .agents/ — 4 file(s)
-- .claude/ — 4 file(s)
-- .codex/ — 4 file(s)
-- .gemini/ — 4 file(s)
-- .hermes/ — 4 file(s)
-- (root) — 4 file(s)
-- docs/ — 4 file(s)
+- scripts/ — 47 file(s)
+- skills/ — 5 file(s)
+- .agents/ — 3 file(s)
+- .claude/ — 3 file(s)
+- .codex/ — 3 file(s)
+- .gemini/ — 3 file(s)
+- .hermes/ — 3 file(s)
+- docs/ — 3 file(s)
+- (root) — 2 file(s)
+- agents/ — 2 file(s)
+- .github/ — 1 file(s)
 
 ### Decisions
 
-- INFO: 265 / WARN: 207 / ERROR: 0
+- INFO: 287 / WARN: 201 / ERROR: 2
+
+**Unresolved ERROR dispositions** (CONFLICT/TOMBSTONED: delivery skipped, project copy preserved; BEHAVIOR_REGRESSION: delivered, new sibling-test failure):
+- `scripts/lib/skill-graph-compat.ts` (SYNC_IF_NEWER: scripts/) — project-evolved since the last delivery AND template changed — CONFLICT disposition: delivery SKIPPED, project copy preserved
+- `PROMOTION_CHECKLIST.md` (TEMPLATE TREE SYNC) — project-evolved since the last delivery AND template changed — CONFLICT disposition: delivery SKIPPED, project copy preserved
 
 _Full inventory: `.claude/last-upgrade-delivery.json` (dev-sync Step 3.9 auto-E5 diff attribution; ERROR dispositions block auto-E5 until resolved)._
