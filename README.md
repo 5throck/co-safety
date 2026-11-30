@@ -1,5 +1,5 @@
 ---
-content_hash: e143da0a885f264f4262f20fa0cc026d83cf137bd735b789dbfe0f51ce694420
+content_hash: 15c29a01aa5049e0d0e99827b86e58617e34be157a1143e5f3b924dc83229d75
 ---
 # Safety OS
 
@@ -285,6 +285,23 @@ Two workflows in `.github/workflows/`:
 
 Locally: the scenario and integration suites under `scripts/co-safety/test-*.ts`, plus the profile suites (`test-chemical-handling-profile.ts`, `test-pharma-general-profile.ts`, `test-runtime-tools.ts`).
 
+## Documentation Map
+
+Curated reading lists live in [Key Documents](#-key-documents) above; this map shows where things live in the tree:
+
+| Area | Where |
+|------|-------|
+| Project context & rules | [docs/context.md](docs/context.md) (shared) · [docs/co-safety.context.md](docs/co-safety.context.md) (variant-specific) |
+| Onboarding & usage | [docs/_shared/](docs/_shared/) (tutorial, user scenarios/guide, domain classification, MCP integration guide) · [docs/user-guide.md](docs/user-guide.md) ([한국어](docs/user-guide_ko.md)) |
+| Domains | [docs/domains/](docs/domains/) — 30 domain scope documents under `functional/` and `industry/` (index table in [Key Documents](#-key-documents)) |
+| Architecture & onboarding | [docs/_meta/architecture-overview.md](docs/_meta/architecture-overview.md) · [docs/_shared/domain-onboarding-guide.md](docs/_shared/domain-onboarding-guide.md) · [docs/_shared/reference-workflow-pattern.md](docs/_shared/reference-workflow-pattern.md) |
+| Workflow & phases | [docs/phase-definitions.md](docs/phase-definitions.md) |
+| Governance & records | [docs/adr/](docs/adr/) · [docs/decisions/](docs/decisions/) · [docs/governance/](docs/governance/) · [docs/lifecycle/](docs/lifecycle/) · [docs/evidence/](docs/evidence/) · [docs/security.md](docs/security.md) |
+| Glossary | [docs/glossary/](docs/glossary/) |
+| Countries & standards | [docs/countries/](docs/countries/) + [docs/country-profiles.md](docs/country-profiles.md) · [docs/standards/](docs/standards/) |
+| Reports & designs | [docs/reports/](docs/reports/) · [docs/designs/](docs/designs/) |
+| Registries & projections | [skills/SKILLS.md](skills/SKILLS.md) · [scripts/SCRIPTS.md](scripts/SCRIPTS.md) + [scripts/co-safety/SCRIPTS.md](scripts/co-safety/SCRIPTS.md) · [docs/VERSION_MANIFEST.md](docs/VERSION_MANIFEST.md) · [docs/skill-graph.md](docs/skill-graph.md) |
+
 ## What's New (2026-11)
 
 - **Template sync v0.31.0** (2026-11-27) — 35 files delivered from the fleet template engine.
@@ -301,4 +318,4 @@ Safety OS is licensed under the [GNU Affero General Public License v3.0](LICENSE
 
 This system provides workflow automation assistance only. Regulatory interpretation and final compliance decisions are the responsibility of qualified legal/EHS/GxP professionals.
 
-*Last Updated: 2026-11-29*
+*Last Updated: 2026-11-30*

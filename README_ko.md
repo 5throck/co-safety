@@ -1,6 +1,6 @@
 ---
 sync_version: 1
-translated_from_hash: e143da0a885f264f4262f20fa0cc026d83cf137bd735b789dbfe0f51ce694420
+translated_from_hash: 15c29a01aa5049e0d0e99827b86e58617e34be157a1143e5f3b924dc83229d75
 lang: ko
 lang_reason: source-material
 ---
@@ -272,6 +272,23 @@ regulations/international/     ← ICH, OECD, GHS
 | `safety-audit.yml` (Safety OS Audit) | 브랜치명 검증 · `bun scripts/co-safety/safety-audit.ts` + 스코프 문서 커버리지 점검 · 시나리오 테스트 스위트 — 모든 PR과 `main` 푸시에서 실행 |
 
 로컬에서는 `scripts/co-safety/test-*.ts`의 시나리오·통합 스위트와 프로필 스위트(`test-chemical-handling-profile.ts`, `test-pharma-general-profile.ts`, `test-runtime-tools.ts`)를 사용합니다.
+
+## 문서 지도
+
+엄선된 읽기 목록은 위의 [주요 문서](#-주요-문서)에 있고, 이 지도는 트리에서의 위치를 보여줍니다:
+
+| 영역 | 위치 |
+|------|-------|
+| 프로젝트 컨텍스트·규칙 | [docs/context.md](docs/context.md) (공용) · [docs/co-safety.context.md](docs/co-safety.context.md) (변형 전용) |
+| 온보딩·사용법 | [docs/_shared/](docs/_shared/) (튜토리얼, 사용자 시나리오/가이드, 도메인 분류, MCP 통합 가이드) · [docs/user-guide.md](docs/user-guide.md) ([한국어](docs/user-guide_ko.md)) |
+| 도메인 | [docs/domains/](docs/domains/) — `functional/`과 `industry/` 아래 30개 도메인 스코프 문서 (색인 표는 [주요 문서](#-주요-문서) 참조) |
+| 아키텍처·온보딩 | [docs/_meta/architecture-overview.md](docs/_meta/architecture-overview.md) · [docs/_shared/domain-onboarding-guide.md](docs/_shared/domain-onboarding-guide.md) · [docs/_shared/reference-workflow-pattern.md](docs/_shared/reference-workflow-pattern.md) |
+| 워크플로·페이즈 | [docs/phase-definitions.md](docs/phase-definitions.md) |
+| 거버넌스·기록 | [docs/adr/](docs/adr/) · [docs/decisions/](docs/decisions/) · [docs/governance/](docs/governance/) · [docs/lifecycle/](docs/lifecycle/) · [docs/evidence/](docs/evidence/) · [docs/security.md](docs/security.md) |
+| 용어집 | [docs/glossary/](docs/glossary/) |
+| 국가·표준 | [docs/countries/](docs/countries/) + [docs/country-profiles.md](docs/country-profiles.md) · [docs/standards/](docs/standards/) |
+| 보고서·설계 | [docs/reports/](docs/reports/) · [docs/designs/](docs/designs/) |
+| 레지스트리·프로젝션 | [skills/SKILLS.md](skills/SKILLS.md) · [scripts/SCRIPTS.md](scripts/SCRIPTS.md) + [scripts/co-safety/SCRIPTS.md](scripts/co-safety/SCRIPTS.md) · [docs/VERSION_MANIFEST.md](docs/VERSION_MANIFEST.md) · [docs/skill-graph.md](docs/skill-graph.md) |
 
 ## 새 소식 (2026-11)
 

@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-29T09:22:55.634Z
+**Generated**: 2026-11-30T12:14:02.469Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -10,7 +10,7 @@
 
 - **Agents**: 8
 - **Skills**: 95
-- **Scripts**: 117 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
+- **Scripts**: 116 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 7
 
 ---
@@ -161,7 +161,6 @@
 | check-labels.ts | 1.0.0 | scripts/handbook/check-labels.ts | path |
 | check-links.ts | 1.0.0 | scripts/handbook/check-links.ts | path |
 | check-lint.ts | 1.0.0 | scripts/handbook/check-lint.ts | path |
-| check-pm-approval.ts | 1.0.1 | scripts/co-safety/check-pm-approval.ts | fs, path |
 | check-search.ts | 2.0.0 | scripts/handbook/check-search.ts | fs, path |
 | check-spell.ts | 1.0.0 | scripts/handbook/check-spell.ts | path |
 | check-structure.test.ts | 1.0.0 | scripts/tests/check-structure.test.ts | bun:test, fs, os, path |
