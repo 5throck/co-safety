@@ -176,24 +176,24 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | Term | Layer | Referencing skills |
 |------|-------|--------------------|
 | `100대 통계지표` | L3 | `root/k-ecos` |
-| `balPayments` | L3 | `root/k-opendata` |
 | `ELW 일별매매정보` | L3 | `root/k-krx` |
 | `ESG` | L3 | `root/k-krx` |
 | `ESG 증권상품` | L3 | `root/k-krx` |
 | `ESG 지수` | L3 | `root/k-krx` |
 | `ETF 일별매매정보` | L3 | `root/k-krx` |
 | `ETN 일별매매정보` | L3 | `root/k-krx` |
+| `KOSDAQ 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `KOSPI 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `KRX 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | L3 | `root/k-opendata` |
+| `SERVICE_KEY_IS_NULL` | L3 | `root/k-opendata` |
+| `balPayments` | L3 | `root/k-opendata` |
 | `expDlr` | L3 | `root/k-opendata` |
 | `expWgt` | L3 | `root/k-opendata` |
 | `hsCd` | L3 | `root/k-opendata` |
 | `hsCode` | L3 | `root/k-opendata` |
 | `impDlr` | L3 | `root/k-opendata` |
 | `impWgt` | L3 | `root/k-opendata` |
-| `KOSDAQ 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KOSPI 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KRX 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | L3 | `root/k-opendata` |
-| `SERVICE_KEY_IS_NULL` | L3 | `root/k-opendata` |
 | `statCd` | L3 | `root/k-opendata` |
 | `statKor` | L3 | `root/k-opendata` |
 | `가구당월평균소득` | L3 | `root/k-ecos` |
