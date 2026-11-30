@@ -176,24 +176,24 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | Term | Layer | Referencing skills |
 |------|-------|--------------------|
 | `100대 통계지표` | L3 | `root/k-ecos` |
-| `balPayments` | L3 | `root/k-opendata` |
 | `ELW 일별매매정보` | L3 | `root/k-krx` |
 | `ESG` | L3 | `root/k-krx` |
 | `ESG 증권상품` | L3 | `root/k-krx` |
 | `ESG 지수` | L3 | `root/k-krx` |
 | `ETF 일별매매정보` | L3 | `root/k-krx` |
 | `ETN 일별매매정보` | L3 | `root/k-krx` |
+| `KOSDAQ 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `KOSPI 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `KRX 시리즈 일별시세정보` | L3 | `root/k-krx` |
+| `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | L3 | `root/k-opendata` |
+| `SERVICE_KEY_IS_NULL` | L3 | `root/k-opendata` |
+| `balPayments` | L3 | `root/k-opendata` |
 | `expDlr` | L3 | `root/k-opendata` |
 | `expWgt` | L3 | `root/k-opendata` |
 | `hsCd` | L3 | `root/k-opendata` |
 | `hsCode` | L3 | `root/k-opendata` |
 | `impDlr` | L3 | `root/k-opendata` |
 | `impWgt` | L3 | `root/k-opendata` |
-| `KOSDAQ 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KOSPI 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KRX 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | L3 | `root/k-opendata` |
-| `SERVICE_KEY_IS_NULL` | L3 | `root/k-opendata` |
 | `statCd` | L3 | `root/k-opendata` |
 | `statKor` | L3 | `root/k-opendata` |
 | `가구당월평균소득` | L3 | `root/k-ecos` |
@@ -355,7 +355,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-29), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-30), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
 - **unused** (0 sessions in 90 days) (99): co-safety/daily/audit-preparation, co-safety/daily/compliance-gap, co-safety/daily/risk-assessment, co-safety/investigation/hazop-analysis, root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/arc-flash-analyzer, root/asset-integrity-check, root/audit-preparation, root/benefit-risk-assessor, root/bsl-lab-aerosol-control-planner, root/chemical-risk-assessment, root/ci-triage, root/coke-oven-pah-heat-stress-planner, root/completion-inspection, root/compliance-gap, root/construction-permit-overview, root/contractor-onboarding, root/cosmetics-solvent-exposure-monitor, root/dangerous-cargo-handling-planner, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/dts-verification, root/emergency-response, root/environmental-compliance-checker, root/ess-fire-risk-assessor, root/evidence-collection-hot-work-permit, root/evidence-ledger, root/explain-me, root/fall-hazard-assessor, root/finishing-a-development-branch, root/gas-dispersion-analyzer, root/gateguard, root/ghs-classifier, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control … and 59 more
