@@ -6,8 +6,8 @@
 
 ## Project Overview
 
-- **Description**: TODO(project-overview): [One-sentence description of what this project does and who it's for.]
-- **Type**: TODO(project-overview): [TBD] — web | cli | api | mcp
+- **Description**: AI-driven Korean EHS/GxP compliance orchestration platform for safety, health, and regulated-industry teams, built on a 2-tier functional x industry agent matrix.
+- **Type**: cli
 - **Status**: Active development
 
 ---
