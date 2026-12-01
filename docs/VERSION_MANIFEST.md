@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-30T23:42:54.900Z
+**Generated**: 2026-12-01T08:32:40.406Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -25,8 +25,8 @@
 | i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | pm | agents/pm.md | medium | inherit | 2026-11-26 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| safety-governance-manager | agents/safety-governance-manager.md | high | claude-opus-5-5 | 2026-10-28 |
-| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-5 | 2026-11-07 |
+| safety-governance-manager | agents/safety-governance-manager.md | high | claude-opus-5-5 | 2026-11-30 |
+| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-5 | 2026-11-30 |
 
 ---
 
