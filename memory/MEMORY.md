@@ -10,6 +10,7 @@
 | Date | Summary |
 |------|---------|
 | [2026-12-02](2026-12-02.md) | chore(commands): render missing gemini command toml files |
+| [2026-12-02](2026-12-02.md) | fix(memory): add required sections to 2026-11-29 spec sweep entry |
 | [2026-12-01](2026-12-01.md) | ci(ci): workspace sync (6 files) |
 | [2026-11-30](2026-11-30.md) | docs(docs): workspace sync (3 files) |
 | [2026-11-29](2026-11-29.md) | upgrade template to 0.32.2 |
