@@ -25,10 +25,10 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref }}
         run: |
-          if echo "$BRANCH" | grep -qE '^(pr/[0-9]{8}-[a-z0-9-]+|feat/[a-z0-9-]+|fix/[a-z0-9-]+|refactor/[a-z0-9-]+|docs/[a-z0-9-]+|chore/[a-z0-9-]+)$'; then
+          if echo "$BRANCH" | grep -qE '^(pr/[0-9]{8}-[a-z0-9-]+|feat/[a-z0-9-]+|fix/[a-z0-9-]+|refactor/[a-z0-9-]+|docs/[a-z0-9-]+|chore/[a-z0-9-]+|dependabot/[A-Za-z0-9._/@-]+)$'; then
             echo "Branch name '$BRANCH' is valid."
           else
-            echo "::error::Branch name '$BRANCH' does not match required pattern: pr/<date>-<slug>, feat/<slug>, fix/<slug>, refactor/<slug>, docs/<slug>, or chore/<slug>"
+            echo "::error::Branch name '$BRANCH' does not match required pattern: pr/<date>-<slug>, feat/<slug>, fix/<slug>, refactor/<slug>, docs/<slug>, or chore/<slug> (dependabot/* branches are bot-generated and allowed)"
             exit 1
           fi
 
