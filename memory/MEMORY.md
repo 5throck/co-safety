@@ -9,6 +9,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-03](2026-12-03.md) | ci: allow dependabot branches in the branch-name check |
 | [2026-12-02](2026-12-02.md) | chore(commands): render missing gemini command toml files |
 | [2026-12-02](2026-12-02.md) | fix(memory): add required sections to 2026-11-29 spec sweep entry |
 | [2026-12-01](2026-12-01.md) | ci(ci): workspace sync (6 files) |
