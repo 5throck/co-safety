@@ -35,7 +35,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
           # Full history: the VERSION_MANIFEST gate derives per-file last-modified
           # dates from git log; a shallow clone makes the gate's regeneration
@@ -75,7 +75,7 @@ jobs:
   test-suite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
           # Full history: the VERSION_MANIFEST gate derives per-file last-modified
           # dates from git log; a shallow clone makes the gate's regeneration
@@ -115,7 +115,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
           # Full history: the VERSION_MANIFEST gate derives per-file last-modified
           # dates from git log; a shallow clone makes the gate's regeneration
@@ -176,7 +176,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [validate, test-suite, lint]
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
           # Full history: the VERSION_MANIFEST gate derives per-file last-modified
           # dates from git log; a shallow clone makes the gate's regeneration
