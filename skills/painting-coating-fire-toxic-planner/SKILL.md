@@ -1,16 +1,19 @@
 ---
+
+mirror: false
 lang: ko
 lang_reason: legal
 name: painting-coating-fire-toxic-planner
 owner: shipbuilding-agent
-scope: workspace
+scope: co-safety
 status: active
-description: Plan shipyard painting/coating bay safety — combustible paint-vapor LEL explosion control, solvent-vapor inhalation (toluene/xylene/MEK), confined-area painting O2 deficiency, paint-shop fire response. Covers Korea's iconic shipbuilding fatal-fire cause (2015 Samsung Heavy, 2019 Hyundai Heavy painting-bay fires). DSSMA Art 5 + Art 27 (both uncited by existing shipbuilding WFs) + OSHA Art 38 + Art 110 (MSDS) + SAPA Art 4/5.
-version: "1.0.0"
+description: Plan shipyard painting/coating bay safety — combustible paint-vapor LEL explosion control, solvent-vapor inhalation (toluene/xylene/MEK), confined-area painting O2 deficiency, paint-shop fire response. Covers Korea's iconic shipbuilding fatal-fire cause (2015 and 2019 shipyard painting-bay fires). DSSMA Art 5 + Art 27 (both uncited by existing shipbuilding WFs) + OSHA Art 38 + Art 110 (MSDS) + SAPA Art 4/5.
+version: "1.0.1"
 created: "2026-08-07"
-last_updated: "2026-08-07"
+last_updated: 2026-12-04
 metadata:
   type: domain
+
   triggers:
     - 조선 도장 작업 화재 폭발
     - ship painting coating fire
@@ -32,7 +35,6 @@ metadata:
     - "산업안전보건법 제38조 (추락 등 안전조치 — 도장 베이 가연성 증기 환기 및 화기 관리)"
     - "산업안전보건법 제110조 (물질안전보건자료 작성·제출 — 용제 MSDS)"
     - "중대재해처벌법 제5조 (도급·하도급 사업주 안전보건 확보의무)"
-mirror: false
 ---
 
 audit_exception: safety-os-skill-structure — Safety OS skills use the legal_basis-gated SSOT skill format (validated by scripts/skill-lifecycle-audit.ts and scripts/validate-skills.ts), not the generic template 5-section/7-frontmatter schema
@@ -70,12 +72,12 @@ operationalizes those two uncited articles + OSHA Art 38 + OSHA Art 110
 | Toxic profile | Mn, Cr6+, ozone (chronic) | Toluene, xylene, MEK (acute + chronic) |
 | Ignition sources | welding arc itself | ALL static sparks, electrical, hot work adjacent |
 | Ventilation regime | Local exhaust (LEV) at arc | Bay-wide dilution + LEL continuous monitor |
-| Fatal history | Long-latency cancer | Acute multi-fatality fire (Samsung 2015, Hyundai 2019) |
+| Fatal history | Long-latency cancer | Acute multi-fatality fire (shipyard painting-bay fires, 2015 and 2019) |
 | Co-existent work | Usually solo welder | Multi-spray-gun crew + mixer + supervisor |
 
 Painting-bay fires are Korea's single most fatal shipbuilding incident
-class. The 2015 Samsung Heavy Industries painting-bay explosion (6 dead)
-and the 2019 Hyundai Heavy Industries paint-shop fire (3 dead) are the
+class. A 2015 shipyard painting-bay explosion (6 fatalities)
+and a 2019 shipyard paint-shop fire (3 fatalities) are the
 canonical Korean shipbuilding disasters of the last decade. The hazard
 profile is fundamentally different from welding: solvent vapor can
 accumulate into an LEL cloud that ignites volumetrically, killing the
@@ -105,7 +107,7 @@ entire spray crew + mixer + supervisor before evacuation is possible.
   xylene / MEK vapor accumulates if ventilation fails
 - Static-electricity discharge from spray gun or operator clothing — LEL
   cloud ignition
-- Volume-wide explosion — multi-fatality (Samsung 2015 pattern)
+- Volume-wide explosion — multi-fatality (the 2015 pattern)
 - The signature painting-bay fatal-incident class
 
 ### 2. Confined-area painting O2 deficiency + solvent asphyxia
@@ -258,7 +260,7 @@ entire spray crew + mixer + supervisor before evacuation is possible.
 ```json
 {
   "plan_id": "ship-pcfp-2026-08-07-001",
-  "shipyard": "HHI Ulsan Yard Block-Erection Bay 7",
+  "shipyard": "Example Shipyard Block-Erection Bay 7",
   "task_type": "new_build_block_primer_and_topcoat",
   "paint_type": "solvent_based_epoxy",
   "thinner": "xylene_me_blend",
@@ -342,8 +344,7 @@ entire spray crew + mixer + supervisor before evacuation is possible.
 - **119 소방서 + 해양경찰청** — painting-bay fire response requires rapid
   119 dispatch; the 30-minute DSSMA Art 27 regulatory notification window
   applies for major incidents
-- **Shipbuilding-specific**: Korea's Big Three shipyards (HHI Ulsan, SHI
-  Geoje, DSME Okpo) all operate large painting bays with tragic fatal-
+- **Shipbuilding-specific**: Korea's large shipyards all operate large painting bays with tragic fatal-
   fire history — the LEL interlock + supplied-air respirator discipline
   is the single highest-leverage control for the industry
 

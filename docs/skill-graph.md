@@ -24,7 +24,7 @@
 | `root/bsl-lab-aerosol-control-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/chemical-risk-assessment` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/ci-triage` | L3 | 0.2.1 | root/automation-engineer | — | — | — | — |
-| `root/coke-oven-pah-heat-stress-planner` | L3 | 1.0.0 | — | — | — | — | — |
+| `root/coke-oven-pah-heat-stress-planner` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/completion-inspection` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/compliance-gap` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/construction-permit-overview` | L3 | 1.0.0 | — | — | — | — | — |
@@ -32,7 +32,7 @@
 | `root/cosmetics-solvent-exposure-monitor` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/dangerous-cargo-handling-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/decision-record` | L3 | 1.2.0 | — | — | root/documentation-writing (composes_with), root/evidence-ledger (composes_with) | — | — |
-| `root/delegate-to-hub` | L3 | 1.0.1 | — | — | — | — | — |
+| `root/delegate-to-hub` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/design-foundation` | L3 | 1.1.1 | root/design-system-lead | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
 | `root/documentation-writing` | L3 | 1.0.3 | — | — | root/team-builder (composes_with) | — | — |
 | `root/dts-verification` | L3 | 1.0.0 | — | — | — | — | — |
@@ -72,13 +72,13 @@
 | `root/mid-construction-inspection` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/msds-parser` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/munitions-magazine-storage-safety-planner` | L3 | 1.0.0 | — | — | — | — | — |
-| `root/painting-coating-fire-toxic-planner` | L3 | 1.0.0 | — | — | — | — | — |
+| `root/painting-coating-fire-toxic-planner` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/permit-to-work` | L3 | 1.0.1 | root/safety-workflow-manager | — | — | — | — |
 | `root/platform-command-lifecycle-manager` | L3 | 1.1.1 | — | — | — | — | — |
 | `root/platform-skill-lifecycle-manager` | L3 | 1.1.1 | — | — | — | — | — |
 | `root/pre-construction-technical-review` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/process-hazard-screening` | L3 | 1.0.0 | — | — | — | — | — |
-| `root/project-review` | L3 | 1.3.4 | — | — | — | — | — |
+| `root/project-review` | L3 | 1.3.5 | — | — | — | — | — |
 | `root/protocol-deviation-analyzer` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/psm-loto` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/psm-moc` | L3 | 1.0.0 | — | — | — | — | — |
@@ -86,7 +86,7 @@
 | `root/rack-fall-protection-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/risk-assessment` | L3 | 1.0.0 | root/safety-workflow-manager | — | — | — | — |
-| `root/rolling-stock-maintenance-loto-planner` | L3 | 1.0.0 | — | — | — | — | — |
+| `root/rolling-stock-maintenance-loto-planner` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/root-cause-analysis` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/sae-causality-assessor` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/safety-inspection-validator` | L3 | 1.0.0 | — | — | — | — | — |
@@ -97,7 +97,7 @@
 | `root/skill-lifecycle-manager` | L3 | 1.5.2 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/sync` | L3 | 1.11.0 | root/automation-engineer | — | — | — | — |
+| `root/sync` | L3 | 1.11.1 | root/automation-engineer | — | — | — | — |
 | `root/tank-integrity-validator` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/tar-planning` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
@@ -355,7 +355,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-03), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-04), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
 - **unused** (0 sessions in 90 days) (99): co-safety/daily/audit-preparation, co-safety/daily/compliance-gap, co-safety/daily/risk-assessment, co-safety/investigation/hazop-analysis, root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/arc-flash-analyzer, root/asset-integrity-check, root/audit-preparation, root/benefit-risk-assessor, root/bsl-lab-aerosol-control-planner, root/chemical-risk-assessment, root/ci-triage, root/coke-oven-pah-heat-stress-planner, root/completion-inspection, root/compliance-gap, root/construction-permit-overview, root/contractor-onboarding, root/cosmetics-solvent-exposure-monitor, root/dangerous-cargo-handling-planner, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/dts-verification, root/emergency-response, root/environmental-compliance-checker, root/ess-fire-risk-assessor, root/evidence-collection-hot-work-permit, root/evidence-ledger, root/explain-me, root/fall-hazard-assessor, root/finishing-a-development-branch, root/gas-dispersion-analyzer, root/gateguard, root/ghs-classifier, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control … and 59 more
