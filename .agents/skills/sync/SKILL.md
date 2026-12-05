@@ -4,9 +4,9 @@ description: Runs the full project sync pipeline — lifecycle update, audit, L0
 version: 1.11.1
 last_reviewed: 2026-12-03
 status: active
-scope: common
+scope: co-safety
 l2_propagate: true
-owner: automation-engineer
+owner: pm
 prerequisites: Bun runtime
 metadata:
   type: process
@@ -96,9 +96,7 @@ Runs the full project sync pipeline (`scripts/dev-sync.ts`). This is the single 
 | 3.95b | Typecheck Gate | **FATAL** (L0) | Runs `scripts/typecheck.ts` — `tsc --noEmit` over `scripts/` against the zero-error baseline (`scripts/helpers/typecheck-baseline.json`; T-20260910-012). Root context only; L1+ contexts skip cleanly via the missing-baseline guard. Never raise the error count — fix the error instead |
 | 3.96c | Session-Evidence Skill Review | non-fatal | Runs `skill-session-review.ts` — accumulates Observed Symptom + Evidence from the day's `## Skills Used` section into `memory/skill-review/` (diagnosis/candidate left empty for human triage); plus a non-fatal full `skill-dependency-analysis.ts --report` pass (SkillHone-inspired loop; design doc `docs/designs/2026-09-06-skill-session-review-design.md`) |
 | 3.97 | Governance Reflection Gate | **FATAL** (L0) | Runs `verify-adr-governance.ts --strict` — blocks sync when post-cutoff Accepted ADRs lack governance-doc references (ADR-0059 Stages 2+2b: unlinked-ADR and marker-drift findings block); skipped in scaffolded projects (L0-only validator) |
-| 4.5 | L0 to L1 Publish | **FATAL** (L0) / non-fatal (L1) | Propagates scripts, skills, commands, docs via `propagate-to-templates.ts --apply`; fatal only in L0 context (context.md present) |
 | 4.52 | Template Dependency Sync | **FATAL** (L0) | Runs `sync-template-deps.ts --apply` — aligns shared dependency versions from root `package.json` into `templates/common/package.json` and regenerates `bun.lock` (shared keys only; root-only deps never added, template-only deps never removed); workspace-root gated |
-| 4.62 | Cascade Re-publish | **FATAL** (L0) / non-fatal (L1) | Re-runs propagate-to-templates.ts --apply after skill sync — heals template platform skill copies (templates/common/.claude/.gemini/.agents/skills) changed by step 4.6 within the same sync; same gating and fatality as step 4.5 |
 | 4.6 | Skill Sync to Platforms | non-fatal | Runs `sync-skills.ts` to distribute skills to `.claude/skills/`, `.gemini/skills/`, `.agents/skills/`; warnings only |
 | 4.7 | VERSION_MANIFEST.md Generation | **FATAL** | Generates `VERSION_MANIFEST.md` via `generate-version-manifest.ts` |
 | 4.85 | Version-Bump Test Gate | **FATAL** | When the task-staged change set bumps a version (a `SKILL.md` frontmatter `version:` line or a script `@version` header line changed), runs `bun run test:unit` BEFORE the audit gate; a failing suite blocks the sync. Skipped cleanly when `package.json` has no `test:unit` script (L1+ projects) and when nothing staged bumps a version. No escape env var — fix the tests or unstage the bump (detection: `scripts/helpers/version-bump.ts`; user directive 2026-10-08) |
@@ -114,7 +112,7 @@ Runs the full project sync pipeline (`scripts/dev-sync.ts`). This is the single 
 These two steps run ONLY when the detection gate is ON. The gate check below is UNCONDITIONAL — every sync performs it and must state the outcome (on/off) in its log; silently skipping the check itself is a process violation. When the gate is OFF, steps 5–6 are skipped entirely and /sync behavior is byte-identical to the pre-detection pipeline (zero new artifacts, zero new behavior — AC-1 of `docs/designs/2026-11-17-sync-auto-detection-design.md`).
 
 5. **Detection & filing — CONDITIONAL (gate check first, design §5.2/§5.4/§5.8)**:
-   1. **Gate check (always performed)**: read the project's `variant.json` top-level `syncDetection` block AND check whether this sync invocation carried a `--detect-backport` argument. Gate is ON iff `syncDetection.enabled: true` (config) OR the invocation carried `--detect-backport` (one-off override; explicit argument > config). Absent key / `enabled: false` / no argument = feature OFF — log `sync-detection: disabled (feature off)` and skip steps 5.2–6 entirely. A malformed `syncDetection` block is treated as OFF by the detector with a stderr warning; the shape is validated loudly by `validate-templates.ts` (check `sync-detection`), so fix the config instead of relying on the silent OFF.
+   1. **Gate check (always performed)**: read the project's `variant.json` top-level `syncDetection` block AND check whether this sync invocation carried a `--detect-backport` argument. Gate is ON iff `syncDetection.enabled: true` (config) OR the invocation carried `--detect-backport` (one-off override; explicit argument > config). Absent key / `enabled: false` / no argument = feature OFF — log `sync-detection: disabled (feature off)` and skip steps 5.2–6 entirely. A malformed `syncDetection` block is treated as OFF by the detector with a stderr warning; the shape is validated loudly by `the L0 template lifecycle validator` (check `sync-detection`), so fix the config instead of relying on the silent OFF.
    2. **Run the detector**: `bun scripts/detect-backport.ts --json > "$(git rev-parse --git-dir)/detect-backport-report.json"` — pass `--detect-backport` as well when the gate source is the invocation argument. The script reads only project-local facts (never diffs against `templates/`), writes the report + dedupe state to `<git-dir>/` (outside the working tree, never committed), and prints a console summary. Read the report (schema `detect-backport-report/1`).
    3. **Filing** (§5.4 single channel — the upstream-request MCP for both kinds; `upstream_request_create`):
       - `template-defect` candidates with disposition `within-cap` and `suggested_action: file-upstream` → file via `upstream_request_create` with `suspected_layer` from the claim class (delivered-common file → L1, variant-delivered file → L2, ambiguous → unsure), the report's `affected_paths`, and `drafted_symptom` as input. The session reviews and may refine the wording before calling (the script's text is declarative input, not the verbatim contract).
