@@ -11,7 +11,8 @@
  * Example:
  *   bun scripts/co-safety/new-domain.ts cosmetics industry cosmetics
  *
- * @version 1.1.0
+ * @version 1.1.1
+ * v1.1.1 (2026-12-05, CodeQL js/regex-injection): domain name validated; schema pattern escapes metacharacters.
  * v1.1.0 (2026-11-12): Input validation — domain/profile names must be
  *   kebab-case (rejects path traversal, uppercase, leading digits) — and a
  *   profile overwrite guard with --force (review finding M11).
@@ -40,7 +41,7 @@ const name = positionals[0];
 const tier = positionals[1] as 'functional' | 'industry';
 const profile = positionals[2] || name;
 
-if (!name || !tier || !['functional', 'industry'].includes(tier)) {
+if (!name || !/^[a-z0-9][a-z0-9-]*$/.test(name) || !tier || !['functional', 'industry'].includes(tier)) {
     console.error(`${RED}Usage: bun scripts/co-safety/new-domain.ts <name> <tier:functional|industry> [profile] [--force]${RESET}`);
     console.error(`${YELLOW}Example: bun scripts/co-safety/new-domain.ts cosmetics industry cosmetics${RESET}`);
     process.exit(1);
@@ -188,7 +189,7 @@ fs.writeFileSync(evidenceFile, JSON.stringify({
     type: 'object',
     required: ['record_id', 'legal_basis', 'e_signature', 'nomenclature', 'audit_trail'],
     properties: {
-        record_id: { type: 'string', pattern: `^${name.toUpperCase()}-PLACEHOLDER-[0-9]{4}-[0-9]{4}$` },
+        record_id: { type: 'string', pattern: `^${name.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-PLACEHOLDER-[0-9]{4}-[0-9]{4}$` },
         legal_basis: { type: 'array', items: { type: 'string' }, minItems: 3 },
         e_signature: { '$ref': `${tier === 'industry' ? '../../' : ''}../../_shared/base/common.schema.json#/definitions/e_signature` },
         nomenclature: { '$ref': `${tier === 'industry' ? '../../' : ''}../../_shared/base/common.schema.json#/definitions/nomenclature` },
