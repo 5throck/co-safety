@@ -1,3 +1,4 @@
+project_doc_max_bytes = 131072
 # Codex (OpenAI) Configuration for Safety OS
 # Maintains parity with .claude/settings.json and .gemini/settings.json
 
