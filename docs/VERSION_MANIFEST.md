@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-04T14:32:11.247Z
+**Generated**: 2026-12-05T05:56:40.848Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -23,10 +23,10 @@
 | contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| pm | agents/pm.md | medium | inherit | 2026-11-26 |
+| pm | agents/pm.md | medium | inherit | 2026-12-04 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | safety-governance-manager | agents/safety-governance-manager.md | high | claude-opus-5-5 | 2026-11-30 |
-| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-5 | 2026-11-30 |
+| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-5 | 2026-12-04 |
 
 ---
 
