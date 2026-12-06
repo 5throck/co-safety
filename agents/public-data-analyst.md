@@ -11,7 +11,7 @@ lifecycle:
   last_updated: "2026-11-12"
   governance: docs/lifecycle/agents/public-data-analyst.md
 version: "1.0.0"
-last_updated: "2026-11-12"
+last_updated: 2026-12-06
 last_reviewed: "2026-11-12"
 color: blue
 description: 'Operates and maintains the Korean public-data gateway skills (BOK ECOS, KOSIS, KRX, DART, Open Law, data.go.kr): key setup, endpoint behaviour, response normalisation, and citation of source and receipt IDs. Does not make domain judgements; routes those to the project domain lead. Use when: a task needs Korean official statistics, corporate filings, statutes, exchange data, or customs data'
@@ -20,13 +20,6 @@ examples:
     assistant: "I'll query ECOS and KOSIS through their skills, normalise the series, and cite the table IDs and retrieval dates"
   - user: "The DART lookup returns an empty list for this company code"
     assistant: "I'll check the API key, the corporation code mapping, and the request parameters, then report the endpoint behaviour"
-required_skills:
-  - k-ecos
-  - k-kosis
-  - k-krx
-  - k-dart
-  - k-law
-  - k-opendata
 handoff_from: [pm]
 handoff_to: [pm]
 ---

@@ -61,12 +61,6 @@
 | `root/i18n-layout` | L3 | 1.1.1 | root/i18n-specialist | — | — | — | — |
 | `root/i18n-locale-config` | L3 | 1.0.1 | root/i18n-specialist | — | — | — | — |
 | `root/iso14971-risk-scorer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/k-dart` | L3 | 2.1.3 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-law | — | — |
-| `root/k-ecos` | L3 | 1.0.1 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
-| `root/k-kosis` | L3 | 1.0.3 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-law | — | — |
-| `root/k-krx` | L3 | 1.0.3 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
-| `root/k-law` | L3 | 1.0.3 | root/public-data-analyst | — | root/k-dart, root/k-kosis | — | — |
-| `root/k-opendata` | L3 | 1.2.3 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis | — | — |
 | `root/landfill-methane-anaerobic-explosion-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/meeting-facilitation` | L3 | 1.6.0 | — | — | — | — | — |
 | `root/mid-construction-inspection` | L3 | 1.0.0 | — | — | — | — | — |
@@ -146,12 +140,12 @@ Catalog table above — not skill references and not yet resolved as graph edges
 |----------|------|--------------|------------|------------|
 | `adr:0000` | adr | — | — | — |
 | `adr:0001` | adr | — | — | — |
-| `adr:0002` | adr | — | root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata | — |
+| `adr:0002` | adr | — | — | — |
 | `adr:0003` | adr | — | — | — |
 | `adr:0004` | adr | — | — | — |
 | `adr:0005` | adr | — | — | — |
 | `adr:0006` | adr | — | — | — |
-| `adr:0007` | adr | — | root/k-law | — |
+| `adr:0007` | adr | — | — | — |
 | `adr:0008` | adr | — | — | — |
 | `adr:0009` | adr | — | root/accessibility-audit | — |
 | `adr:0010` | adr | — | — | — |
@@ -163,167 +157,9 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261013-02` | decision | `root/sync` | — | — |
 | `dec:DEC-20261013-03` | decision | `root/sync` | — | — |
 | `dec:DEC-20261110-01` | decision | — | — | — |
-| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/audit-preparation`, `root/contractor-onboarding`, `root/emergency-response`, `root/fall-hazard-assessor`, `root/ghs-classifier`, `root/k-law`, `root/msds-parser`, `root/permit-to-work`, `root/psm-loto`, `root/risk-assessment`, `root/skill-lifecycle-manager`, `root/tar-planning`, `root/tool-box-meeting` | — | — |
+| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/audit-preparation`, `root/contractor-onboarding`, `root/emergency-response`, `root/fall-hazard-assessor`, `root/ghs-classifier`, `root/msds-parser`, `root/permit-to-work`, `root/psm-loto`, `root/risk-assessment`, `root/skill-lifecycle-manager`, `root/tar-planning`, `root/tool-box-meeting` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
-
-## Korean Term Vocabulary (terms-ko.json)
-
-> Source-language vocabulary quoted from `references/terms-ko.json` data files
-> (CONSTITUTION §6.7 non-Markdown reference assets). Term ids are namespaced
-> `term:<용어>` in `docs/skill-graph.json`.
-
-| Term | Layer | Referencing skills |
-|------|-------|--------------------|
-| `100대 통계지표` | L3 | `root/k-ecos` |
-| `ELW 일별매매정보` | L3 | `root/k-krx` |
-| `ESG` | L3 | `root/k-krx` |
-| `ESG 증권상품` | L3 | `root/k-krx` |
-| `ESG 지수` | L3 | `root/k-krx` |
-| `ETF 일별매매정보` | L3 | `root/k-krx` |
-| `ETN 일별매매정보` | L3 | `root/k-krx` |
-| `KOSDAQ 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KOSPI 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `KRX 시리즈 일별시세정보` | L3 | `root/k-krx` |
-| `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | L3 | `root/k-opendata` |
-| `SERVICE_KEY_IS_NULL` | L3 | `root/k-opendata` |
-| `balPayments` | L3 | `root/k-opendata` |
-| `expDlr` | L3 | `root/k-opendata` |
-| `expWgt` | L3 | `root/k-opendata` |
-| `hsCd` | L3 | `root/k-opendata` |
-| `hsCode` | L3 | `root/k-opendata` |
-| `impDlr` | L3 | `root/k-opendata` |
-| `impWgt` | L3 | `root/k-opendata` |
-| `statCd` | L3 | `root/k-opendata` |
-| `statKor` | L3 | `root/k-opendata` |
-| `가구당월평균소득` | L3 | `root/k-ecos` |
-| `감사의견` | L3 | `root/k-dart` |
-| `감자` | L3 | `root/k-dart` |
-| `개발계정` | L3 | `root/k-opendata` |
-| `경제성장률(전기대비)` | L3 | `root/k-ecos` |
-| `경제심리지수` | L3 | `root/k-ecos` |
-| `공포일자` | L3 | `root/k-law` |
-| `국가별 수출입실적(GW)` | L3 | `root/k-opendata` |
-| `국내총생산(명목, 원화표시)` | L3 | `root/k-ecos` |
-| `국채전문유통시장 일별매매정보` | L3 | `root/k-krx` |
-| `금시장 일별매매정보` | L3 | `root/k-krx` |
-| `년간` | L3 | `root/k-kosis` |
-| `당기순이익` | L3 | `root/k-dart` |
-| `데이터가 존재하지 않습니다.` | L3 | `root/k-kosis` |
-| `매출액` | L3 | `root/k-dart` |
-| `무상증자` | L3 | `root/k-dart` |
-| `미등록키` | L3 | `root/k-dart` |
-| `반기보고서` | L3 | `root/k-dart` |
-| `반년` | L3 | `root/k-ecos` |
-| `반월` | L3 | `root/k-ecos` |
-| `배출권 시장 일별매매정보` | L3 | `root/k-krx` |
-| `법령ID` | L3 | `root/k-law` |
-| `법령명한글` | L3 | `root/k-law` |
-| `법령용어` | L3 | `root/k-law` |
-| `법령일련번호` | L3 | `root/k-law` |
-| `법령해석례` | L3 | `root/k-law` |
-| `법원명` | L3 | `root/k-law` |
-| `별표` | L3 | `root/k-law` |
-| `별표서식` | L3 | `root/k-law` |
-| `본원통화 구성내역(평잔, 원계열)` | L3 | `root/k-ecos` |
-| `부적정` | L3 | `root/k-dart` |
-| `부채총계` | L3 | `root/k-dart` |
-| `부칙` | L3 | `root/k-law` |
-| `분기` | L3 | `root/k-ecos`, `root/k-kosis` |
-| `분기보고서` | L3 | `root/k-dart` |
-| `분할` | L3 | `root/k-dart` |
-| `사건명` | L3 | `root/k-law` |
-| `사건번호` | L3 | `root/k-law` |
-| `사업보고서` | L3 | `root/k-dart` |
-| `사용할수없는키` | L3 | `root/k-dart` |
-| `사회책임투자채권 정보` | L3 | `root/k-krx` |
-| `서비스 통계 목록` | L3 | `root/k-ecos` |
-| `석유시장 일별매매정보` | L3 | `root/k-krx` |
-| `선고일자` | L3 | `root/k-law` |
-| `선물 일별매매정보` | L3 | `root/k-krx` |
-| `소관부처` | L3 | `root/k-law` |
-| `소비자동향지수` | L3 | `root/k-ecos` |
-| `소송` | L3 | `root/k-dart` |
-| `소액채권시장 일별매매정보` | L3 | `root/k-krx` |
-| `수출입총괄(GW)` | L3 | `root/k-opendata` |
-| `시도별 수출입실적(GW)` | L3 | `root/k-opendata` |
-| `시행일 법령` | L3 | `root/k-law` |
-| `시행일자` | L3 | `root/k-law` |
-| `신주인수권증권 일별매매정보` | L3 | `root/k-krx` |
-| `신주인수권증서 일별매매정보` | L3 | `root/k-krx` |
-| `실제지급준비액` | L3 | `root/k-ecos` |
-| `연` | L3 | `root/k-ecos` |
-| `영업이익` | L3 | `root/k-dart` |
-| `예금규모별 계좌수 및 금액` | L3 | `root/k-ecos` |
-| `예금은행 지급준비액(구기준, 평잔)` | L3 | `root/k-ecos` |
-| `옵션 일별매매정보` | L3 | `root/k-krx` |
-| `요구불예금(실세)` | L3 | `root/k-ecos` |
-| `운영계정` | L3 | `root/k-opendata` |
-| `원/달러 환율(종가)` | L3 | `root/k-ecos` |
-| `월` | L3 | `root/k-ecos` |
-| `월간` | L3 | `root/k-kosis` |
-| `유가증권 일별매매정보` | L3 | `root/k-krx` |
-| `유가증권 종목기본정보` | L3 | `root/k-krx` |
-| `유가증권시장` | L3 | `root/k-dart` |
-| `유상증자` | L3 | `root/k-dart` |
-| `의견거절` | L3 | `root/k-dart` |
-| `인구총조사 인구총표` | L3 | `root/k-kosis` |
-| `일` | L3 | `root/k-ecos` |
-| `일간` | L3 | `root/k-kosis` |
-| `일반상품` | L3 | `root/k-krx` |
-| `일반채권시장 일별매매정보` | L3 | `root/k-krx` |
-| `자기주식처분` | L3 | `root/k-dart` |
-| `자기주식취득` | L3 | `root/k-dart` |
-| `자본총계` | L3 | `root/k-dart` |
-| `자산총계` | L3 | `root/k-dart` |
-| `자치법규` | L3 | `root/k-law` |
-| `잘못된 요청 변수를 호출 하였습니다.` | L3 | `root/k-kosis` |
-| `적정` | L3 | `root/k-dart` |
-| `접근할수없는IP` | L3 | `root/k-dart` |
-| `정상` | L3 | `root/k-dart` |
-| `조문` | L3 | `root/k-law` |
-| `조약` | L3 | `root/k-law` |
-| `조회된데이터가없음` | L3 | `root/k-dart` |
-| `주식` | L3 | `root/k-krx` |
-| `주식선물(유가) 일별매매정보` | L3 | `root/k-krx` |
-| `주식선물(코스닥) 일별매매정보` | L3 | `root/k-krx` |
-| `주식옵션(유가) 일별매매정보` | L3 | `root/k-krx` |
-| `주식옵션(코스닥) 일별매매정보` | L3 | `root/k-krx` |
-| `주요사항보고서` | L3 | `root/k-dart` |
-| `주요지표(연간지표)` | L3 | `root/k-ecos` |
-| `증권상품` | L3 | `root/k-krx` |
-| `지수` | L3 | `root/k-krx` |
-| `채권` | L3 | `root/k-krx` |
-| `채권지수 시세정보` | L3 | `root/k-krx` |
-| `총계` | L3 | `root/k-opendata` |
-| `코넥스 일별매매정보` | L3 | `root/k-krx` |
-| `코넥스 종목기본정보` | L3 | `root/k-krx` |
-| `코넥스시장` | L3 | `root/k-dart` |
-| `코스닥 일별매매정보` | L3 | `root/k-krx` |
-| `코스닥 종목기본정보` | L3 | `root/k-krx` |
-| `코스닥시장` | L3 | `root/k-dart` |
-| `통계 세부항목 목록` | L3 | `root/k-ecos` |
-| `통계 조회 조건 설정` | L3 | `root/k-ecos` |
-| `통계메타DB` | L3 | `root/k-ecos` |
-| `통계목록조회` | L3 | `root/k-kosis` |
-| `통계설명` | L3 | `root/k-kosis` |
-| `통계용어사전` | L3 | `root/k-ecos` |
-| `통계자료조회` | L3 | `root/k-kosis` |
-| `통합검색` | L3 | `root/k-kosis` |
-| `파생상품` | L3 | `root/k-krx` |
-| `파생상품지수 시세정보` | L3 | `root/k-krx` |
-| `판결요지` | L3 | `root/k-law` |
-| `판례` | L3 | `root/k-law` |
-| `품목별 국가별 수출입실적(GW)` | L3 | `root/k-opendata` |
-| `품목별 수출입실적(GW)` | L3 | `root/k-opendata` |
-| `한국은행 기준금리` | L3 | `root/k-ecos` |
-| `한국은행 기준금리 및 여수신금리` | L3 | `root/k-ecos` |
-| `한정` | L3 | `root/k-dart` |
-| `합병` | L3 | `root/k-dart` |
-| `행정규칙` | L3 | `root/k-law` |
-| `헌재결정례` | L3 | `root/k-law` |
-| `현행법령` | L3 | `root/k-law` |
-| `활용신청` | L3 | `root/k-opendata` |
 
 ## Same-Name Divergence (E2)
 
@@ -333,9 +169,9 @@ None — every capability has a single content hash.
 
 | Type | Count | Nodes |
 |------|-------|-------|
-| adr | 11 | (expected until docs `references` edges are mined) |
+| adr | 13 | (expected until docs `references` edges are mined) |
 | decision | 1 | (expected until docs `references` edges are mined) |
-| skill | 25 | root/api-documentation, root/asset-integrity-check, root/benefit-risk-assessor, root/dts-verification, root/ess-fire-risk-assessor, root/explain-me, root/finishing-a-development-branch, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control, root/gmp-deviation-capa, root/gmp-qrm, root/hazop-analysis, root/iso14971-risk-scorer, root/platform-command-lifecycle-manager, root/platform-skill-lifecycle-manager, root/process-hazard-screening, root/protocol-deviation-analyzer, root/psm-moc, root/sae-causality-assessor, root/safety-inspection-validator, root/signal-detector, root/source-command-commit-push-pr, root/standup-synthesizer, root/temperature-excursion-analyzer |
+| skill | 26 | root/api-documentation, root/asset-integrity-check, root/benefit-risk-assessor, root/compliance-gap, root/dts-verification, root/ess-fire-risk-assessor, root/explain-me, root/finishing-a-development-branch, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control, root/gmp-deviation-capa, root/gmp-qrm, root/hazop-analysis, root/iso14971-risk-scorer, root/platform-command-lifecycle-manager, root/platform-skill-lifecycle-manager, root/process-hazard-screening, root/protocol-deviation-analyzer, root/psm-moc, root/sae-causality-assessor, root/safety-inspection-validator, root/signal-detector, root/source-command-commit-push-pr, root/standup-synthesizer, root/temperature-excursion-analyzer |
 
 ## Skills Without `used_by` (G6)
 
@@ -358,4 +194,4 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-06), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
-- **unused** (0 sessions in 90 days) (99): co-safety/daily/audit-preparation, co-safety/daily/compliance-gap, co-safety/daily/risk-assessment, co-safety/investigation/hazop-analysis, root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/arc-flash-analyzer, root/asset-integrity-check, root/audit-preparation, root/benefit-risk-assessor, root/bsl-lab-aerosol-control-planner, root/chemical-risk-assessment, root/ci-triage, root/coke-oven-pah-heat-stress-planner, root/completion-inspection, root/compliance-gap, root/construction-permit-overview, root/contractor-onboarding, root/cosmetics-solvent-exposure-monitor, root/dangerous-cargo-handling-planner, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/dts-verification, root/emergency-response, root/environmental-compliance-checker, root/ess-fire-risk-assessor, root/evidence-collection-hot-work-permit, root/evidence-ledger, root/explain-me, root/fall-hazard-assessor, root/finishing-a-development-branch, root/gas-dispersion-analyzer, root/gateguard, root/ghs-classifier, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control … and 59 more
+- **unused** (0 sessions in 90 days) (93): co-safety/daily/audit-preparation, co-safety/daily/compliance-gap, co-safety/daily/risk-assessment, co-safety/investigation/hazop-analysis, root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/arc-flash-analyzer, root/asset-integrity-check, root/audit-preparation, root/benefit-risk-assessor, root/bsl-lab-aerosol-control-planner, root/chemical-risk-assessment, root/ci-triage, root/coke-oven-pah-heat-stress-planner, root/completion-inspection, root/compliance-gap, root/construction-permit-overview, root/contractor-onboarding, root/cosmetics-solvent-exposure-monitor, root/dangerous-cargo-handling-planner, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/dts-verification, root/emergency-response, root/environmental-compliance-checker, root/ess-fire-risk-assessor, root/evidence-collection-hot-work-permit, root/evidence-ledger, root/explain-me, root/fall-hazard-assessor, root/finishing-a-development-branch, root/gas-dispersion-analyzer, root/gateguard, root/ghs-classifier, root/glp-data-integrity-checker, root/glp-study-protocol-validator, root/gmp-change-control … and 53 more
