@@ -64,7 +64,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `co-safety/lib/checkpoint-manager.ts` | L2 | 1.0.0 | active | — | — | L2-only | — |
 | `co-safety/lib/auto-executor.ts` | L2 | 1.0.0 | active | — | — | L2-only | — |
 | `agent-delete.ts` | — | 1.0.2 | active | — | — | — | — |
-| `agent-lifecycle-audit.ts` | — | 1.10.1 | active | — | — | — | — |
+| `agent-lifecycle-audit.ts` | — | 1.11.0 | active | — | — | — | — |
 | `agent-list.ts` | — | 1.1.0 | active | — | — | — | — |
 | `agent-verify.ts` | — | 1.0.3 | active | — | — | — | — |
 | `analyze-git-history.ts` | — | 1.0.2 | active | — | — | — | — |
@@ -72,7 +72,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `audit.ts` | — | 2.76.0 | active | — | — | — | — |
 | `co-safety/audit-variant.ts` | L2 | 1.3.0 | active | — | — | L2-only | — |
 | `clear-pm-approval.ts` | — | 1.0.0 | active | — | — | — | — |
-| `dev-sync.ts` | — | 1.61.1 | active | — | — | — | — |
+| `dev-sync.ts` | — | 1.61.2 | active | — | — | — | — |
 | `dispatch-parallel.ts` | — | 1.1.2 | active | — | — | — | — |
 | `dispatch-serial.ts` | — | 1.1.3 | active | — | — | — | — |
 | `dispatch.ts` | — | 1.1.1 | active | — | — | — | — |
@@ -96,7 +96,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `co-safety/test-domain-scenarios.ts` | L2 | 1.1.0 | active | — | — | L2-only | — |
 | `co-safety/test-pharma-general-profile.ts` | L2 | 1.0.1 | active | — | — | L2-only | — |
 | `toolchain-check.ts` | L0 | 2.3.0 | active | —| —| L0+L1 | —|
-| `test-runner.ts` | — | 1.26.1 | active | — | — | — | — |
+| `test-runner.ts` | — | 1.26.2 | active | — | — | — | — |
 | `co-safety/test-runtime-tools.ts` | L2 | 1.0.1 | active | — | — | L2-only | — |
 | `translate-readme.ts` | — | 1.0.0 | active | — | — | — | — |
 | `co-safety/training-ingest.ts` | L2 | 1.0.0 | active | — | — | L2-only | — |
@@ -185,7 +185,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `validate-process.ts` | L0 | 1.0.0 | active | Process/stages validation (ADR-0083 DEG-P-*), distinctness check (`--determinism` flag) | —| L0+L1 | —|
 | `validate-raci.ts` | L0 | 1.2.1 | active | RACI validation per ADR-0083 DEG-R-01..05 + ADR-0084 DEG-R-06/07; DEG-R-06: human-accountable must match gate; DEG-R-07: actor_types key set must equal R/A/C/I union | —| L0+L1 | —|
 | `lib/dependency-guard.ts` | L0 | 1.0.2 | active | DEPENDENCY GUARD — scans delivered scripts' bare-package imports vs project package.json, reports missing packages in the upgrade plan (T-20260920-001) | —| L0+L1 | —|
-| `lib/upgrade-policy.ts` | L0 | 1.61.0 | active | exports `lifecyclelessText()` (equal-version agent drift) + `isDeliveredDiff()` (dev-sync 3.9 auto-E5, rollout hardening 2026-09-21) | —| L0+L1 | —|
+| `lib/upgrade-policy.ts` | L0 | 1.63.0 | active | exports `lifecyclelessText()` (equal-version agent drift) + `isDeliveredDiff()` (dev-sync 3.9 auto-E5, rollout hardening 2026-09-21) | —| L0+L1 | —|
 | `helpers/golden-reference-loader.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
 | `helpers/mirror-hygiene.ts` | L0 | 1.0.0 | active | v1.0.0 mirror-hygiene scanner (R6, spec docs/designs/2026-09-25-verifier-platform-expansion-design.md): a platform skill mirror contains only skill directories; stray files (SKILLS.md/README*.md) and non-skill dirs are findings; wired into validate-templates checkMirrorHygiene (WARN soak) | —| L0+L1 | —|
 | `helpers/registries/capability-registry.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
