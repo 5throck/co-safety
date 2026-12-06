@@ -10,6 +10,9 @@ All notable changes to Safety OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+- **[2026-12-06]**: chore(upgrade): template sync v0.33.0 (28 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.33.0)
+
+- **[2026-12-06]**: **Changed**: flat-layout skill rollout (ADR-0009) — `docs/_shared/domain-onboarding-guide{,_ko}.md` document the flat skill layout and the `--skill-layout flat` opt-in (gated on the delivered `new-domain.ts` v1.1.3+); `scripts/co-safety/safety-audit.ts` v4.10.2 accepts the dual qrm skill path (`skills/gmp-qrm/SKILL.md` and `skills/domains/industry/gmp/qrm/SKILL.md`).
 - **[2026-12-02]**: fix(memory): restore blocks dropped or fused by merges 96235ee and be853bf (PRs #253/#254) — separate the T-20261129-008 spec-sweep entry (original body kept verbatim before its required sections) in memory/2026-11-29.md, and re-separate the two end-of-file session blocks in memory/2026-12-02.md; clears the dev-sync step 3.88 union-verify block
 - **[2026-12-02]**: chore(commands): render 7 missing .gemini/commands/*.toml and fill docs/project.md Description/Type (T-20261202-008)
 - **[2026-12-01]**: **Added**: `test-suites.json` — ADR-0106 project-owned test manifest (T-20261129-007 fleet adoption sweep; PM ruling: declared = discovered today, no behavior change). Empty declared-suite set: the repo's real layout is exactly the fleet baseline (flat `scripts/tests/*.test.ts`) plus, where present, the auto-run builtin `unit` (`tests/unit`), so `bun scripts/test-runner.ts all` now provably discovers every real test and fails closed on regressions.
