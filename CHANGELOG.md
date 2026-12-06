@@ -10,6 +10,7 @@ All notable changes to Safety OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+- **[2026-12-06]**: fix(repo): the project was misclassified as region-neutral because `docs/countries/ACTIVE.md` was missing — `docs/countries/KR.md`, `regulations/KR/` (a KR-scoped asset in the `country_scoped_assets` registry) and ADR-0002/ADR-0007 (the `k-*` skill family, `k-law` as sole live-statute source) all show the operating jurisdiction is Korea. The KR profile is now recorded in `docs/countries/ACTIVE.md`, the `k-*` skill family and the six Korea env keys in `.env.sample` are confirmed restored and in place, and the superseding PR #268 (which had removed them) is closed unmerged with its branch history kept. Design Gate: EXEMPT E3.
 - **[2026-12-06]**: chore(upgrade): template sync v0.33.0 (28 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.33.0)
 
 - **[2026-12-06]**: **Changed**: flat-layout skill rollout (ADR-0009) — `docs/_shared/domain-onboarding-guide{,_ko}.md` document the flat skill layout and the `--skill-layout flat` opt-in (gated on the delivered `new-domain.ts` v1.1.3+); `scripts/co-safety/safety-audit.ts` v4.10.2 accepts the dual qrm skill path (`skills/gmp-qrm/SKILL.md` and `skills/domains/industry/gmp/qrm/SKILL.md`).
