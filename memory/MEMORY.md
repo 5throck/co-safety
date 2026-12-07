@@ -9,6 +9,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-08](2026-12-08.md) | chore(delivery): add scripts/lib/spec-record-gates.ts v1.0.0 with its SCRIPTS.md row (T-20261207-006 delivery follow-up) |
 | [2026-12-07](2026-12-07.md) | chore(delivery): add scripts/battery.ts v1.2.0 and its SCRIPTS.md row (T-20261206-008) |
 | [2026-12-06](2026-12-06.md) | chore(safety): flat skill layout guide + dual-path qrm audit |
 | [2026-12-05](2026-12-05.md) | chore(codex): increase project instruction limit |
@@ -17,7 +18,7 @@
 | [2026-12-02](2026-12-02.md) | chore(commands): render missing gemini command toml files |
 | [2026-12-02](2026-12-02.md) | fix(memory): add required sections to 2026-11-29 spec sweep entry |
 | [2026-12-01](2026-12-01.md) | ci(ci): workspace sync (6 files) |
-| [2026-11-30](2026-11-30.md) | docs(docs): workspace sync (3 files) |
+| 2026-11-30 | docs(docs): workspace sync (3 files) |
 | 2026-11-29 | upgrade template to 0.32.2 |
 | 2026-11-28 | chore: upgrade template to 0.31.0 - nightly sync wave 2026-11-28 (core scripts + common skills mirrors) |
 | 2026-11-27 | chore(skills): workspace sync — delivery wave 3 (8 adjudicated skill rows + script bumps) |
