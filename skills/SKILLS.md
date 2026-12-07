@@ -125,7 +125,7 @@ Generated: 2026-09-12T01:28:07.508Z
 | `benefit-risk-assessor` | 1.0.0 | active | gvp-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `bsl-lab-aerosol-control-planner` | 1.0.0 | active | biotech-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `chemical-risk-assessment` | 1.1.0 | active | msds-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `ci-triage` | 0.2.1 | active | pm | 2026-11-26 | — | CI failure triage and owner routing for scheduled health-check issues |
+| `ci-triage` | 0.2.2 | active | pm | 2026-12-06 | — | CI failure triage and owner routing for scheduled health-check issues |
 | `coke-oven-pah-heat-stress-planner` | 1.0.1 | active | steelmaking-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `completion-inspection` | 1.0.0 | active | gasterm-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `compliance-gap` | 1.0.0 | active | compliance-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -177,7 +177,7 @@ Generated: 2026-09-12T01:28:07.508Z
 | `platform-skill-lifecycle-manager` | 1.1.1 | active | pm | 2026-11-27 | — | Mirrored 2026-09-04 from .claude/skills |
 | `pre-construction-technical-review` | 1.0.0 | active | gasterm-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `process-hazard-screening` | 1.0.0 | active | ehschem-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `project-review` | 1.3.5 | active | pm | 2026-10-11 | — | — |
+| `project-review` | 1.3.5 | active | pm | 2026-12-05 | — | — |
 | `protocol-deviation-analyzer` | 1.0.0 | active | gcp-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `psm-loto` | 1.0.0 | active | psm-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `psm-moc` | 1.0.0 | active | psm-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -195,7 +195,7 @@ Generated: 2026-09-12T01:28:07.508Z
 | `skill-lifecycle-manager` | 1.5.2 | active | pm | 2026-11-27 | — | Skill Request Workflow (agent-initiated, PM-approved) + Deprecation & Removal |
 | `source-command-commit-push-pr` | 1.0.3 | active | pm | — | — | Redirects commit+push+PR requests to /sync (mirrored 2026-09-04 from .claude/skills) |
 | `standup-synthesizer` | 1.1.0 | active | pm | 2026-11-06 | — | Daily standup digest synthesizer aggregating commits, issues, PRs, and blockers |
-| `sync` | 1.11.1 | active | automation-engineer | 2026-12-03 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
+| `sync` | 1.12.0 | active | automation-engineer | 2026-12-06 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
 | `tank-integrity-validator` | 1.0.0 | active | gasterm-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `tar-planning` | 1.1.0 | active | ehschem-agent | — | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `team-builder` | 1.2.0 | active | pm | 2026-10-26 | — | — |
@@ -210,4 +210,4 @@ Generated: 2026-09-12T01:28:07.508Z
 | `design-foundation` | 1.1.1 | active | design-system-lead | 2026-11-12 | — | — |
 | `service-design` | 1.1.0 | active | pm | 2026-09-27 | — | — |
 | `evidence-collection-hot-work-permit` | 1.0.0 | active | safety-workflow-manager | 2026-10-30 | — | — |
-| `delegate-to-hub` | 1.1.0 | active | pm | 2026-11-02 | — | — |
+| `delegate-to-hub` | 1.2.0 | active | pm | 2026-12-06 | — | — |

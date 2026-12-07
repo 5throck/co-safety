@@ -23,7 +23,7 @@
 | `root/benefit-risk-assessor` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/bsl-lab-aerosol-control-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/chemical-risk-assessment` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/ci-triage` | L3 | 0.2.1 | root/automation-engineer | — | — | — | — |
+| `root/ci-triage` | L3 | 0.2.2 | root/automation-engineer | — | — | — | — |
 | `root/coke-oven-pah-heat-stress-planner` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/completion-inspection` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/compliance-gap` | L3 | 1.0.0 | — | — | — | — | — |
@@ -32,7 +32,7 @@
 | `root/cosmetics-solvent-exposure-monitor` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/dangerous-cargo-handling-planner` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/decision-record` | L3 | 1.2.0 | — | — | root/documentation-writing (composes_with), root/evidence-ledger (composes_with) | — | — |
-| `root/delegate-to-hub` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/delegate-to-hub` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/design-foundation` | L3 | 1.1.1 | root/design-system-lead | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
 | `root/documentation-writing` | L3 | 1.0.3 | — | — | root/team-builder (composes_with) | — | — |
 | `root/dts-verification` | L3 | 1.0.0 | — | — | — | — | — |
@@ -97,7 +97,7 @@
 | `root/skill-lifecycle-manager` | L3 | 1.5.2 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/sync` | L3 | 1.11.1 | root/automation-engineer | — | — | — | — |
+| `root/sync` | L3 | 1.12.0 | root/automation-engineer | — | — | — | — |
 | `root/tank-integrity-validator` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/tar-planning` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
@@ -163,7 +163,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261013-02` | decision | `root/sync` | — | — |
 | `dec:DEC-20261013-03` | decision | `root/sync` | — | — |
 | `dec:DEC-20261110-01` | decision | — | — | — |
-| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/audit-preparation`, `root/contractor-onboarding`, `root/emergency-response`, `root/fall-hazard-assessor`, `root/ghs-classifier`, `root/k-law`, `root/msds-parser`, `root/permit-to-work`, `root/psm-loto`, `root/risk-assessment`, `root/skill-lifecycle-manager`, `root/tar-planning`, `root/tool-box-meeting` | — | — |
+| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/audit-preparation`, `root/contractor-onboarding`, `root/delegate-to-hub`, `root/emergency-response`, `root/fall-hazard-assessor`, `root/ghs-classifier`, `root/k-law`, `root/msds-parser`, `root/permit-to-work`, `root/psm-loto`, `root/risk-assessment`, `root/skill-lifecycle-manager`, `root/tar-planning`, `root/tool-box-meeting` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
 
