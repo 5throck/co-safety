@@ -10,6 +10,8 @@ All notable changes to Safety OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+- **[2026-12-08]**: chore(upgrade): template sync v0.33.1 + R4 readiness disposition — accepted divergence (keep-project) re-reviewed for `docs/_shared/domain-onboarding-guide.md`. The project guide is kept: it documents the ADR-0009 flat skill layout (the permanent project decision; workspace ADR-0075 fleet standard) and its bilingual pair `domain-onboarding-guide_ko.md` carries the same rollout note, so adopting the template's nested-default guide would desync the Korean pair and drop the flat-specific tree/migration content. The template's `new-domain.ts` v1.1.3 (delivered in this sync) adds `--skill-layout`; the kept guide already instructs `--skill-layout flat` once that script lands. Design Gate: EXEMPT E5 (engine-scaffolded template sync).
+
 - **[2026-12-06]**: fix(repo): the project was misclassified as region-neutral because `docs/countries/ACTIVE.md` was missing — `docs/countries/KR.md`, `regulations/KR/` (a KR-scoped asset in the `country_scoped_assets` registry) and ADR-0002/ADR-0007 (the `k-*` skill family, `k-law` as sole live-statute source) all show the operating jurisdiction is Korea. The KR profile is now recorded in `docs/countries/ACTIVE.md`, the `k-*` skill family and the six Korea env keys in `.env.sample` are confirmed restored and in place, and the superseding PR #268 (which had removed them) is closed unmerged with its branch history kept. Design Gate: EXEMPT E3.
 - **[2026-12-06]**: chore(upgrade): template sync v0.33.0 (28 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.33.0)
 

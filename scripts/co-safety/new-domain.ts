@@ -6,16 +6,17 @@
  * docs/_shared/domain-onboarding-guide.md.
  *
  * Usage:
- *   bun scripts/co-safety/new-domain.ts <name> <tier> [industry-profile] [--force]
+ *   bun scripts/co-safety/new-domain.ts <name> <tier> [industry-profile] [--force] [--skill-layout flat|nested]
  *
  * Example:
  *   bun scripts/co-safety/new-domain.ts cosmetics industry cosmetics
  *
- * @version 1.1.1
- * v1.1.1 (2026-12-05, CodeQL js/regex-injection): domain name validated; schema pattern escapes metacharacters.
- * v1.1.0 (2026-11-12): Input validation — domain/profile names must be
- *   kebab-case (rejects path traversal, uppercase, leading digits) — and a
- *   profile overwrite guard with --force (review finding M11).
+ * @version 1.1.3
+ * v1.0.2 (2026-10-28, T-20261028-005): the emitted agent frontmatter meets the
+ *   current gate standard — scalar `tier: medium` (ADR-0102; the agent-quality-
+ *   recursive gate FAILs the legacy per-platform map) and the schema-required
+ *   `version: "1.0.0"`; `model: inherit` dropped. Block-form lifecycle with
+ *   last_updated. Body stays an onboarding stub (authored in SOP step 3).
  * v1.0.1 (2026-07-11): Fixed stale agent-template comment claiming "min 2 for
  *   functional" legal_basis sources — policy has required min 3 for all domains
  *   since 2026-07-05 (see domain-config.ts DEFAULT_MIN_LEGAL_BASIS).
@@ -30,33 +31,45 @@ const CYAN = '\x1b[36m';
 const YELLOW = '\x1b[33m';
 const RESET = '\x1b[0m';
 
+const argv = process.argv.slice(2);
+const positional: string[] = [];
+let force = false;
+let skillLayout: 'flat' | 'nested' = 'nested';
+let sawLayout = false;
+for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--force') {
+        force = true;
+    } else if (argv[i] === '--skill-layout') {
+        const value = argv[++i];
+        if (sawLayout || (value !== 'flat' && value !== 'nested')) {
+            console.error(`${RED}--skill-layout must be supplied once with flat or nested${RESET}`);
+            process.exit(1);
+        }
+        skillLayout = value;
+        sawLayout = true;
+    } else {
+        positional.push(argv[i]);
+    }
+}
+const [name, tierArg, profileArg] = positional;
+const tier = tierArg as 'functional' | 'industry';
+const profile = profileArg || name;
 const NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
 
-// Positional scan that skips flags, so --force can appear in any position
-// without disturbing the <name> <tier> [profile] argument order.
-const argv = process.argv.slice(2);
-const force = argv.includes('--force');
-const positionals = argv.filter(a => !a.startsWith('--'));
-const name = positionals[0];
-const tier = positionals[1] as 'functional' | 'industry';
-const profile = positionals[2] || name;
-
-if (!name || !/^[a-z0-9][a-z0-9-]*$/.test(name) || !tier || !['functional', 'industry'].includes(tier)) {
-    console.error(`${RED}Usage: bun scripts/co-safety/new-domain.ts <name> <tier:functional|industry> [profile] [--force]${RESET}`);
+if (!name || !NAME_PATTERN.test(name) || !profile || !NAME_PATTERN.test(profile) || !tier || !['functional', 'industry'].includes(tier) || positional.length > 3) {
+    console.error(`${RED}Usage: bun scripts/co-safety/new-domain.ts <name> <tier:functional|industry> [profile] [--force] [--skill-layout flat|nested] (names: lowercase letters, digits, hyphens; start with a letter)${RESET}`);
     console.error(`${YELLOW}Example: bun scripts/co-safety/new-domain.ts cosmetics industry cosmetics${RESET}`);
-    process.exit(1);
-}
-if (!NAME_PATTERN.test(name)) {
-    console.error(`${RED}❌ Invalid domain name '${name}': must match ${NAME_PATTERN} (lowercase letters, digits, hyphens; must start with a letter)${RESET}`);
-    process.exit(1);
-}
-if (!NAME_PATTERN.test(profile)) {
-    console.error(`${RED}❌ Invalid profile name '${profile}': must match ${NAME_PATTERN} (lowercase letters, digits, hyphens; must start with a letter)${RESET}`);
     process.exit(1);
 }
 
 const ROOT = process.cwd();
 const tierPath = tier;
+const profileFile = path.join(ROOT, 'industry-profiles', `${profile}.yaml`);
+
+if (fs.existsSync(profileFile) && !force) {
+    console.error(`${RED}❌ Profile file 'industry-profiles/${profile}.yaml' already exists — refusing to overwrite. Re-run with --force to overwrite it.${RESET}`);
+    process.exit(1);
+}
 
 console.log(`${CYAN}=== Domain Scaffolding: ${name} (${tier}) ===${RESET}\n`);
 
@@ -74,8 +87,7 @@ const dirs = [
     `agents/domains/${tierPath}/${name}`,
     `docs/domains/${tierPath}/${name}`,
     `evidence-models/domains/${tierPath}/${name}`,
-    // skills are flat per ADR-0075 (workspace standards) — new domain skills are
-    // added at skills/<skill-name>/ with metadata.type: domain + mirror: false
+    ...(skillLayout === 'nested' ? [`skills/domains/${tierPath}/${name}`] : []),
     `workflows/domains/${tierPath}/${name}`,
 ];
 for (const dir of dirs) {
@@ -89,10 +101,13 @@ fs.writeFileSync(agentFile, `---
 name: ${name}-agent
 role: specialist
 status: active
-tier: {claude: medium, gemini-cli: medium, antigravity: medium}
-model: inherit
+version: "1.0.0"
+tier: medium
 description: "${name} domain specialist"
-lifecycle: {phase: production, created: "${new Date().toISOString().split('T')[0]}"}
+lifecycle:
+  phase: production
+  created: "${new Date().toISOString().split('T')[0]}"
+  last_updated: "${new Date().toISOString().split('T')[0]}"
 ---
 
 ## Section A — Legal Basis
@@ -123,11 +138,6 @@ Trigger: "TODO: Add trigger phrases"
 console.log(`${GREEN}✓ Step 3: Agent template created${RESET}`);
 
 // ── Step 4: Author Industry Profile ─────────────────────────────────
-const profileFile = path.join(ROOT, 'industry-profiles', `${profile}.yaml`);
-if (fs.existsSync(profileFile) && !force) {
-    console.error(`${RED}❌ Profile file 'industry-profiles/${profile}.yaml' already exists — refusing to overwrite. Re-run with --force to overwrite it.${RESET}`);
-    process.exit(1);
-}
 fs.writeFileSync(profileFile, `# ${profile} Industry Profile — ${name} Domain (v1)
 name: ${profile}
 display_name: "${name}"

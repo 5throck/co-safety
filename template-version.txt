@@ -1,5 +1,5 @@
 variant=co-safety
-version=0.33.0
+version=0.33.1
 platform=all
 country=KR
-upgraded=2026-12-06T07:00:42.496Z
+upgraded=2026-12-07T18:26:31.292Z
