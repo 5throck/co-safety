@@ -79,3 +79,39 @@ Adopt the full KR country-scoped skill family into this project:
   manifest-adoption safety rule (v1.17.1)
 - `agents/_shared/legal-agent.md` — k-law Live Statute Resolution Protocol
 - 2026-09-12 project consistency audit — finding P1-1 (k-law ghost skill)
+
+## Amendment 1 (2026-12-09): Decision 2 Manifest Registration Completed
+
+Decision 2 was recorded as adopted on 2026-09-12 but was never written to the
+manifest it names. `variant.json` `skill_manifest.variant_specific` carried the
+five workflow skills only, so the anti-prune safety net described in Decision 2
+did not exist: the six k-* skills were protected by the `country=KR` provenance
+line alone, and an upgrade that lost that line could silently prune them
+(finding of the 2026-12-09 ADR audit).
+
+The six entries are now registered, one per skill, following the existing
+five-entry shape (`name`, `layer: root`, `used_by_agents`, `legal_basis`,
+`platform_parity`):
+
+| Skill | Owner agent (from `AGENTS.md` §6) | Additional `used_by_agents` |
+|-------|-----------------------------------|-----------------------------|
+| `k-law` | legal-agent | compliance-agent, safety-governance-manager, public-data-analyst |
+| `k-dart` | compliance-agent | public-data-analyst |
+| `k-kosis` | reporting-agent | public-data-analyst |
+| `k-krx` | compliance-agent | public-data-analyst |
+| `k-ecos` | reporting-agent | public-data-analyst |
+| `k-opendata` | compliance-agent | public-data-analyst |
+
+Two value choices are deliberate and differ from the five workflow entries:
+
+- `legal_basis` cites the statutory duties each skill supports (3 articles per
+  skill), drawn from the `regulations/KR/` coordinate registries (OSHA-KR,
+  SAPA) whose article titles are live-verified via `k-law`. It does not cite the
+  public-data access statutes, which are outside those registries.
+- `platform_parity: required`, not `not-required`: the six reference skills are
+  delivered to all five platform mirrors in this project (`.claude/skills/`,
+  `.gemini/skills/`, `.agents/skills/`, `.codex/skills/`, `.hermes/skills/`),
+  whereas the five workflow skills are canonical-only and never mirrored.
+
+Decision 2 now holds as written. `public-data-analyst` is listed for every
+skill because its frontmatter `required_skills` names all six.

@@ -95,6 +95,92 @@
           "중대재해처벌법 제4조 (안전·보건 확보 의무)"
         ],
         "platform_parity": "not-required"
+      },
+      {
+        "name": "k-law",
+        "layer": "root",
+        "used_by_agents": [
+          "legal-agent",
+          "compliance-agent",
+          "safety-governance-manager",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "산업안전보건법 제36조 (위험성평가 실시)",
+          "산업안전보건법 제13조 (기술 또는 작업환경에 관한 표준)",
+          "중대재해처벌법 제4조 (사업주와 경영책임자등의 안전 및 보건 확보의무)"
+        ],
+        "platform_parity": "required"
+      },
+      {
+        "name": "k-dart",
+        "layer": "root",
+        "used_by_agents": [
+          "compliance-agent",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "중대재해처벌법 제5조 (도급·용역·위탁 등 관계에서의 안전·보건 확보의무)",
+          "산업안전보건법 제61조 (도급 사업 안전보건 조치)",
+          "중대재해처벌법 제4조 (사업주와 경영책임자등의 안전 및 보건 확보의무)"
+        ],
+        "platform_parity": "required"
+      },
+      {
+        "name": "k-kosis",
+        "layer": "root",
+        "used_by_agents": [
+          "reporting-agent",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "산업안전보건법 제57조 (산업재해 기록·보고 (3년 보존))",
+          "산업안전보건법 제14조 (안전·보건 계획 수립 및 이사회 보고·승인)",
+          "중대재해처벌법 제4조 (사업주와 경영책임자등의 안전 및 보건 확보의무)"
+        ],
+        "platform_parity": "required"
+      },
+      {
+        "name": "k-krx",
+        "layer": "root",
+        "used_by_agents": [
+          "compliance-agent",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "중대재해처벌법 제5조 (도급·용역·위탁 등 관계에서의 안전·보건 확보의무)",
+          "산업안전보건법 제62조 (안전보건 협조 의무)",
+          "중대재해처벌법 제4조 (사업주와 경영책임자등의 안전 및 보건 확보의무)"
+        ],
+        "platform_parity": "required"
+      },
+      {
+        "name": "k-ecos",
+        "layer": "root",
+        "used_by_agents": [
+          "reporting-agent",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "중대재해처벌법 제4조 (사업주와 경영책임자등의 안전 및 보건 확보의무)",
+          "산업안전보건법 제14조 (안전·보건 계획 수립 및 이사회 보고·승인)",
+          "중대재해처벌법 제16조 (정부의 사업주 등에 대한 지원 및 보고)"
+        ],
+        "platform_parity": "required"
+      },
+      {
+        "name": "k-opendata",
+        "layer": "root",
+        "used_by_agents": [
+          "compliance-agent",
+          "public-data-analyst"
+        ],
+        "legal_basis": [
+          "산업안전보건법 제103조 (유해·위험기계등의 안전 관련 정보의 종합관리)",
+          "중대재해처벌법 제13조 (중대산업재해 발생사실 공표)",
+          "산업안전보건법 제57조 (산업재해 기록·보고 (3년 보존))"
+        ],
+        "platform_parity": "required"
       }
     ]
   },
