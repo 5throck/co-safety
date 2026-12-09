@@ -2,11 +2,11 @@
 name: sync
 description: Runs the full project sync pipeline — lifecycle update, audit, L0→L1 publish, commit, push, and PR creation.
 version: 1.12.0
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-03
 status: active
-scope: common
+scope: co-safety
 l2_propagate: true
-owner: automation-engineer
+owner: pm
 prerequisites: Bun runtime
 metadata:
   type: process
@@ -96,9 +96,7 @@ Runs the full project sync pipeline (`scripts/dev-sync.ts`). This is the single 
 | 3.95b | Typecheck Gate | **FATAL** (L0) | Runs `scripts/typecheck.ts` — `tsc --noEmit` over `scripts/` against the zero-error baseline (`scripts/helpers/typecheck-baseline.json`; T-20260910-012). Root context only; L1+ contexts skip cleanly via the missing-baseline guard. Never raise the error count — fix the error instead |
 | 3.96c | Session-Evidence Skill Review | non-fatal | Runs `skill-session-review.ts` — accumulates Observed Symptom + Evidence from the day's `## Skills Used` section into `memory/skill-review/` (diagnosis/candidate left empty for human triage); plus a non-fatal full `skill-dependency-analysis.ts --report` pass (SkillHone-inspired loop; design doc `docs/designs/2026-09-06-skill-session-review-design.md`) |
 | 3.97 | Governance Reflection Gate | **FATAL** (L0) | Runs `verify-adr-governance.ts --strict` — blocks sync when post-cutoff Accepted ADRs lack governance-doc references (ADR-0059 Stages 2+2b: unlinked-ADR and marker-drift findings block); skipped in scaffolded projects (L0-only validator) |
-| 4.5 | L0 to L1 Publish | **FATAL** (L0) / non-fatal (L1) | Propagates scripts, skills, commands, docs via `propagate-to-templates.ts --apply`; fatal only in L0 context (context.md present) |
 | 4.52 | Template Dependency Sync | **FATAL** (L0) | Runs `sync-template-deps.ts --apply` — aligns shared dependency versions from root `package.json` into `templates/common/package.json` and regenerates `bun.lock` (shared keys only; root-only deps never added, template-only deps never removed); workspace-root gated |
-| 4.62 | Cascade Re-publish | **FATAL** (L0) / non-fatal (L1) | Re-runs propagate-to-templates.ts --apply after skill sync — heals template platform skill copies (templates/common/.claude/.gemini/.agents/skills) changed by step 4.6 within the same sync; same gating and fatality as step 4.5 |
 | 4.6 | Skill Sync to Platforms | non-fatal | Runs `sync-skills.ts` to distribute skills to `.claude/skills/`, `.gemini/skills/`, `.agents/skills/`; warnings only |
 | 4.7 | VERSION_MANIFEST.md Generation | **FATAL** | Generates `VERSION_MANIFEST.md` via `generate-version-manifest.ts` |
 | 4.85 | Version-Bump Test Gate | **FATAL** | When the task-staged change set bumps a version (a `SKILL.md` frontmatter `version:` line or a script `@version` header line changed), runs `bun run test:unit` BEFORE the audit gate; a failing suite blocks the sync. Skipped cleanly when `package.json` has no `test:unit` script (L1+ projects) and when nothing staged bumps a version. No escape env var — fix the tests or unstage the bump (detection: `scripts/helpers/version-bump.ts`; user directive 2026-10-08) |
@@ -114,7 +112,7 @@ Runs the full project sync pipeline (`scripts/dev-sync.ts`). This is the single 
 These two steps run ONLY when the detection gate is ON. The gate check below is UNCONDITIONAL — every sync performs it and must state the outcome (on/off) in its log; silently skipping the check itself is a process violation. When the gate is OFF, steps 5–6 are skipped entirely and /sync behavior is byte-identical to the pre-detection pipeline (zero new artifacts, zero new behavior — AC-1 of `docs/designs/2026-11-17-sync-auto-detection-design.md`).
 
 5. **Detection & filing — CONDITIONAL (gate check first, design §5.2/§5.4/§5.8)**:
-   1. **Gate check (always performed)**: read the project's `variant.json` top-level `syncDetection` block AND check whether this sync invocation carried a `--detect-backport` argument. Gate is ON iff `syncDetection.enabled: true` (config) OR the invocation carried `--detect-backport` (one-off override; explicit argument > config). Absent key / `enabled: false` / no argument = feature OFF — log `sync-detection: disabled (feature off)` and skip steps 5.2–6 entirely. A malformed `syncDetection` block is treated as OFF by the detector with a stderr warning; the shape is validated loudly by `validate-templates.ts` (check `sync-detection`), so fix the config instead of relying on the silent OFF.
+   1. **Gate check (always performed)**: read the project's `variant.json` top-level `syncDetection` block AND check whether this sync invocation carried a `--detect-backport` argument. Gate is ON iff `syncDetection.enabled: true` (config) OR the invocation carried `--detect-backport` (one-off override; explicit argument > config). Absent key / `enabled: false` / no argument = feature OFF — log `sync-detection: disabled (feature off)` and skip steps 5.2–6 entirely. A malformed `syncDetection` block is treated as OFF by the detector with a stderr warning; the shape is validated loudly by `the L0 template lifecycle validator` (check `sync-detection`), so fix the config instead of relying on the silent OFF.
    2. **Run the detector**: `bun scripts/detect-backport.ts --json > "$(git rev-parse --git-dir)/detect-backport-report.json"` — pass `--detect-backport` as well when the gate source is the invocation argument. The script reads only project-local facts (never diffs against `templates/`), writes the report + dedupe state to `<git-dir>/` (outside the working tree, never committed), and prints a console summary. Read the report (schema `detect-backport-report/1`).
    3. **Filing** (§5.4 single channel — the upstream-request MCP for both kinds; `upstream_request_create`):
       - `template-defect` candidates with disposition `within-cap` and `suggested_action: file-upstream` → file via `upstream_request_create` with `suspected_layer` from the claim class (delivered-common file → L1, variant-delivered file → L2, ambiguous → unsure), the report's `affected_paths`, and `drafted_symptom` as input. The session reviews and may refine the wording before calling (the script's text is declarative input, not the verbatim contract).
@@ -128,8 +126,8 @@ These two steps run ONLY when the detection gate is ON. The gate check below is 
 6. **Auto-merge close-out — CONDITIONAL (gate ON only; design §5.6; SSOT ADR-0105)**: merge the flow's own landing PR by the predicate below, then apply the same predicate at close-out to open self-authored PRs. The skill cites the ADR-0105 conditions rather than redefining them:
    1. **Author guard**: PR author is this project's own automation identity or the user (ADR-0105 condition 4); a PR carrying foreign/ridden commits is never merged (condition 5) — report it instead.
    2. **Protected-path guard**: the PR's changed files intersect no governance-control path — `.githooks/**`, `scripts/hooks/**`, `.claude/settings.json`, `.gemini/settings.json`, `docs/context.md`, `scripts/SCRIPTS.md` (ADR-0105 §2 protected-path class, project layout). Hit → human merge only.
-   3. **Checks-green arm — via the gate**: run `bun scripts/merge-gate.ts --repo <owner/repo> --pr <n> --json --record "$(git rev-parse --git-dir)/merge-gate-<n>.json" --account-scope-confirmed --secrets-scan --wall-count <n> --cap 16`. Exit 0 with verdict `GREEN` means at least one completed check and zero failures. An empty rollup is NOT green (the gate returns `EMPTY` and refuses); "no checks appeared" never merges.
-   4. **Billing-block arm — automated gate (ADR-0105 Decision 3, re-authorized 2026-12-06; DEC-20261206-01)**: the same command exits 0 with verdict `BILLING_WALL`. The gate mechanically proves never-started evidence (`startup_failure` run + billing annotation + `runner_id 0` + zero steps — condition 1), runs `scripts/battery.ts` with exit codes as the verdict (condition 3), and enforces the author allowlist, fork refusal, foreign-ride detection, and the per-night cap (conditions 4, 5, 7). With `--secrets-scan` it runs `.github/gitleaks-full.toml` over the merge pathspec (condition 6). Merge the PR and record `test-integrity: unverified` plus the gate's evidence JSON in the task log (condition 8). `--account-scope-confirmed` is the caller's assertion of the account-wide billing state tracked in T-20261110-008 / DEC-20261110-03 (condition 2). Exit 1 → leave the PR open and report the gate's reasons.
+   3. **Checks-green arm**: `gh pr checks` reports all checks succeeded (a repo with no CI workflows qualifies vacuously — nothing ever ran to fail).
+   4. **Billing-block arm** (ADR-0105 conditions 1–2, standing disposition): the head SHA has a startup_failure-class failure — annotation "recent account payments have failed or your spending limit needs to be increased", `runner_id 0`, zero steps. "No checks appeared" is not evidence; the wall is the known account-level state (T-20261110-008 / DEC-20261110-03), not re-diagnosed per PR. Conditions 3/7/8 are satisfied at project scope: dev-sync's own audit/typecheck/test gates already ran locally before this PR exists, the session merges only its own 1–N PRs (no wave), and the merge evidence lands in the task log.
    5. **Never-merge floor**: any other failure class (test failure, timeout, missing required check that is not startup_failure) → the PR stays open and the failing condition is reported. Real failures never auto-merge.
    - **Close-out**: after the landing PR resolves, enumerate `gh pr list --state open`, apply the predicate to each self/user-authored PR, merge qualifying ones (squash/merge per repo convention), and report any that stay open with the failing condition. Foreign-authored PRs are reported, never merged.
 
@@ -160,8 +158,6 @@ Step 2 tags its session-summary block with `<!-- dev-sync:session branch=<branch
 ## Related Skills
 
 - `scripts/dev-sync.ts` — Core sync pipeline implementation
-- `scripts/merge-gate.ts` — Verdict-only merge gate for the green and billing-wall arms (ADR-0105 Decision 3, re-authorized 2026-12-06; design `docs/designs/2026-12-06-billing-fallback-merge-gate-design.md`)
-- `scripts/battery.ts` — Compensation battery the gate runs when GitHub Actions is billing-blocked (exit codes are the verdict)
 - `scripts/detect-backport.ts` — Opt-in detection script invoked by conditional step 5 (gate: `variant.json` `syncDetection` or `--detect-backport`; design `docs/designs/2026-11-17-sync-auto-detection-design.md`)
 - `skills/gateguard/SKILL.md` — Pre-edit quality gate (run before edits that lead to sync)
 - `context.md §3` — PR workflow and branch rules
