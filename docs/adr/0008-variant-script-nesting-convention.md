@@ -60,3 +60,30 @@ ADR-0038 convention), making `scripts/co-safety/` the natural variant root.
 - `scripts/co-safety/SCRIPTS.md` — variant script registry
 - Workspace ADR-0038 — pluggable variant audit hook convention
 - Workspace ADR-0036 — TypeScript-only core script policy
+
+## Amendment 1 (2026-12-09): Hook Declaration Surface Clarified
+
+Items 3 and 5 read as if `variant.json` carried a `script_manifest`. In this
+project it does not: `variant.json` declares no `script_manifest` block at all,
+so there is no explicit `audit-variant` declaration to point at.
+
+The hook still runs, because `scripts/audit.ts` §27 resolves it by convention in
+a fixed candidate order: a `script_manifest.local` entry named `audit-variant`
+when one is declared, then `scripts/audit-variant.ts`, then
+`scripts/<variant>/audit-variant.ts`. With no declaration, the third candidate
+selects `scripts/co-safety/audit-variant.ts` — this project's hook — so item 3's
+pluggable-hook contract holds without a manifest entry.
+
+Two surfaces differ by design, and the difference is intentional:
+
+- The template mirror `templates/co-safety/variant.json` declares the hook in
+  `script_manifest.local` (with `variant_scripts_dir`), and the workspace-side
+  regression check (`audit.ts` §28) validates that declaration against the
+  template tree.
+- The project side resolves the same path by convention.
+
+A project-level declaration was considered and rejected as the riskier option.
+The co-safety `script_manifest` shape requires `local` as a complete map of
+directly-invokable variant scripts, so declaring only the hook would leave the
+other fourteen scripts under `scripts/co-safety/` undeclared and invite
+reverse-reconciliation drift of the `B-03r` class. No decision changes.

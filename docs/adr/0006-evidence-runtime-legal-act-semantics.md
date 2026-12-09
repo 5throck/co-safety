@@ -65,4 +65,18 @@ personal data governed by PIPA Articles 15 (collection/consent) and 21
 - `scripts/co-safety/training-ingest.ts` v1.0.0 — training ingestion runtime
 - `scripts/co-safety/risk-register-rollup.ts` v1.0.0 — register consolidation runtime
 - `scripts/lib/evidence-validator.ts` — shared evidence validation core
-- `evidence-models/_shared/training-record.json`, `risk-register-record.json` — target schemas
+- `evidence-models/domains/functional/training/training-record.json` — training
+  record schema (Decision 2 target; `scripts/co-safety/training-ingest.ts`
+  `SCHEMA_PATH`)
+- `evidence-models/domains/functional/risk-assessment/risk-register-record.json`
+  — risk register schema (Decisions 1 and 4 target;
+  `scripts/co-safety/risk-register-rollup.ts` `RR_SCHEMA_PATH`)
+
+## Amendment 1 (2026-12-09): Schema Reference Paths Corrected
+
+The original `## References` block named both target schemas under
+`evidence-models/_shared/`, which is not where they live. The decision and the
+code never disagreed — `training-ingest.ts` and `risk-register-rollup.ts`
+already resolved the domain paths — so only this record's reference lines were
+wrong (found by the 2026-12-09 ADR audit). The References entries above now name
+the real schema locations. No decision changes.
