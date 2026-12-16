@@ -253,12 +253,11 @@ PM (CSO — Chief Safety Officer)
   Emergency track  : PM → emergency-agent  [SGM bypassed]
 ```
 
-40 specialist agents: 2 orchestration (SGM, SWM), 9 functional (compliance,
-legal, risk, reporting, training, PSM, asset integrity, contractor, occupational
-health, MSDS), 22 industry (EHSChem, EHSConst, GasTerm, PowerGen, GMP, GLP,
-GDP, GCP, GVP, MedDevice, Food, Cosmetics, Semicon, Battery, Shipbuilding,
-Steel, DataCenter, Logistics, Railway, Waste, Defense, Biotech), 1 shared docs-writer,
-2 audit/emergency, 2 GxP lifecycle. Full roster: `AGENTS.md`.
+40 agent files = 1 PM stub + 2 orchestration (SGM, SWM) + 12 `_shared/`
+specialists + 3 functional (msds, psm, training) + 22 industry (EHSChem,
+EHSConst, GasTerm, PowerGen, GMP, GLP, GDP, GCP, GVP, MedDevice, Food,
+Cosmetics, Semicon, Battery, Shipbuilding, Steel, DataCenter, Logistics,
+Railway, Waste, Defense, Biotech) — 39 specialists + PM. Full roster: `AGENTS.md`.
 <!-- END VARIANT-INJECT -->
 
 
