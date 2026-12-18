@@ -73,7 +73,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `audit.ts` | — | 2.81.0 | active | — | — | — | — |
 | `co-safety/audit-variant.ts` | L2 | 1.3.0 | active | — | — | L2-only | — |
 | `clear-pm-approval.ts` | — | 1.0.0 | active | — | — | — | — |
-| `dev-sync.ts` | — | 1.67.1 | active | — | — | — | — |
+| `dev-sync.ts` | — | 1.67.2 | active | — | — | — | — |
 | `dispatch-parallel.ts` | — | 1.1.2 | active | — | — | — | — |
 | `dispatch-serial.ts` | — | 1.2.0 | active | — | — | — | — |
 | `dispatch.ts` | — | 1.2.0 | active | — | — | — | — |
@@ -130,7 +130,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `compile-tokens.ts` | L0 | 1.3.0 | active | —| —| L0+L1 | —|
 | `generate-ide-rules.ts` | L0 | 1.0.1 | active | —| —| L0+L1 | —|
 | `generate-skill-graph.ts` | L0 | 2.3.2 | active | v2.3.0 (2026-11-30, U-20261130-003 — spec docs/designs/2026-11-30-skillgraph-hash-platform-independence-design.md): resolveVariantName reads variant.json's `name` field (basename(ROOT) keyed the S2 compensation slug on a checkout-directory artifact and silently no-opped it in fresh worktrees — this PR's Documentation Audit drift class); every output-affecting sort now uses exported compareCodeUnit and discovery scans sort entries, making regenerated projections byte-stable across OS/ICU/filesystem iteration orders. —| —| L0+L1 | —|
-| `generate-version-manifest.ts` | L0 | 1.15.0 | active | —| —| L0+L1 | —|
+| `generate-version-manifest.ts` | L0 | 1.16.0 | active | —| —| L0+L1 | —|
 | `validate-procedures.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
 | `helpers/extends-validator.ts` | L0 | 1.0.2 | active | —| —| L0+L1 | —|
 | `helpers/merge-frontmatter.ts` | L0 | 1.8.8 | active | —| —| L0+L1 | —|
@@ -148,7 +148,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `lib/plan-parser.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/platform-dispatcher.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/ssrf.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
-| `lifecycle-sync-audit.ts` | L0 | 1.27.1 | active | —| —| L0+L1 | —|
+| `lifecycle-sync-audit.ts` | L0 | 1.27.2 | active | —| —| L0+L1 | —|
 | `md-to-ooxml.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
 | `render-pdf-deck.ts` | L0 | 1.0.2 | active | —| —| L0+L1 | —|
 | `setup-github-branch-protection.ts` | L0 | 1.1.1 | active | `--repo`, `--branch`, `--check` (repeatable), `--dry-run` | —| L0+L1 | —|

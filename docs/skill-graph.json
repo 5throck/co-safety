@@ -589,8 +589,8 @@
       "name": "design-foundation",
       "scope": "root",
       "capability": "design-foundation",
-      "content_hash": "74fdd004a399497b",
-      "version": "1.1.1",
+      "content_hash": "47b3285fade9279e",
+      "version": "1.2.0",
       "mirrors": [
         "skills/design-foundation/SKILL.md",
         ".claude/skills/design-foundation/SKILL.md",
@@ -1067,8 +1067,8 @@
       "name": "k-krx",
       "scope": "root",
       "capability": "k-krx",
-      "content_hash": "4049e38d28de84aa",
-      "version": "1.0.3",
+      "content_hash": "6a9292bb178137c2",
+      "version": "1.0.4",
       "mirrors": [
         "skills/k-krx/SKILL.md",
         ".claude/skills/k-krx/SKILL.md",
@@ -1279,7 +1279,7 @@
       "name": "project-review",
       "scope": "root",
       "capability": "project-review",
-      "content_hash": "316f08d7066bd9a7",
+      "content_hash": "a4b3cd519cf034f1",
       "version": "1.3.5",
       "mirrors": [
         "skills/project-review/SKILL.md",
@@ -1445,7 +1445,7 @@
       "name": "script-lifecycle-manager",
       "scope": "root",
       "capability": "script-lifecycle-manager",
-      "content_hash": "a1d0eae508b32218",
+      "content_hash": "219618bff7c66983",
       "version": "1.2.3",
       "mirrors": [
         "skills/script-lifecycle-manager/SKILL.md",
@@ -1512,7 +1512,7 @@
       "name": "skill-lifecycle-manager",
       "scope": "root",
       "capability": "skill-lifecycle-manager",
-      "content_hash": "0d3c898ea44cd598",
+      "content_hash": "0cadfa104f83e706",
       "version": "1.5.2",
       "mirrors": [
         "skills/skill-lifecycle-manager/SKILL.md",
@@ -1566,7 +1566,7 @@
       "name": "sync",
       "scope": "root",
       "capability": "sync",
-      "content_hash": "89785d13a1f662d7",
+      "content_hash": "7f38e49c68c30e36",
       "version": "1.13.2",
       "mirrors": [
         "skills/sync/SKILL.md",
