@@ -70,10 +70,10 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `agent-verify.ts` | — | 1.0.3 | active | — | — | — | — |
 | `analyze-git-history.ts` | — | 1.0.2 | active | — | — | — | — |
 | `archive-memory.ts` | — | 1.3.0 | active | — | — | — | — |
-| `audit.ts` | — | 2.82.0 | active | — | — | — | — |
+| `audit.ts` | — | 2.83.0 | active | — | — | — | — |
 | `co-safety/audit-variant.ts` | L2 | 1.3.0 | active | — | — | L2-only | — |
 | `clear-pm-approval.ts` | — | 1.0.0 | active | — | — | — | — |
-| `dev-sync.ts` | — | 1.67.4 | active | — | — | — | — |
+| `dev-sync.ts` | — | 1.67.5 | active | — | — | — | — |
 | `dispatch-parallel.ts` | — | 1.1.2 | active | — | — | — | — |
 | `dispatch-serial.ts` | — | 1.2.0 | active | — | — | — | — |
 | `dispatch.ts` | — | 1.2.0 | active | — | — | — | — |
@@ -159,7 +159,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `validate-decisions.ts` | L0 | 1.5.0 | active | —| —| L0+L1 | —|
 | `resolve-variants.ts` | L0 | 1.0.3 | active | —| —| L0+L1 | —|
 | `validate-variant-readiness.ts` | L0 | 3.0.1 | active | —| —| L0+L1 | —|
-| `validate-templates.ts` | L0 | 1.96.0 | active | —| —| L0+L1 | —|
+| `validate-templates.ts` | L0 | 1.97.0 | active | —| —| L0+L1 | —|
 | `helpers/upgrade-versions.ts` | L0+L1 | 1.3.0 | active | —| —| L0+L1 | —|
 | `typecheck.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
 | `lib/local-date.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
@@ -171,7 +171,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `helpers/markers.ts` | L0 | 1.3.0 | active | —| —| L0+L1 | —|
 | `helpers/layer-filter.ts` | L0 | 1.5.0 | active | —| —| L0+L1 | —|
 | `helpers/rollback-partial-project.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
-| `helpers/scaffold-markers.ts` | L0 | 1.11.1 | active | Shared scaffold marker constants + (marker→source) mapping + delivery-tree derivations + transient test-fixture predicate (T-20260916-001) | —| L0+L1 | —|
+| `helpers/scaffold-markers.ts` | L0 | 1.12.0 | active | Shared scaffold marker constants + (marker→source) mapping + delivery-tree derivations + transient test-fixture predicate (T-20260916-001) | —| L0+L1 | —|
 | `lib/managed-block-parity.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
 | `lib/platform-delivery.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 | `lib/platform-mirror-freshness.ts` | L0 | 1.1.0 | active | Pure platform-skill-mirror vs skills/ SSOT version comparison for the platform-mirror-freshness check (T-20260916-008) | —| L0+L1 | —|
@@ -277,7 +277,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `handbook/migrate-sidebar-drawer.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `helpers/context-current-state.ts` | L0+L1 | 1.0.0 | active | v1.0.0 (2026-12-14, context-document current-state rule): pure detection of dated history masquerading as current-state prose in context documents — dated implementation logs, numbered Wave N markers, post-Wave notes, dated wave markers, and legacy multi-version footers (`previous:` chains or a `— description`); `wave systems` and number-free prose never match. Plus parseContextVersionFooter/bumpContextFooterVersion (accepts the legacy footer form, writes the single-line `*context.md version: X.Y*` form). Consumed by validate-templates.ts CN-01 (template tree), audit.ts (fleet projects, WARN), and promote-context-section.ts (footer bump). Unit-pinned by tests/unit/context-current-state.test.ts. | — | L0+L1 | — |
 | `tests/handbook-mobile-drawer.test.ts` | L0 | 1.2.1 | active | — | — | common | — |
-| `lib/ai-governance.ts` | L0 | 1.0.1 | active | v1.0.1 (2026-12-19): biome formatting only — no behavior change. Prior: v1.0.0 (2026-12-19, design docs/designs/2026-12-19-ai-governance-and-audit-design.md): schema-driven AI governance assessment parser/validator (schema SSOT enums/IDs/risk triggers; scope/subject/domain/control validation, evidence path/ref, template-only delegated_to_project, risk-tier derivation, freshness, high-risk human legal review; renderAssessmentSeed). | — | L0+L1 | — |
+| `lib/ai-governance.ts` | L0 | 1.0.2 | active | v1.0.1 (2026-12-19): biome formatting only — no behavior change. Prior: v1.0.0 (2026-12-19, design docs/designs/2026-12-19-ai-governance-and-audit-design.md): schema-driven AI governance assessment parser/validator (schema SSOT enums/IDs/risk triggers; scope/subject/domain/control validation, evidence path/ref, template-only delegated_to_project, risk-tier derivation, freshness, high-risk human legal review; renderAssessmentSeed). | — | L0+L1 | — |
 
 ---
 
