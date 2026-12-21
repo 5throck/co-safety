@@ -3,23 +3,24 @@
 Auto-composed from `.claude/last-upgrade-delivery.json` at delivery time — this body describes exactly the merged content.
 
 - Variant: co-safety
-- Template: 0.34.0 → 0.35.1
-- Delivered: 47 file(s) at 2026-12-18T04:30:54.007Z
+- Template: 0.35.1 → 0.35.1
+- Delivered: 50 file(s) at 2026-12-21T10:40:07.060Z
 
 ### Delivery footprint
 
-- skills/ — 11 file(s)
-- .agents/ — 6 file(s)
-- .claude/ — 6 file(s)
-- .codex/ — 6 file(s)
-- .gemini/ — 6 file(s)
-- .hermes/ — 6 file(s)
-- scripts/ — 4 file(s)
-- (root) — 2 file(s)
+- scripts/ — 14 file(s)
+- skills/ — 9 file(s)
+- .claude/ — 5 file(s)
+- docs/ — 5 file(s)
+- .agents/ — 4 file(s)
+- .codex/ — 4 file(s)
+- .gemini/ — 4 file(s)
+- .hermes/ — 4 file(s)
+- (root) — 1 file(s)
 
 ### Decisions
 
-- INFO: 257 / WARN: 198 / ERROR: 0
+- INFO: 269 / WARN: 194 / ERROR: 0
 
 **Accepted project divergence (WARN; not delivered, baseline unchanged):**
 - `docs/_shared/domain-onboarding-guide.md` — not delivered; baseline unchanged
