@@ -1,7 +1,7 @@
 ---
 name: skill-lifecycle-manager
 status: active
-scope: common
+scope: co-safety
 description: >
   Manages the creation, validation, and maintenance of skill files across the project.
   Use when: creating new skills, updating skill metadata, validating skill structure,
@@ -26,6 +26,7 @@ metadata:
 prerequisites: none
 ---
 
+audit_exception: safety-os-skill-structure — Safety OS skills use the legal_basis-gated SSOT skill format (validated by scripts/skill-lifecycle-audit.ts and scripts/validate-skills.ts), not the generic template 5-section/7-frontmatter schema
 ## Overview
 
 This skill provides a systematic approach to creating, validating, and maintaining skill files. It ensures all skills follow proper structure, have correct frontmatter, and are properly documented in AGENTS.md and docs/context.md. (`docs/context.md` — like the other `docs/...` paths this skill mentions — exists inside a generated variant project, not at workspace root.)
