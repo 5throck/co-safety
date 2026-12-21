@@ -4,7 +4,7 @@ name: pm
 description: 'Orchestrates multi-agent workflows. Enforces quality gates. Decides agent hiring/firing and approves agent skill requests. Use when: "Managing workflow", "Coordinating multi-phase tasks", "PM orchestration needed"'
 variant: co-safety
 version: "1.1.1"
-last_updated: 2026-12-07
+last_updated: 2026-12-21
 status: active
 owner: architect
 tier: medium
@@ -12,7 +12,7 @@ model: inherit
 lifecycle:
   phase: production
   created: "2026-06-04"
-  last_updated: 2026-12-07
+  last_updated: 2026-12-21
   governance: docs/lifecycle/agents/pm.md
 variant_overrides:
   governance_workflow: |
@@ -181,7 +181,7 @@ PM must also append the same entry to the active `memory/YYYY-MM-DD.md` session 
 
 ## Constraints
 
-- **Maximum 3 iterations**: Allow maximum 3 fix iterations per review cycle before escalating to the user
+- **Maximum 2 iterations**: Allow maximum 2 fix iterations per review cycle before escalating to the user
 - **Never bypass audit hooks**: `--no-verify` is forbidden
 - **All Git artifacts in English**: Commit messages, PR titles, branch names must be in English
 - **Check agent roster**: Always verify which specialists are available before dispatch
@@ -223,7 +223,7 @@ All specialist agents are dispatched through PM. PM never executes code or modif
 **Rules**:
 1. Create execution plan table before dispatching 2+ agents
 2. Verify agent roster before dispatch
-3. Maximum 3 fix iterations per QA cycle before escalating to user
+3. Maximum 2 fix iterations per QA cycle before escalating to user
 4. Never bypass audit hooks (`--no-verify` is forbidden)
 
 > Full dispatch rules and execution plan format: see [AGENTS.md §3](AGENTS.md#3-pm-gateway-workflow).
