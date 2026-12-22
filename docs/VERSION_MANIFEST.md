@@ -19,14 +19,14 @@
 
 | Name | File | Tier | Model | Last Modified |
 |------|------|------|-------|---------------|
-| automation-engineer | agents/automation-engineer.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-18 |
+| automation-engineer | agents/automation-engineer.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-6 | 2026-11-18 |
 | pm | agents/pm.md | medium | inherit | 2026-12-21 |
-| public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| safety-governance-manager | agents/safety-governance-manager.md | high | claude-opus-5-5 | 2026-11-30 |
-| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-5 | 2026-12-04 |
+| public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| safety-governance-manager | agents/safety-governance-manager.md | high | claude-opus-5-6 | 2026-11-30 |
+| safety-workflow-manager | agents/safety-workflow-manager.md | high | claude-opus-5-6 | 2026-12-04 |
 
 ---
 
@@ -118,7 +118,7 @@
 | skill-lifecycle-manager | 1.5.2 | active | skills/skill-lifecycle-manager/SKILL.md | workspace | create skill, new skill, validate skills, skill lifecycle, manage skills, skill request, deprecate skill, remove skill | pm |
 | source-command-commit-push-pr | 1.0.3 | active | skills/source-command-commit-push-pr/SKILL.md | workspace | commit-push-pr, commit and push, create PR | pm |
 | standup-synthesizer | 1.1.0 | active | skills/standup-synthesizer/SKILL.md | workspace | standup digest, daily standup, synthesize standup, work summary | pm |
-| sync | 1.13.2 | active | skills/sync/SKILL.md | workspace | sync, /sync, commit and push, create PR | pm |
+| sync | 1.13.2 | active | skills/sync/SKILL.md | workspace | sync, /sync, commit and push, create PR | automation-engineer |
 | tank-integrity-validator | 1.0.0 | active | skills/tank-integrity-validator/SKILL.md | workspace | 저장탱크 건전성, tank integrity, LNG 탱크 검사, 수소 취성, hydrogen embrittlement, KGS 코드, 압력용기 검사, 부식 피로 검증 | gasterm-agent |
 | tar-planning | 1.1.0 | active | skills/tar-planning/SKILL.md | workspace | turnaround, tar, tar planning, shutdown planning, 정기보수, 가동중지, 보수정비, 대정비 | ehschem-agent |
 | team-builder | 1.2.0 | active | skills/team-builder/SKILL.md | workspace | build new agent team, create agent team, agent team setup, team builder | pm |
