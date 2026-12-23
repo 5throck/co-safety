@@ -139,7 +139,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `hooks/post-write-lifecycle-check.ts` | L0 | 1.3.0 | active | —| —| L0+L1 | —|
 | `hooks/pre-commit.ts` | L0 | 1.16.0 | active | —| —| L0+L1 | —|
 | `hooks/pre-push.ts` | L0 | 1.10.0 | active | —| —| L0+L1 | —|
-| `lib/auth.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
+| `lib/auth.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
 | `lib/auto-executor.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/checkpoint-manager.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/context-md-schema.ts` | L0 | 1.0.1 | active | —| —| L0+L1 | —|
@@ -147,7 +147,7 @@ This project follows the TypeScript-only policy (ADR-0036). All scripts are `.ts
 | `lib/mcp-cache.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/plan-parser.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
 | `lib/platform-dispatcher.ts` | L3 | 1.0.0 | active | —| —| L3 | —|
-| `lib/ssrf.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
+| `lib/ssrf.ts` | L0 | 1.3.0 | active | —| —| L0+L1 | —|
 | `lifecycle-sync-audit.ts` | L0 | 1.27.2 | active | —| —| L0+L1 | —|
 | `md-to-ooxml.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
 | `render-pdf-deck.ts` | L0 | 1.0.2 | active | —| —| L0+L1 | —|
