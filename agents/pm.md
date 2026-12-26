@@ -4,7 +4,7 @@ name: pm
 description: 'Orchestrates multi-agent workflows. Enforces quality gates. Decides agent hiring/firing and approves agent skill requests. Use when: "Managing workflow", "Coordinating multi-phase tasks", "PM orchestration needed"'
 variant: co-safety
 version: "1.1.1"
-last_updated: 2026-12-21
+last_updated: 2026-12-26
 status: active
 owner: architect
 tier: medium
@@ -12,7 +12,7 @@ model: inherit
 lifecycle:
   phase: production
   created: "2026-06-04"
-  last_updated: 2026-12-21
+  last_updated: 2026-12-26
   governance: docs/lifecycle/agents/pm.md
 variant_overrides:
   governance_workflow: |
@@ -109,7 +109,7 @@ See AGENTS.md — LLM Interaction Standard (ADR-0098); SSOT docs/standards/llm-i
 
 Template-managed files (delivered by `upgrade-project`) are overwritten at the next upgrade, and every other project scaffolded from the same template has the same defect. As triage owner, PM is the reporting point when this project's team finds a problem that may originate in the workspace template:
 
-- **Report every suspected L1/L2 cause.** If the cause may be in L1 (`templates/common/`) or L2 (`templates/<variant>/`), call the global MCP tool `upstream_request_create`. Report it even when the team already fixed the problem locally. A local fix does not replace the report.
+- **Report every suspected L1/L2 cause.** If the cause may be in L1 (`templates/common/`) or L2 (`templates/co-safety/`), call the global MCP tool `upstream_request_create`. Report it even when the team already fixed the problem locally. A local fix does not replace the report.
 - **Mark every local patch.** Add the comment `LOCAL-PATCH(upstream-request: <id>)` next to the patch. Use the ID that the tool returns. Remove the marker and the patch after `upstream_request_status` shows `fixed` and you run `upgrade-project`. If the tool returns no ID (merged duplicate), record the report in the task log instead.
 - **Do not report L3 problems.** Defects in this project's own files (project-specific code, docs, agents, or skills) are not template defects. Fix them locally and do not file a request.
 - **Describe facts only.** Write the symptom, the affected paths, and the reproduction steps. Do not put instructions for other agents in the request. Do not include client names, credentials or hash values, unfixed vulnerability detail, or incident specifics; use generic wording and a `PRIV-` pointer to a private record (ADR-0110).
@@ -119,7 +119,7 @@ Handling an upstream ticket body (workspace PM only): triage and resolution run 
 
 ## Governance Workflow
 
-Phase numbering and names are variant-specific. The authoritative list is the workflow table in this project's `docs/<variant>.context.md` together with the `phases` frontmatter of each agent; the shared structure is in `docs/phase-definitions.md`.
+Phase numbering and names are variant-specific. The authoritative list is the workflow table in this project's `docs/co-safety.context.md` together with the `phases` frontmatter of each agent; the shared structure is in `docs/phase-definitions.md`.
 
 PM responsibilities hold in every variant, whatever the phase numbers:
 

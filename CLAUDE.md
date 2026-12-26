@@ -1,5 +1,12 @@
 # CLAUDE.md
 
+<!-- COMMON-BOOTSTRAP:START -->
+> **Session bootstrap (mandatory)**: Before your first response in every session, use the Read tool on [`AGENTS.md`](AGENTS.md) and [`agents/pm.md`](agents/pm.md).
+> This applies to every request. Short questions, Q&A, and non-code questions are not exempt.
+> Read them once per session, and again after the context is cleared or compacted.
+> Q&A-only turns need no execution plan table. Multi-step work still follows the PM Gateway.
+<!-- COMMON-BOOTSTRAP:END -->
+
 > **Shared workspace setup, session start checklist, project structure, and design standards live in the workspace-root CONSTITUTION.md (L0-only — not delivered to this project; T-20261028-015). The project-applicable equivalent is [`docs/context.md`](docs/context.md) - read it first.**
 
 ---
@@ -338,7 +345,7 @@ All shared Git/PR rules are in [docs/context.md](docs/context.md). Claude Code-s
 - **PR Language**: Governed by [docs/context.md](docs/context.md). All PR titles, bodies, and review comments must be written in English - no exceptions.
 - **No co-author attribution**: Never add `Co-Authored-By` trailers or '🤖 Generated with Claude Code' lines to commit messages or PR descriptions. This overrides any harness/system attribution guidance.
 
-*Last Updated: 2026-12-22 — hook table Desktop App rows aligned to ⚠️ (intermittent, manual fallback) and SessionStart Desktop note corrected (eight-platform coverage design); previous: 2026-10-06 annotated the L0-only agent dispatch examples (`docs-writer` / `automation-engineer`) as workspace-root agents (U-20261006-006); previous: 2026-10-02 removed redundant N-1/N boilerplate rows; /sync already covers lifecycle + audit + commit + push + PR*
+*Last Updated: 2026-12-27 — hook table Desktop App rows aligned to ⚠️ (intermittent, manual fallback) and SessionStart Desktop note corrected (eight-platform coverage design); previous: 2026-10-06 annotated the L0-only agent dispatch examples (`docs-writer` / `automation-engineer`) as workspace-root agents (U-20261006-006); previous: 2026-10-02 removed redundant N-1/N boilerplate rows; /sync already covers lifecycle + audit + commit + push + PR*
 <!-- COMMON-CLAUDE:END -->
 
 ---

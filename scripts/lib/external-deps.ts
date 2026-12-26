@@ -1,4 +1,19 @@
-// @version 1.8.0
+// @version 1.12.2
+// v1.12.2 (2026-12-26): SSPL-1.0 images are denied again; the DEC-20261224-03 exception ended
+//          (DEC-20261226-07).
+// v1.12.1 (2026-12-26): a verified download that is a program gets the executable bit; the install
+//          success line names the pin when there is no commit or digest.
+// v1.12.0 (2026-12-24): image update detection from the registry tag list (listImageTags, newestStable,
+//          checkImageUpdates); a recorded image digest is what install pulls and is replaced only with
+//          acceptDigest; verify compares it with the tag (V12) and warns for a floating tag (V13); SSPL-1.0
+//          images need a license_decision (DEC-20261224-03).
+// v1.11.0 (2026-12-24): the package install runs with --ignore-scripts; a failed install leaves no
+//          unverified file or node_modules; a download that writes no file is a failure.
+// v1.10.0 (2026-12-24): seedPinAnchors() — the seed commit and checksum a seed pin move may rely on.
+// v1.9.0 (2026-12-24): install integrity is enforced. curl/wget downloads are verified against the
+//          recorded sha256 and bun/npm installs against the recorded sha512 integrity, and refused
+//          when either is absent or differs; a git install refuses a tag that no longer resolves
+//          to the recorded commit instead of overwriting the record.
 // v1.8.0 (2026-12-13, design docs/designs/2026-12-13-co-security-artex-template-seed-design.md §5.4, AC-18): formatInstalledRef() — the report-ref half of the scaffold's post-install success line; an image install resolves a RepoDigest, not a commit, so the digest prints instead of "<unknown commit>" (new-project.ts §7.9 consumes it). No parse/verify/install behavior change.
 // v1.7.0 (2026-12-06, image type — spec docs/designs/2026-12-06-external-deps-image-type-design.md, DEC-20261206-02): ExternalDepEntry is a git-or-image union; image parse/validation, docker pull + digest writeback, image pin probe, verify V12, and the review-standalone AGPL/GPL carve-out for image entries.
 // v1.6.0 (2026-11-29, U-20261129-006 — upstream request from co-newbiz,
@@ -129,8 +144,21 @@
  * on PATH. No code-level workaround (documented in the consumers' WARN text).
  */
 
-import { mkdirSync, existsSync, readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import {
+  mkdirSync,
+  chmodSync,
+  mkdtempSync,
+  existsSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+  statSync,
+} from "node:fs";
+import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import { isAbsolute, join, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 
 // ── Types (D1 schema; v2 per the standard design §5.2) ─────────────────────────
@@ -389,7 +417,7 @@ export interface ImageExternalDepEntry extends ExternalDepEntryBase {
   type: "image";
   /** Registry reference WITHOUT tag or digest (e.g. ghcr.io/org/name). */
   image: string;
-  /** Resolved image digest, advisory — drift tripwire, written back at pull. */
+  /** Image digest: install pulls it, verify compares the tag against it. Written at first pull. */
   digest?: string;
 }
 
@@ -678,9 +706,9 @@ function validateCommandTemplate(cmd: string, field: string, origin: string): vo
 // T-20261108-002 (port of co-work #38 / LOCAL-PATCH U-20261107-002): bounded
 // non-git admission — deterministic package-manager/download tools only, so
 // no interpreter (`-c`-style code) injection surface opens. Multi-step
-// sequences (download → checksum-verify → extract) are NOT admitted this
-// round; the optional `checksum` field records the integrity anchor such
-// installs are verified against. Every git-based rule below is unchanged.
+// sequences (download → extract) are NOT admitted as templates; the executor
+// itself verifies the `checksum` field for every non-git install and fails
+// closed without it. Every git-based rule below is unchanged.
 const NON_GIT_INSTALL_ARGV0 = ["bun", "npm", "curl", "wget"] as const;
 
 /** Semver-looking pin for non-git entries: npm registry versions (`4.24.51`)
@@ -1343,15 +1371,37 @@ function docker(
   };
 }
 
+/** The manifest-list digest the tag points to now (what Docker records), or
+ *  undefined when it cannot be read (no buildx, registry unreachable). */
+export function readTagDigest(entry: Pick<ImageExternalDepEntry, "image" | "pin">): string | undefined {
+  const r = docker(
+    ["buildx", "imagetools", "inspect", `${entry.image}:${entry.pin}`, "--format", "{{.Manifest.Digest}}"],
+    60_000,
+  );
+  return r.ok && IMAGE_DIGEST_RE.test(r.stdout) ? r.stdout : undefined;
+}
+
+function movedTagMessage(entry: ImageExternalDepEntry, current: string): string {
+  return `${entry.id}: ${entry.image}:${entry.pin} now points to ${current}, but the recorded digest is ${entry.digest} — the tag moved; review it, then run 'bun scripts/external-deps.ts install --id ${entry.id} --accept-digest'`;
+}
+
 /**
- * Image arm of `install` (2026-12-06): pull the pinned tag and resolve the
- * RepoDigest as the advisory drift tripwire. No clone, no install_dir, no
- * upstream edit — the image is consumed as published (design
+ * Image arm of `install` (2026-12-06). With a recorded digest, that digest is what gets
+ * pulled, and a tag that points elsewhere stops the install. Without one, the pinned tag is
+ * pulled and its digest recorded. `acceptDigest` records the tag's current digest instead.
+ * No clone, no install_dir, no upstream edit — the image is consumed as published (design
  * docs/designs/2026-12-06-external-deps-image-type-design.md).
  */
-export function installImageDependency(entry: ImageExternalDepEntry): InstallOutcome {
-  const ref = `${entry.image}:${entry.pin}`;
-  const pre = docker(["image", "inspect", "--format", "{{index .RepoDigests 0}}", ref], 60_000);
+export function installImageDependency(
+  entry: ImageExternalDepEntry,
+  opts: { acceptDigest?: boolean } = {},
+): InstallOutcome {
+  const pinned = opts.acceptDigest ? undefined : entry.digest;
+  const current = readTagDigest(entry);
+  if (pinned && current && current !== pinned) return { status: "failed", error: movedTagMessage(entry, current) };
+  const ref = pinned ? `${entry.image}@${pinned}` : `${entry.image}:${entry.pin}`;
+  const inspectArgs = ["image", "inspect", "--format", "{{index .RepoDigests 0}}", ref];
+  const pre = docker(inspectArgs, 60_000);
   const pull = docker(["pull", ref]);
   if (!pull.ok) {
     return {
@@ -1359,13 +1409,17 @@ export function installImageDependency(entry: ImageExternalDepEntry): InstallOut
       error: `docker pull ${ref} failed: ${pull.stderr || `exit ${pull.status}`} — is Docker installed and the registry reachable?`,
     };
   }
-  const inspect = docker(["image", "inspect", "--format", "{{index .RepoDigests 0}}", ref], 60_000);
-  let digest: string | undefined;
-  if (inspect.ok) {
-    const m = /@(sha256:[a-f0-9]{64})/.exec(inspect.stdout);
-    if (m) digest = m[1];
+  const status = pre.ok ? "refreshed" : "installed";
+  if (pinned) return { status, digest: pinned };
+  let digest = current;
+  if (!digest) {
+    const inspect = docker(inspectArgs, 60_000);
+    digest = inspect.ok ? /@(sha256:[a-f0-9]{64})/.exec(inspect.stdout)?.[1] : undefined;
   }
-  return { status: pre.ok ? "refreshed" : "installed", digest };
+  if (opts.acceptDigest && !digest) {
+    return { status: "failed", error: `${entry.id}: no digest could be read for ${ref} — the record is unchanged` };
+  }
+  return { status, digest };
 }
 
 // ── Git subprocess helpers (argv-array only — no shell, ever) ──────────────────
@@ -1396,37 +1450,227 @@ export interface InstallOutcome {
   error?: string;
 }
 
+// ── Install integrity ──────────────────────────────────────────────────────────
+
+const SHA256_RE = /^[0-9a-f]{64}$/;
+const DOWNLOAD_OUTPUT_FLAGS: Record<string, string[]> = {
+  curl: ["--output", "-o"],
+  wget: ["--output-document", "-O"],
+};
+
+/** The pin and commit the project manifest records for `id`, when readable. */
+function recordedManifestRow(
+  projectDir: string,
+  id: string,
+): { pin?: unknown; commit?: unknown; checksum?: unknown } | undefined {
+  try {
+    const doc = JSON.parse(readFileSync(join(projectDir, "external-deps.json"), "utf8")) as {
+      dependencies?: Array<{ id?: unknown; pin?: unknown; commit?: unknown; checksum?: unknown }>;
+    };
+    return doc.dependencies?.find((d) => d.id === id);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The commit a git install must resolve to. A pin-move caller overrides `pin`
+ * and leaves the old pin's `commit` on the entry; that stale value says nothing
+ * about the new tag. Any other recorded commit is binding.
+ */
+function expectedCommit(entry: GitExternalDepEntry, projectDir: string): string | undefined {
+  if (!entry.commit) return undefined;
+  const row = recordedManifestRow(projectDir, entry.id);
+  if (row && row.pin !== entry.pin && row.commit === entry.commit) return undefined;
+  return entry.commit;
+}
+
+function commitMismatch(entry: GitExternalDepEntry, expected: string, actual: string): InstallOutcome {
+  return {
+    status: "failed",
+    error: `refused: tag ${entry.pin} resolves to ${actual}, but the recorded commit is ${expected} — the tag may have been moved upstream; verify the source before changing the recorded commit`,
+  };
+}
+
+/** Integrity string recorded for `name@version` in a bun.lock or package-lock.json under `dir`. */
+export function readLockedIntegrity(dir: string, name: string, version: string): string | undefined {
+  const escaped = `${name}@${version}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const bunLock = join(dir, "bun.lock");
+  if (existsSync(bunLock)) {
+    const m = new RegExp(`\\["${escaped}",[^\\n]*"(sha512-[A-Za-z0-9+/]+={0,2})"\\]`).exec(
+      readFileSync(bunLock, "utf8"),
+    );
+    if (m) return m[1];
+  }
+  const npmLock = join(dir, "package-lock.json");
+  if (existsSync(npmLock)) {
+    const doc = JSON.parse(readFileSync(npmLock, "utf8")) as {
+      packages?: Record<string, { version?: string; integrity?: string }>;
+    };
+    const row = doc.packages?.[`node_modules/${name}`];
+    if (row?.version === version) return row.integrity;
+  }
+  return undefined;
+}
+
+function runTool(argv: string[], cwd: string): string | null {
+  const run = spawnSync(argv[0], argv.slice(1), { cwd, encoding: "utf8", timeout: 600_000 });
+  if (!run.error && run.status === 0) return null;
+  return run.stderr || (run.error ? String(run.error) : `exit ${run.status}`);
+}
+
+/** First bytes of a script, ELF, Mach-O (thin or universal) or Windows program. */
+const PROGRAM_MAGIC = ["2321", "7f454c46", "cffaedfe", "cefaedfe", "cafebabe", "4d5a"];
+
+/** curl and wget write mode 0644, so a downloaded program could not be run. */
+function markProgramExecutable(path: string): void {
+  const head = readFileSync(path).subarray(0, 4).toString("hex");
+  if (PROGRAM_MAGIC.some((magic) => head.startsWith(magic))) chmodSync(path, 0o755);
+}
+
+/**
+ * curl/wget arm: download beside the target, verify sha256, then rename into
+ * place. A file that fails verification is removed and never reaches the name
+ * anything would execute.
+ */
+function installDownload(entry: GitExternalDepEntry, argv: string[], projectDir: string): InstallOutcome {
+  const fail = (error: string): InstallOutcome => ({ status: "failed", error });
+  if (!entry.checksum || !SHA256_RE.test(entry.checksum)) {
+    return fail(
+      `refused: ${entry.id} downloads a file but records no sha256 'checksum' — add the publisher's sha256 for pin ${entry.pin} to external-deps.json`,
+    );
+  }
+  const flags = DOWNLOAD_OUTPUT_FLAGS[argv[0]] ?? [];
+  const at = argv.flatMap((a, i) => (flags.includes(a) ? [i + 1] : []));
+  const urls = argv.filter((a) => a.includes("://"));
+  const remoteName =
+    argv[0] === "curl" &&
+    argv.some((a) => a === "--remote-name" || a === "--remote-name-all" || /^-[A-Za-z]*O/.test(a));
+  if (at.length !== 1 || !argv[at[0]] || urls.length !== 1 || remoteName) {
+    return fail(
+      `refused: ${entry.id} install must name one URL and one output file (${flags.join(" or ")}) so the download can be verified`,
+    );
+  }
+  const dest = resolve(projectDir, entry.install_dir);
+  const out = resolve(projectDir, argv[at[0]]);
+  if (!out.startsWith(dest + sep))
+    return fail(`refused: ${entry.id} download output must be inside ${entry.install_dir}`);
+  const temp = `${out}.unverified`;
+  mkdirSync(dest, { recursive: true });
+  const sha256 = (path: string): string => createHash("sha256").update(readFileSync(path)).digest("hex");
+  // A file left by an earlier unverified install goes; the recorded release stays usable.
+  if (existsSync(out)) {
+    const present = sha256(out);
+    if (present !== entry.checksum && present !== recordedManifestRow(projectDir, entry.id)?.checksum)
+      rmSync(out, { force: true });
+  }
+  const args = [...argv];
+  args[at[0]] = temp;
+  try {
+    const error = runTool(args, projectDir);
+    if (error) return fail(`install failed: ${error}`);
+    if (!existsSync(temp)) return fail(`install failed: ${entry.id} ${entry.pin} wrote no output file`);
+    const actual = sha256(temp);
+    if (actual !== entry.checksum) {
+      return fail(
+        `refused: sha256 mismatch for ${entry.id} ${entry.pin} — recorded ${entry.checksum}, downloaded ${actual}; the download was discarded (a pin change needs the new pin's checksum)`,
+      );
+    }
+    renameSync(temp, out);
+    markProgramExecutable(out);
+    return { status: "installed" };
+  } finally {
+    rmSync(temp, { force: true });
+  }
+}
+
+/**
+ * bun/npm arm: resolve the package once into a throwaway directory and compare
+ * the locked integrity; only then install into install_dir and re-check.
+ * Lifecycle scripts stay off in both runs.
+ * The checksum covers the named package, not its transitive dependencies.
+ */
+function installPackage(entry: GitExternalDepEntry, argv: string[], projectDir: string): InstallOutcome {
+  const fail = (error: string): InstallOutcome => ({ status: "failed", error });
+  if (!entry.checksum?.startsWith("sha512-")) {
+    return fail(
+      `refused: ${entry.id} installs a package but records no sha512 integrity 'checksum' — add the registry's dist.integrity for pin ${entry.pin} to external-deps.json`,
+    );
+  }
+  const spec = argv.find((a) => a.endsWith(`@${entry.pin}`) && a.length > entry.pin.length + 1);
+  if (!spec)
+    return fail(`refused: ${entry.id} install must name the package as <name>@{pin} so its integrity can be verified`);
+  const name = spec.slice(0, -(entry.pin.length + 1));
+  const version = entry.pin.replace(/^v/, "");
+  const dest = resolve(projectDir, entry.install_dir);
+  const verify = (dir: string): string | null => {
+    const locked = readLockedIntegrity(dir, name, version);
+    if (locked === entry.checksum) return null;
+    return `refused: integrity of ${name}@${version} is ${locked ?? "not recorded by the package manager"}, recorded checksum is ${entry.checksum}`;
+  };
+  // Without its own package.json the package manager would walk up to the project's.
+  const ensurePackageJson = (dir: string): void => {
+    mkdirSync(dir, { recursive: true });
+    if (!existsSync(join(dir, "package.json")))
+      writeFileSync(join(dir, "package.json"), '{ "private": true }\n', "utf8");
+  };
+  // After a failure, node_modules stays only if it is the verified new or recorded release.
+  const discardUnverified = (): void => {
+    const row = recordedManifestRow(projectDir, entry.id);
+    const recorded =
+      typeof row?.pin === "string" &&
+      typeof row.checksum === "string" &&
+      readLockedIntegrity(dest, name, row.pin.replace(/^v/, "")) === row.checksum;
+    if (!recorded && verify(dest) !== null) rmSync(join(dest, "node_modules"), { recursive: true, force: true });
+  };
+  const staging = mkdtempSync(join(tmpdir(), "extdep-verify-"));
+  try {
+    ensurePackageJson(staging);
+    const stagingArgv = argv.map((a) => (a === dest ? staging : a));
+    if (!stagingArgv.includes(staging)) return fail(`refused: ${entry.id} install must pass {dir} as its own argument`);
+    const staged = runTool([...stagingArgv, "--ignore-scripts"], projectDir);
+    const problem = staged ? `install failed: ${staged}` : verify(staging);
+    if (problem) {
+      discardUnverified();
+      return fail(problem);
+    }
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
+  ensurePackageJson(dest);
+  const error = runTool([...argv, "--ignore-scripts"], projectDir);
+  const problem = error ? `install failed: ${error}` : verify(dest);
+  if (problem) {
+    discardUnverified();
+    return fail(problem);
+  }
+  return { status: "installed" };
+}
+
 /**
  * Run a dependency's `install` (D2). Idempotent: an existing clone (a retry
  * after a partial scaffold, or the upgrade refresh path) is UPDATED to the pin
  * via `git fetch --depth 1 --force origin refs/tags/<pin>` + forced checkout
- * instead of a re-clone. Returns the resolved HEAD sha.
+ * instead of a re-clone. Returns the resolved HEAD sha. Every arm fails closed
+ * when what arrived does not match what the manifest records.
  */
-export function installDependency(entry: ExternalDepEntry, projectDir: string): InstallOutcome {
-  if (isImageDep(entry)) return installImageDependency(entry);
+export function installDependency(
+  entry: ExternalDepEntry,
+  projectDir: string,
+  opts: { acceptDigest?: boolean } = {},
+): InstallOutcome {
+  if (isImageDep(entry)) return installImageDependency(entry, opts);
   let argv: string[];
   try {
     argv = resolveInstallArgv(entry, projectDir);
   } catch (err) {
     return { status: "failed", error: (err as Error).message };
   }
-  // T-20261108-002 non-git executor arm (port of co-work #38): the same
-  // shell-free argv-array spawnSync as every other subprocess here; no shell
-  // is ever involved, so the v1 safety posture holds unchanged. The
-  // install_dir is created first; there is no .git refresh analogue — a
-  // re-run simply re-executes the pinned command (idempotent) and no commit
-  // is resolved.
-  if (argv[0] !== "git") {
-    mkdirSync(resolve(projectDir, entry.install_dir), { recursive: true });
-    const run = spawnSync(argv[0], argv.slice(1), { cwd: projectDir, encoding: "utf8", timeout: 600_000 });
-    if (run.error || run.status !== 0) {
-      return {
-        status: "failed",
-        error: `install failed: ${run.stderr || (run.error ? String(run.error) : `exit ${run.status}`)}`,
-      };
-    }
-    return { status: "installed" };
-  }
+  // Non-git arms: the same shell-free argv-array spawnSync as every other
+  // subprocess here; no commit is resolved.
+  if (argv[0] === "curl" || argv[0] === "wget") return installDownload(entry, argv, projectDir);
+  if (argv[0] !== "git") return installPackage(entry, argv, projectDir);
+  const expected = expectedCommit(entry, projectDir);
   const dest = resolve(projectDir, entry.install_dir);
   const gitDir = join(dest, ".git");
   const preExisting = existsSync(gitDir);
@@ -1435,6 +1679,11 @@ export function installDependency(entry: ExternalDepEntry, projectDir: string): 
       cwd: dest,
     });
     if (!fetch.ok) return { status: "failed", error: `git fetch (refresh to ${entry.pin}) failed: ${fetch.stderr}` };
+    if (expected) {
+      const tag = git(["rev-parse", `refs/tags/${entry.pin}^{commit}`], { cwd: dest });
+      if (!tag.ok) return { status: "failed", error: `cannot resolve tag ${entry.pin}: ${tag.stderr}` };
+      if (tag.stdout !== expected) return commitMismatch(entry, expected, tag.stdout);
+    }
     const checkout = git(["checkout", "--force", entry.pin], { cwd: dest });
     if (!checkout.ok) return { status: "failed", error: `git checkout ${entry.pin} failed: ${checkout.stderr}` };
   } else {
@@ -1443,7 +1692,26 @@ export function installDependency(entry: ExternalDepEntry, projectDir: string): 
   }
   const head = git(["rev-parse", "HEAD"], { cwd: dest });
   if (!head.ok) return { status: "failed", error: `clone done but 'git rev-parse HEAD' failed: ${head.stderr}` };
+  if (expected && head.stdout !== expected) {
+    // Only a clone made by this call is removed.
+    if (!preExisting) rmSync(dest, { recursive: true, force: true });
+    return commitMismatch(entry, expected, head.stdout);
+  }
   return { status: preExisting ? "refreshed" : "installed", commit: head.stdout };
+}
+
+/**
+ * The commit and checksum a move to `target` may rely on: the template seed's, and only when it
+ * pins that very release of the same repository. Spread over the entry, so the old pin's checksum
+ * never stands in for the new one.
+ */
+export function seedPinAnchors(
+  dep: Pick<GitExternalDepEntry, "repo">,
+  seedDep: ExternalDepEntry | undefined,
+  target: string,
+): { commit?: string; checksum?: string } {
+  if (!seedDep || !isGitDep(seedDep) || seedDep.pin !== target || seedDep.repo !== dep.repo) return {};
+  return { commit: seedDep.commit, checksum: seedDep.checksum };
 }
 
 // ── Update-pass core (D3) ──────────────────────────────────────────────────────
@@ -1479,19 +1747,11 @@ export interface UpstreamTagCheck {
   newer?: string;
 }
 
-/** `git ls-remote --tags --refs <repo>` + semver-aware compare against the pin. */
+/** `git ls-remote --tags --refs <repo>` + semver-aware compare against the pin.
+ *  Git entries only: image tags come from the registry (checkImageUpdates). */
 export function checkUpstreamTags(entry: ExternalDepEntry): UpstreamTagCheck {
   if (isImageDep(entry)) {
-    const ref = `${entry.image}:${entry.pin}`;
-    const probe = docker(["manifest", "inspect", ref], 60_000);
-    if (!probe.ok) {
-      return {
-        ok: false,
-        error: `docker manifest inspect ${ref} failed: ${probe.stderr || "tag not found or registry requires auth"} (automatic newer-tag discovery for images is out of scope)`,
-        tags: [],
-      };
-    }
-    return { ok: true, tags: [entry.pin] };
+    return { ok: false, error: "image entry — use checkImageUpdates (registry tag list)", tags: [] };
   }
   const ls = git(["ls-remote", "--tags", "--refs", entry.repo], { timeoutMs: 60_000 });
   if (!ls.ok) return { ok: false, error: `git ls-remote failed: ${ls.stderr || ls.stdout}`, tags: [] };
@@ -1618,14 +1878,128 @@ export function checkPinDrift(
   return { checked: true, drifted: head.stdout !== entry.commit, resolved: head.stdout };
 }
 
+// ── Image update detection (registry tag list API) ─────────────────────────────
+
+/** A release tag without a suffix: the only shape an image update is offered from. */
+const STABLE_TAG_RE = /^v?(\d+)\.(\d+)\.(\d+)$/;
+
+/** The newest stable tag strictly newer than the stable `pin`, if any. */
+export function newestStable(tags: string[], pin: string): string | undefined {
+  const parts = (t: string): number[] | null => STABLE_TAG_RE.exec(t)?.slice(1).map(Number) ?? null;
+  const newer = (a: number[], b: number[]): boolean => {
+    const i = a.findIndex((n, k) => n !== b[k]);
+    return i >= 0 && a[i]! > b[i]!;
+  };
+  let best: string | undefined;
+  let bestParts = parts(pin);
+  if (!bestParts) return undefined;
+  for (const tag of tags) {
+    const p = parts(tag);
+    if (p && newer(p, bestParts)) {
+      best = tag;
+      bestParts = p;
+    }
+  }
+  return best;
+}
+
+const DOCKER_HUB_HOSTS = ["docker.io", "index.docker.io", "registry-1.docker.io"];
+const REGISTRY_TIMEOUT_MS = 30_000;
+/** A registry that pages for longer than this is treated as broken. */
+const MAX_TAG_PAGES = 100;
+
+/** Registry host and repository path of an image reference without tag or digest. */
+function splitImageReference(image: string): { host: string; repository: string } {
+  const [first = "", ...rest] = image.split("/");
+  const named = first.includes(".") || first.includes(":") || first === "localhost";
+  const host = named && !DOCKER_HUB_HOSTS.includes(first) ? first : "registry-1.docker.io";
+  let repository = named ? rest.join("/") : image;
+  if (host === "registry-1.docker.io" && !repository.includes("/")) repository = `library/${repository}`;
+  return { host, repository };
+}
+
+/** Answer a `Bearer realm=…` challenge without credentials. */
+async function anonymousToken(challenge: string, fetchImpl: typeof fetch): Promise<string> {
+  const params = new Map([...challenge.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1]!, m[2]!] as const));
+  const realm = params.get("realm");
+  if (!/^\s*bearer\s/i.test(challenge) || !realm) {
+    throw new Error("the registry asks for authentication without an anonymous token challenge");
+  }
+  const url = new URL(realm);
+  if (url.protocol !== "https:") throw new Error(`token realm '${url.origin}' is not HTTPS`);
+  for (const key of ["service", "scope"]) {
+    const value = params.get(key);
+    if (value) url.searchParams.set(key, value);
+  }
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(REGISTRY_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`token request answered HTTP ${res.status}`);
+  const body = (await res.json()) as { token?: unknown; access_token?: unknown };
+  const token = body.token ?? body.access_token;
+  if (typeof token !== "string" || !token) throw new Error("token answer carries no token");
+  return token;
+}
+
+/** Every tag of an image, read from the registry without an account, following pages. */
+export async function listImageTags(image: string, fetchImpl: typeof fetch = fetch): Promise<string[]> {
+  const { host, repository } = splitImageReference(image);
+  const base = `https://${host}`;
+  let url: URL | null = new URL(`${base}/v2/${repository}/tags/list?n=1000`);
+  let token: string | undefined;
+  const tags: string[] = [];
+  for (let page = 0; url; page++) {
+    if (page >= MAX_TAG_PAGES) throw new Error(`more than ${MAX_TAG_PAGES} tag pages`);
+    const request = (): Promise<Response> =>
+      fetchImpl(url!, {
+        headers: token ? { authorization: `Bearer ${token}` } : {},
+        signal: AbortSignal.timeout(REGISTRY_TIMEOUT_MS),
+      });
+    let res = await request();
+    if (res.status === 401) {
+      token = await anonymousToken(res.headers.get("www-authenticate") ?? "", fetchImpl);
+      res = await request();
+    }
+    if (!res.ok) throw new Error(`tag list answered HTTP ${res.status}`);
+    const body = (await res.json()) as { tags?: unknown };
+    if (!Array.isArray(body.tags)) throw new Error("tag list answer carries no tags");
+    tags.push(...body.tags.filter((t): t is string => typeof t === "string"));
+    const next: string | undefined = /<([^>]+)>\s*;\s*rel="?next"?/.exec(res.headers.get("link") ?? "")?.[1];
+    url = next ? new URL(next, url) : null;
+    if (url && url.origin !== new URL(base).origin) throw new Error("the next tag page points to another host");
+  }
+  return tags;
+}
+
+/** Newer stable tag of an image pin. Anything that prevents a comparison is `ok: false`. */
+export async function checkImageUpdates(
+  entry: Pick<ImageExternalDepEntry, "image" | "pin">,
+  fetchImpl: typeof fetch = fetch,
+): Promise<UpstreamTagCheck> {
+  if (!STABLE_TAG_RE.test(entry.pin)) return { ok: false, error: "no version comparison for this tag", tags: [] };
+  try {
+    const tags = await listImageTags(entry.image, fetchImpl);
+    if (!tags.includes(entry.pin)) {
+      return { ok: false, error: `the registry does not list the pinned tag ${entry.pin}`, tags };
+    }
+    return { ok: true, tags, newer: newestStable(tags, entry.pin) };
+  } catch (err) {
+    return { ok: false, error: `registry tag list failed: ${(err as Error).message}`, tags: [] };
+  }
+}
+
 export interface CompatTestOutcome {
   ran: boolean;
   ok: boolean;
+  /** Exit code of the test, when it ran to an end. */
+  status?: number;
   error?: string;
 }
 
 /** Run the dependency's compatibility_test from the project root (D3). */
-export function runCompatibilityTest(entry: ExternalDepEntry, projectDir: string): CompatTestOutcome {
+export function runCompatibilityTest(
+  entry: ExternalDepEntry,
+  projectDir: string,
+  opts: { inheritOutput?: boolean } = {},
+): CompatTestOutcome {
   if (!entry.compatibility_test)
     return { ran: false, ok: false, error: "no compatibility_test declared — a pin move requires one (design §5)" };
   let argv: string[];
@@ -1634,9 +2008,19 @@ export function runCompatibilityTest(entry: ExternalDepEntry, projectDir: string
   } catch (err) {
     return { ran: false, ok: false, error: (err as Error).message };
   }
-  const r = spawnSync(argv[0], argv.slice(1), { cwd: projectDir, encoding: "utf8", timeout: 600_000 });
+  const r = spawnSync(argv[0], argv.slice(1), {
+    cwd: projectDir,
+    encoding: "utf8",
+    timeout: 600_000,
+    stdio: opts.inheritOutput ? "inherit" : "pipe",
+  });
   if (r.error) return { ran: false, ok: false, error: `failed to start '${argv[0]}': ${String(r.error)}` };
-  return { ran: true, ok: r.status === 0, error: r.status === 0 ? undefined : `exit ${r.status}` };
+  return {
+    ran: true,
+    ok: r.status === 0,
+    status: r.status ?? undefined,
+    error: r.status === 0 ? undefined : `exit ${r.status}`,
+  };
 }
 
 // ── Gitignore coverage (D5) ────────────────────────────────────────────────────
@@ -1715,6 +2099,8 @@ export interface FetchDepResult {
   commit?: string;
   /** Image entries: resolved digest (advisory tripwire). */
   digest?: string;
+  /** Recorded release; what a downloaded file or package is reported by. */
+  pin?: string;
   error?: string;
 }
 
@@ -1726,10 +2112,10 @@ export interface FetchDepResult {
  * docs/designs/2026-12-13-co-security-artex-template-seed-design.md §5.4, AC-18). Digest
  * wins when present, else the truncated commit, else the honest fallback.
  */
-export function formatInstalledRef(dep: { commit?: string; digest?: string }): string {
+export function formatInstalledRef(dep: { commit?: string; digest?: string; pin?: string }): string {
   if (dep.digest) return dep.digest;
   if (dep.commit) return dep.commit.slice(0, 12);
-  return "<unknown commit>";
+  return dep.pin ?? "<unknown commit>";
 }
 
 export interface FetchProjectResult {
@@ -1751,7 +2137,14 @@ export interface FetchProjectResult {
  */
 export function fetchProjectExternalDeps(
   projectDir: string,
-  opts: { strict?: boolean; dryRun?: boolean; allowLocalRepos?: boolean; onlyIds?: string[] } = {},
+  opts: {
+    strict?: boolean;
+    dryRun?: boolean;
+    allowLocalRepos?: boolean;
+    onlyIds?: string[];
+    /** Record the tag's current image digest. Honored only for the entries in `onlyIds`. */
+    acceptDigest?: boolean;
+  } = {},
 ): FetchProjectResult {
   const manifestPath = join(projectDir, "external-deps.json");
   const result: FetchProjectResult = {
@@ -1792,7 +2185,8 @@ export function fetchProjectExternalDeps(
       if (opts.strict) result.ok = false;
       continue;
     }
-    const outcome = installDependency(dep, projectDir);
+    const acceptDigest = opts.acceptDigest === true && !!opts.onlyIds?.length;
+    const outcome = installDependency(dep, projectDir, { acceptDigest });
     outcomes.push(outcome);
     result.results.push({
       id: dep.id,
@@ -1800,6 +2194,7 @@ export function fetchProjectExternalDeps(
       status: outcome.status,
       commit: outcome.commit,
       digest: outcome.digest,
+      pin: dep.pin,
       error: outcome.error,
     });
     if (outcome.status === "failed") {
@@ -1814,7 +2209,9 @@ export function fetchProjectExternalDeps(
       try {
         const doc = JSON.parse(readFileSync(manifestPath, "utf8")) as { dependencies?: Array<Record<string, unknown>> };
         const row = doc.dependencies?.find((d) => d["id"] === dep.id);
-        if (row && row[field] !== value) {
+        // A recorded image digest is never replaced without acceptDigest.
+        const keep = isImageDep(dep) && !!row?.[field] && !acceptDigest;
+        if (row && !keep && row[field] !== value) {
           row[field] = value;
           writeFileSync(manifestPath, `${JSON.stringify(doc, null, 2)}\n`, "utf8");
         }
@@ -1835,10 +2232,39 @@ export function fetchProjectExternalDeps(
 // ── Verify (standard §5.3 — V1-V10; backs scripts/external-deps.ts verify) ────
 
 export interface VerifyFinding {
-  check: "V1" | "V2" | "V3" | "V3a" | "V4" | "V5" | "V6" | "V7" | "V8" | "V9" | "V10" | "V11" | "V12";
+  check: "V1" | "V2" | "V3" | "V3a" | "V4" | "V5" | "V6" | "V7" | "V8" | "V9" | "V10" | "V11" | "V12" | "V13";
   id: string | null;
   severity: GateSeverity;
   message: string;
+}
+
+/** A pin that names one release, e.g. v1.2.3 or 8.0.20-noble. */
+const FULL_VERSION_RE = /\d+\.\d+\.\d+/;
+
+/** V12: a digest is recorded, and the tag still points to it. */
+function evaluateImageDigest(dep: ImageExternalDepEntry): VerifyFinding {
+  const row = (severity: GateSeverity, message: string): VerifyFinding => ({
+    check: "V12",
+    id: dep.id,
+    severity,
+    message,
+  });
+  if (!dep.digest) {
+    return row(
+      "warn",
+      `${dep.id}: no digest recorded — run 'bun scripts/external-deps.ts install --id ${dep.id}' to record it`,
+    );
+  }
+  const current = readTagDigest(dep);
+  if (!current) {
+    return row(
+      "warn",
+      `${dep.id}: digest recorded (${dep.digest.slice(0, 19)}…), but the tag's digest could not be read — not compared`,
+    );
+  }
+  return current === dep.digest
+    ? row("pass", `${dep.id}: digest recorded and matches the tag (${dep.digest.slice(0, 19)}…)`)
+    : row("fail", movedTagMessage(dep, current));
 }
 
 /** V8 (as-is): tracked upstream files unmodified. Untracked files are ignored —
@@ -2119,6 +2545,15 @@ export function verifyProjectExternalDeps(
     // rows only. VALUE-BLIND: key names and emptiness flags only.
     const cfgCheck = evaluateConfigRequirement(dep, projectDir);
     if (cfgCheck) findings.push({ check: "V11", id: dep.id, severity: cfgCheck.severity, message: cfgCheck.message });
+    // V13: a floating image tag. WARN only — existing manifests may use one. No row otherwise.
+    if (isImageDep(dep) && !FULL_VERSION_RE.test(dep.pin)) {
+      findings.push({
+        check: "V13",
+        id: dep.id,
+        severity: "warn",
+        message: `${dep.id}: pin ${dep.pin} has no full MAJOR.MINOR.PATCH version — the version is not fixed`,
+      });
+    }
     if (opts.manifestOnly) continue;
 
     if (isImageDep(dep)) {
@@ -2138,21 +2573,7 @@ export function verifyProjectExternalDeps(
               message: `${dep.id}: ${dep.image}:${dep.pin} does not resolve (docker manifest inspect) — pin must be a published release tag`,
             },
       );
-      findings.push(
-        dep.digest
-          ? {
-              check: "V12",
-              id: dep.id,
-              severity: "pass",
-              message: `${dep.id}: digest recorded (${dep.digest.slice(0, 19)}…)`,
-            }
-          : {
-              check: "V12",
-              id: dep.id,
-              severity: "warn",
-              message: `${dep.id}: no digest recorded — run 'bun scripts/external-deps.ts install --id ${dep.id}' to record the advisory tripwire`,
-            },
-      );
+      findings.push(evaluateImageDigest(dep));
       continue;
     }
 

@@ -1,5 +1,12 @@
 # Hermes.md
 
+<!-- COMMON-HERMES-BOOTSTRAP:START -->
+> **Session bootstrap (mandatory)**: Before your first response in every session, read the full contents of [`AGENTS.md`](AGENTS.md) and [`agents/pm.md`](agents/pm.md).
+> This applies to every request. Short questions, Q&A, and non-code questions are not exempt.
+> Read them once per session, and again after the context is cleared or compacted.
+> Q&A-only turns need no execution plan table. Multi-step work still follows the PM Gateway.
+<!-- COMMON-HERMES-BOOTSTRAP:END -->
+
 > **Behavioral instructions for the Hermes Agents platform (NousResearch/hermes-agent) in this workspace.**
 > **[`AGENTS.md`](AGENTS.md) is the neutral SSOT registry — read it first** (agent roster §1, PM Gateway §3, workflows §4–5, skills §6, baseline §7) and the governance docs it points to when needed. `CLAUDE.md`, `GEMINI.md`, and `CODEX.md` are sibling platform instruction files; this file is the Hermes member of that family — self-sufficient on essentials, thin everywhere else (ADR-0093).
 
@@ -37,7 +44,7 @@ PM is the ONLY agent a user may invoke directly; all specialist agents require P
 
 - **PM is an orchestrator, not an executor**: PM MUST NOT perform Write/Edit on any file except `memory/*.md` and `CHANGELOG.md`. All file modifications are dispatched to specialists (docs-writer, architect, automation-engineer, auditor).
 - **Execution plan first**: every multi-step task starts with the plan table (Design Gate Row 0 included) before any specialist work.
-- **3-tier model strategy** (`AGENTS.md` §3.6): High-tier for complex reasoning/design/planning, Medium-tier for review/testing/quality gates, Low-tier for fast repetitive coding — name the tier's model explicitly per plan row.
+- **3-tier model strategy** (`AGENTS.md` §3.6): High-tier for complex reasoning/design/planning, Medium-tier for review/testing/quality gates, Low-tier for fast repetitive coding — name the tier's model explicitly per plan row. Hermes is reachable through Orca only as `--platform hermes --allow-unpinned` (recorded `unpinned`); for a pinned tier, dispatch that work through the `claude` column. Guide: [`docs/guides/orca-platform-integration.md`](docs/guides/orca-platform-integration.md).
 - **Work routing (ADR-0078)**: substantive LLM-assisted work is routed user → PM triage → Design Gate (unless exempt, E1–E5) → specialist dispatch → QA gate → `/sync` PR.
 
 ### 3. Skill Resolution Priority
@@ -68,6 +75,7 @@ All `.md` files you create or modify MUST be in English, except in recognized lo
 Essentials of `AGENTS.md` §7 — read the full section for the complete list:
 
 - **Security Boundaries**: Never expose or log secrets (API keys, tokens). Do not modify CI/CD pipelines without explicit permission.
+- **Destructive File Operations**: Never run recursive deletes (`rm -r`, `rm -rf`, `rm --recursive`, trash commands) against any shared-workspace path that does or could contain `.git` children (`Projects/**` first among them). Always dry-run list the exact resolved target first; regenerable build artifacts are the only blanket exception; the reviewed escape (`ALLOW_RECURSIVE_DELETE=1`) is for scripted, pre-approved cases only.
 - **File Organization**: Never create `.md` files at the project root except standard root files (README.md, CHANGELOG.md, AGENTS.md, CLAUDE.md, GEMINI.md, CODEX.md, HERMES.md, SECURITY.md, context.md); analysis and reports go in `docs/`, session logs in `memory/`.
 - **Source Attribution**: Cite sources (`[Source: URL]`) for research findings and factual claims; mark unverifiable information as unverified — never present it as established fact.
 - **Computational Integrity**: Never compute high-precision or safety-critical numbers by mental arithmetic — compute via executed code and label AI-generated estimates as approximate.
