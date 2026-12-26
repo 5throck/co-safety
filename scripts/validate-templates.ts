@@ -1,7 +1,17 @@
 #!/usr/bin/env bun
 /**
  * Template Lifecycle Validation Script
- * @version 1.97.0
+ * @version 1.103.0
+ * v1.103.0 (2026-12-26, design docs/designs/2026-12-26-project-disclaimer-delivery-design.md): WS-13 fails a template README whose disclaimer block is missing or differs from templates/common.
+ * v1.102.2 (2026-12-26, T-20261226-004): C-SK-02 allowedWithExtends admits role/domain declared by the co-newbiz roster (audit.ts 2.85.0 alignment).
+ * v1.102.1 (2026-12-26): Biome formatting of the codex-hooks-parity filter; no behavior change.
+ * v1.102.0 (2026-12-26, design docs/designs/2026-12-26-instruction-delivery-gaps-design.md): instruction-file-parity also covers CODEX.md; new codex-hooks-parity fails a variant .codex/hooks.json that lacks a common hook.
+ * v1.101.0 (2026-12-25, design docs/designs/2026-12-25-variant-hermes-single-source-design.md): instruction-file-parity fails a variant CLAUDE.md, GEMINI.md or HERMES.md that differs from common outside its VARIANT-INJECT blocks, or that has no block and is a redundant copy.
+ * v1.100.0 (2026-12-24, co-newbiz template): WS-04 matches a script in a subfolder by registry path, not by bare file name (eval/types.ts is not validators/types.ts).
+ * v1.99.0 (2026-12-23, design docs/designs/2026-12-23-co-newbiz-variant-template-design.md §9.2): a template variant.json carrying template_role fails.
+ * v1.98.0 (2026-12-23, design docs/designs/2026-12-23-variant-upgrade-tool-defects-design.md):
+ *          RDG-01 warns (never fails) when a recorded readiness report's
+ *          templateHash no longer matches the template content.
  * v1.97.0 (2026-12-22, design docs/designs/2026-12-22-scaffold-variant-context-invariants-design.md):
  *          three scaffold/context invariants — (1) scaffold-variant-json-retention
  *          (new-project never removes variant.json from its cleanup/workspace-only
@@ -898,6 +908,7 @@ import {
   compareCommonAgentsBlock,
 } from "./lib/managed-block-parity.ts";
 import { extractTrailBlock, compareTrailBlock, countGraftBlocks } from "./lib/trail-block-parity.ts";
+import { MANAGED_PATTERNS } from "./lib/managed-block-merge.ts";
 import { MANAGED_SKELETON_SECTIONS, validateSkeletonRegistry } from "./lib/platform-skeleton-merge.ts";
 import { MERGE_MANAGED_FILES, SCAFFOLD_COMMON_OWNED_FILES, TRAIL_RETIRED_SEEDS } from "./lib/upgrade-policy.ts";
 import {
@@ -909,6 +920,8 @@ import {
   newProjectVariantJsonRetentionIssues,
 } from "./helpers/scaffold-markers.ts";
 import { evaluateReadinessGate, READINESS_AMENDMENT_DATE } from "./validate-variant-readiness.ts";
+import { templateContentHash } from "./lib/template-hash.ts";
+import { findTemplateDrift } from "./sync-disclaimer.ts";
 
 interface VariantManifest {
   name: string;
@@ -1656,6 +1669,17 @@ function checkVariantManifests(): Map<string, VariantManifest> {
           ccOk = false;
         }
         if (ccOk) pass(`templates/${dir}/variant.json country_config declaration OK (ADR-0091 R3)`);
+      }
+
+      // template_role is a project-side build-time field (design
+      // 2026-12-23-co-newbiz-variant-template §9.2) and never ships in a template.
+      if ("template_role" in raw) {
+        fail(
+          dir,
+          "variant-json",
+          `templates/${dir}/variant.json carries 'template_role' — a project-side field`,
+          `Remove template_role from the template's variant.json`,
+        );
       }
 
       // B-05 (U-20261028-014): variant.json `designLint` block shape check —
@@ -5838,6 +5862,11 @@ function checkCommonContract(): void {
           // in docs/architecture/extends-pattern.md, present on the L1 pm.md they extend.
           "tier",
           "model",
+          // co-newbiz variant agent metadata (T-20261226-004): role/domain are
+          // declared by the variant roster and permitted by audit.ts 2.85.0 for
+          // the co-newbiz PM stub; keep the C-SK-02 schema aligned.
+          "role",
+          "domain",
         ]);
         const fieldKeys = Object.keys(variantFields);
         const unexpectedKeys = fieldKeys.filter((k) => !allowedWithExtends.has(k));
@@ -7210,9 +7239,14 @@ function checkL0ScriptsNotInVariants(
       if (stat.isDirectory()) {
         scanRecursive(fullPath);
       } else if (entry.endsWith(".ts") || entry.endsWith(".sh") || entry.endsWith(".ps1")) {
-        const layer = getScriptLayer(entry, scriptLayerMap);
+        const relFile = fullPath.slice(join(TEMPLATES_DIR, variant, "scripts").length + 1).replace(/\\/g, "/");
+        // In a subfolder, a shared bare name is not the same script: eval/types.ts is not
+        // validators/types.ts. Match the registry path, or a flat root script copied anywhere.
+        const layer =
+          relFile === entry
+            ? getScriptLayer(entry, scriptLayerMap)
+            : (scriptLayerMap.get(relFile) ?? scriptLayerMap.get(entry));
         if (layer === "L0") {
-          const relFile = fullPath.slice(join(TEMPLATES_DIR, variant, "scripts").length + 1).replace(/\\/g, "/");
           fail(
             variant,
             "WS-04",
@@ -8173,6 +8207,18 @@ function checkUserGuidePair(variant: string): void {
   }
 }
 
+// Check WS-13: common disclaimer block (design 2026-12-26-project-disclaimer-delivery).
+// Every template README carries the templates/common block of its language, byte
+// for byte, and no disclaimer heading of its own outside it.
+function checkDisclaimerBlock(): void {
+  if (!JSON_MODE) console.log("\n=== Check WS-13: common disclaimer block in template READMEs ===");
+  const drift = findTemplateDrift(TEMPLATES_DIR);
+  for (const { rel, problem } of drift) {
+    fail(rel.split("/")[0], "WS-13", `templates/${rel} ${problem}`, "Run: bun scripts/sync-disclaimer.ts --templates");
+  }
+  if (drift.length === 0) pass("WS-13: the common disclaimer block matches in all template READMEs");
+}
+
 // Check WS-12: variant index coverage — every non-draft co-* variant must appear in
 // the root and templates/ README index files. Root cause guard: 2026-08-23 audit
 // found co-export/co-news/co-abap/co-hr missing from README_es.md, README_ja.md and
@@ -8581,6 +8627,14 @@ function checkStableReadinessReport(variant: string): void {
         verdict?: string;
         criteria?: Array<{ id?: unknown; status?: unknown }>;
       };
+      const recordedHash = (parsed as { templateHash?: unknown }).templateHash;
+      if (typeof recordedHash === "string" && recordedHash !== templateContentHash(join(TEMPLATES_DIR, variant))) {
+        warn(
+          variant,
+          "stale-readiness-report",
+          `RDG-01: templates/${variant} changed since docs/lifecycle/readiness/${variant}.json was recorded — re-record: bun scripts/validate-variant-readiness.ts --variant ${variant} --readiness --record`,
+        );
+      }
       if (parsed.counts && typeof parsed.counts.fail === "number" && typeof parsed.generatedAt === "string") {
         // Criteria ids are passed to the gate so a failure names R12 (or any other
         // row) instead of only a count — v2.1.0 of validate-variant-readiness.ts.
@@ -9842,6 +9896,130 @@ function checkQaIterationConsistency(): void {
   }
 }
 
+// Check instruction-file-parity: a variant CLAUDE.md / GEMINI.md / CODEX.md /
+// HERMES.md exists only for variant content, held in VARIANT-INJECT blocks. Everything
+// else must equal templates/common — text outside the COMMON-* zones included,
+// which no propagation domain carries.
+const PARITY_INSTRUCTION_FILES = ["CLAUDE.md", "GEMINI.md", "CODEX.md", "HERMES.md"];
+
+export type InstructionFileParityVerdict = "ok" | "drift" | "redundant";
+
+export function instructionFileParityVerdict(variantText: string, commonText: string): InstructionFileParityVerdict {
+  // The upgrade engine's own pattern, so "block" means what an upgrade merges.
+  const inject = MANAGED_PATTERNS.find((p) => p.label === "VARIANT-INJECT")!;
+  const blocks = new RegExp(`${inject.open.source}[\\s\\S]*?${inject.close}`, "g");
+  const normalize = (s: string) =>
+    s
+      .replace(/\r\n?/g, "\n")
+      .replace(/\n(?:[ \t]*\n)+/g, "\n\n")
+      .trimEnd();
+  const variant = variantText.replace(/\r\n?/g, "\n");
+  if (normalize(variant.replace(blocks, "")) !== normalize(commonText)) return "drift";
+  return variant.search(blocks) === -1 ? "redundant" : "ok";
+}
+
+export function collectInstructionFileParityIssues(
+  templatesDir: string,
+): Array<{ variant: string; file: string; verdict: "drift" | "redundant" }> {
+  const found: Array<{ variant: string; file: string; verdict: "drift" | "redundant" }> = [];
+  const variants = readdirSync(templatesDir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && e.name.startsWith("co-") && !isTransientTestFixture(e.name))
+    .map((e) => e.name)
+    .sort();
+  for (const variant of variants) {
+    for (const file of PARITY_INSTRUCTION_FILES) {
+      const variantPath = join(templatesDir, variant, file);
+      const commonPath = join(templatesDir, "common", file);
+      if (!existsSync(variantPath) || !existsSync(commonPath)) continue;
+      const verdict = instructionFileParityVerdict(
+        readFileSync(variantPath, "utf-8"),
+        readFileSync(commonPath, "utf-8"),
+      );
+      if (verdict !== "ok") found.push({ variant, file, verdict });
+    }
+  }
+  return found;
+}
+
+function checkInstructionFileParity(): void {
+  if (!JSON_MODE) console.log("\n=== Check instruction-file-parity: variant instruction files vs common ===");
+  const found = collectInstructionFileParityIssues(TEMPLATES_DIR);
+  for (const { variant, file, verdict } of found) {
+    if (verdict === "drift") {
+      fail(
+        variant,
+        "instruction-file-parity",
+        `templates/${variant}/${file}: drift — differs from templates/common/${file} outside its VARIANT-INJECT blocks`,
+        `Run 'bun run propagate:docs'; for text outside a COMMON-* zone, copy the common text`,
+      );
+    } else {
+      fail(
+        variant,
+        "instruction-file-parity",
+        `templates/${variant}/${file}: redundant copy, delete it — it adds no VARIANT-INJECT block to templates/common/${file}`,
+        `Delete templates/${variant}/${file}; scaffold and upgrade deliver the common file`,
+      );
+    }
+  }
+  if (found.length === 0) pass("instruction-file-parity: every variant instruction file carries variant content only");
+}
+
+// Check codex-hooks-parity: a variant .codex/hooks.json replaces the common file
+// in a scaffold, while the delivered CODEX.md is the common one. A variant file
+// must therefore run every common hook (same event, matcher and command), or
+// CODEX.md claims a gate the project does not have. Extra hooks are allowed.
+export interface CodexHookIssue {
+  variant: string;
+  event: string;
+  command: string;
+}
+
+function codexHookEntries(path: string): Array<{ event: string; matcher: string; command: string }> {
+  const parsed = JSON.parse(readFileSync(path, "utf-8")) as { hooks?: Record<string, unknown> };
+  return Object.entries(parsed.hooks ?? {}).flatMap(([event, groups]) =>
+    (Array.isArray(groups) ? groups : []).flatMap((group: { matcher?: string }) =>
+      collectHookCommands(group).map((command) => ({ event, matcher: group.matcher ?? "", command })),
+    ),
+  );
+}
+
+export function collectCodexHooksParityIssues(templatesDir: string): CodexHookIssue[] {
+  const commonPath = join(templatesDir, "common", ".codex", "hooks.json");
+  if (!existsSync(commonPath)) return [];
+  const required = codexHookEntries(commonPath);
+  const variants = readdirSync(templatesDir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && e.name.startsWith("co-") && !isTransientTestFixture(e.name))
+    .map((e) => e.name)
+    .sort();
+  return variants.flatMap((variant) => {
+    const path = join(templatesDir, variant, ".codex", "hooks.json");
+    if (!existsSync(path)) return [];
+    let present: ReturnType<typeof codexHookEntries>;
+    try {
+      present = codexHookEntries(path);
+    } catch {
+      present = []; // invalid JSON runs no hook; hook-command-targets names the parse error
+    }
+    return required
+      .filter((r) => !present.some((p) => p.event === r.event && p.matcher === r.matcher && p.command === r.command))
+      .map(({ event, command }) => ({ variant, event, command }));
+  });
+}
+
+function checkCodexHooksParity(): void {
+  if (!JSON_MODE) console.log("\n=== Check codex-hooks-parity: variant .codex/hooks.json vs common ===");
+  const found = collectCodexHooksParityIssues(TEMPLATES_DIR);
+  for (const { variant, event, command } of found) {
+    fail(
+      variant,
+      "codex-hooks-parity",
+      `templates/${variant}/.codex/hooks.json: missing the common ${event} hook \`${command}\``,
+      `Copy the hook group from templates/common/.codex/hooks.json, or delete the variant file`,
+    );
+  }
+  if (found.length === 0) pass("codex-hooks-parity: every variant .codex/hooks.json runs the common hooks");
+}
+
 function main(): number {
   if (!JSON_MODE) {
     console.log(`${colors.cyan}Template Lifecycle Validator${colors.reset}`);
@@ -10141,6 +10319,7 @@ function main(): number {
   checkGraftMcpSurfaces(); // R2: template mcp surfaces are trail-only (graft-mcp-corrective-pass-design)
   checkHookCommandTargets(); // U-20261112-013: hook command targets exist in the effective template tree (fail-on-missing)
   checkVariantIndexCoverage(manifests); // WS-12
+  checkDisclaimerBlock(); // WS-13
   checkMirrorHygiene(); // R6: mirrors carry only skill dirs (spec 2026-09-25-verifier-platform-expansion-design)
   checkContextCurrentState(); // CN-01: context documents carry current-state prose, not dated history (2026-12-14)
 
@@ -10155,6 +10334,8 @@ function main(): number {
   checkPropagationMapSchema();
   checkMarkerZoneParity(); // PM-02: marker-inject zones vs target_variants
   checkManagedBlockParity(); // PM-04: WORKSPACE-MANAGED blocks, common → every variant MERGE_MANAGED copy (T-20260916-009, T-20260917-001)
+  checkInstructionFileParity(); // variant CLAUDE/GEMINI/CODEX/HERMES copies: variant content only, else equal to common
+  checkCodexHooksParity(); // variant .codex/hooks.json runs every common hook, so the common CODEX.md stays true
   checkSkeletonRegistry(); // SK-01: platform skeleton section registry vs templates/common CLAUDE/GEMINI (spec 2026-10-25-managed-platform-skeleton-design, ADR-0101)
   checkL1ImportClosure(); // IC-01: delivered-tree static import closure (T-20261026-011, spec 2026-10-26-project-review-remediation-design D4, ADR-0073 Amd. 4)
   checkCommonAgentsBlockParity(); // PM-04b: COMMON-AGENTS marker-inject zone, common → every variant AGENTS.md (ADR-0081, T-20260919-001)

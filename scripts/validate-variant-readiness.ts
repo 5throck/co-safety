@@ -1,5 +1,11 @@
 #!/usr/bin/env bun
-// @version 3.0.1
+// @version 3.2.0
+// v3.2.0 (2026-12-26, design docs/designs/2026-12-26-ai-governance-legal-delegation-design.md):
+//          R13 requires delegated legal rows to name laws and adopter
+//          checks; the PASS detail names delegated rows and counts them apart from reviewed rows.
+// v3.1.0 (2026-12-23, design docs/designs/2026-12-23-variant-upgrade-tool-defects-design.md):
+//          R4 counts a TOMBSTONE (SKIP) line only at severity ERROR; recorded
+//          reports carry templateHash.
 // v3.0.1 (2026-12-19): biome formatting only — no behavior change.
 // v3.0.0 (2026-12-19, design
 //          docs/designs/2026-12-19-ai-governance-and-audit-design.md): new
@@ -118,10 +124,11 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { spawnSync } from "node:child_process";
 import { listFleetProjects } from "./lib/fleet.ts";
+import { templateContentHash } from "./lib/template-hash.ts";
 import { PLATFORM_MIRROR_DIRS } from "./lib/platforms.ts";
 import { checklistHasAiGovernanceRow, validateAssessmentFile } from "./lib/ai-governance.ts";
 
-export const SCRIPT_VERSION = "3.0.0";
+export const SCRIPT_VERSION = "3.1.0";
 export const READINESS_AMENDMENT_DATE = "2026-12-07";
 /** Stable transitions on/after this date must carry implemented ADRs (R12). */
 export const ADR_IMPLEMENTATION_AMENDMENT_DATE = "2026-12-09";
@@ -204,6 +211,8 @@ export interface ReadinessReport {
   status: string;
   profile: "structural" | "readiness" | "deep";
   generatedAt: string;
+  /** Content hash of the evaluated template (absent in reports recorded before v3.1.0). */
+  templateHash?: string;
   serviceBearing: boolean;
   counts: { pass: number; fail: number; skip: number; warn: number };
   verdict: "READY" | "NOT-READY" | "SKIP";
@@ -656,7 +665,8 @@ export function evaluateAdrFile(
 export function findUnresolvedUpgradeRows(output: string): string[] {
   const patterns = [
     /CONFLICT DISPOSITION \(SKIP\)/,
-    /TOMBSTONE \(SKIP\)/,
+    // Severity decides: an honoured (recorded) tombstone is INFO and resolved.
+    /TOMBSTONE \(SKIP\).*severity ERROR/,
     /DELIVERY CONFLICTS/,
     /delivery REFUSED/,
     /CONFLICT \(ERROR\)/,
@@ -1474,7 +1484,7 @@ function evaluateR13(ctx: VariantContext): Criterion {
     "R13",
     title,
     "PASS",
-    `assessment valid: ${s.resolvedRows}/${s.totalRows} rows resolved, risk_tier ${s.risk_tier ?? "?"}, jurisdictions ${(s.jurisdictions ?? []).join(",") || "?"}; checklist row present`,
+    `assessment valid: ${s.resolvedRows}/${s.totalRows} rows resolved (${s.reviewedRows} reviewed, ${s.notApplicableRows} not applicable, ${s.delegatedRows.length} delegated to the project${s.delegatedRows.length ? `: ${s.delegatedRows.join(", ")}` : ""}), ${s.legalReferences} legal reference(s) for the adopter (${s.unverifiedReferences} unverified), risk_tier ${s.risk_tier ?? "?"}, jurisdictions ${(s.jurisdictions ?? []).join(",") || "?"}; checklist row present`,
   );
 }
 
@@ -2491,6 +2501,7 @@ export function buildVariantReport(
     status,
     profile: opts.deep ? "deep" : opts.readiness ? "readiness" : "structural",
     generatedAt: new Date().toISOString(),
+    templateHash: templateContentHash(variantDir),
     serviceBearing,
     counts,
     verdict: verdictFor({ adoptionOnly, counts }),
