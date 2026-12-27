@@ -10,6 +10,7 @@ All notable changes to Safety OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+- **[2026-12-27]**: fix(upgrade): restore the co-safety variant copies of `project-review`, `skill-lifecycle-manager` and `sync` on all platform mirrors; the upgrade engine had overwritten them with the common copies (fixed in upgrade-project 1.153.2). Design Gate: EXEMPT E5 (engine-scaffolded template sync).
 - **[2026-12-27]**: chore(upgrade): template sync v0.37.0 adjudications — adopt-template `docs/_shared/domain-onboarding-guide.md` and `domain-onboarding-guide_ko.md` (flat skill layout guide ported template-side). Design Gate: EXEMPT E5 (engine-scaffolded template sync).
 - **[2026-12-26]**: chore(upgrade): template sync v0.37.0 (68 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.37.0)
 

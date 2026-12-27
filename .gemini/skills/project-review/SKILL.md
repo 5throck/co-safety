@@ -1,7 +1,7 @@
 ---
 name: project-review
 status: active
-scope: common
+scope: co-safety
 description: >
   Performs a comprehensive review of the current project: machine validator
   baseline first, then parallel specialist agents (scope-triageable: full /
@@ -15,7 +15,7 @@ description: >
   QA escalation from auditor (audit.ts ERROR >= 3 or security Critical finding).
 owner: pm
 version: 1.3.5
-last_reviewed: 2026-12-05
+last_reviewed: 2026-10-11
 prerequisites: []
 metadata:
   type: process
@@ -25,10 +25,16 @@ metadata:
     - audit project
     - quality review
   related_skills:
+    - project-resync
+    - upgrade-project
     - meeting-facilitation
 ---
 
 # project-review
+
+## Context
+
+Use this skill to perform project review with project-local validation commands and evidence capture.
 
 Comprehensive review of the current project: machine baseline → scope-triaged specialist
 review → persisted report → ticketed follow-ups. **Ratchet principle**: every finding
@@ -52,15 +58,21 @@ catches that class mechanically, not by agent effort.
 Run the validator battery and record results — this is (a) the report's Baseline
 section and (b) the reference for classifying findings as `script-gap` later.
 
-Determine the context before choosing commands. At the workspace root (L0), run
-`bun scripts/review-baseline.ts` (`--quiet` for summary only). This read-only
-runner reports ten checks, including L0-only template and fleet checks. Record
-its PASS/FAIL/WARN results; use its output for the current check list.
+One-shot consolidated runner (T-20260912-030): `bun scripts/review-baseline.ts` is the workspace-root equivalent —
+runs the battery below in read-only mode with a PASS/FAIL summary
+(`--quiet` for summary only). In this project, run the project-local commands:
 
-In a scaffolded variant or project, run `bun scripts/audit.ts` from that project
-instead. The consolidated runner is L0-only and is not delivered to projects.
-Record the project audit result and mark L0-only checks **N/A**; do not report
-those checks as passed or attempt to run a missing project-local baseline runner.
+```bash
+bun run audit                                     # project/workspace standards
+bun run verify-scripts --verify                   # SCRIPTS.md registry sync
+bun run agent-lifecycle-audit                     # agent health
+bun run skill-lifecycle-audit                     # skill health
+
+When operating in the workspace root, also run the template integrity and L1/L2 drift gates documented in the root maintainer playbook.
+```
+
+Record per script: PASS/FAIL/WARN counts. In variant projects, run the project's own
+`bun scripts/audit.ts` instead of the root battery.
 
 If the baseline already shows ≥3 ERRORs, triage those FIRST (T-03) — agents may still be
 dispatched for non-machine-detectable classes, but don't let agents re-discover what the
@@ -92,7 +104,7 @@ base-map is an enhancer, never a dependency.
 
 | Mode | Agents | When |
 |------|--------|------|
-| `full` | 4 paired domain slots (Step 3) | Default for T-01 user request, T-02 structural change, T-03 QA escalation |
+| `full` | 7 domains, parallel (paired per Step 3) | Default for T-01 user request, T-02 structural change, T-03 QA escalation |
 | `scoped <domains>` | Only the named domains | Post-incident review where the blast radius is known (2026-09-07 lesson: a localized registry-tag mismatch did not need 7 agents) |
 | `baseline-only` | Zero — machine battery + PM lightweight check (§7 universal behaviors spot-check) | Weekly health pulse; quick pre-release sanity; when agent budget is constrained |
 
@@ -206,14 +218,14 @@ Route findings by Class — do not default to "fix everything now".
 | Route | Condition | Action |
 |-------|-----------|--------|
 | Fix now | Critical/High, fix is clear, session budget allows | Dispatch through the normal PM Gateway (specialists execute) |
-| Ticket | Deferred items (needs design gate, low priority, future cycle) | `bun scripts/ticket.ts create --manual "<title>" --priority <low\|normal\|high\|urgent> [--not-before YYYY-MM-DD]` — auto-enrolls in the §3.7.5 governance-backlog triage (AGENTS.md) |
+| Ticket | Deferred items (needs design gate, low priority, future cycle) | In workspace-root reviews, create a governance ticket with the ticket helper; in variant projects, record the deferred item in the report and memory log. |
 | Validator-hardening ticket | Any `script-gap` finding | Same `create --manual`, title prefixed `validator-hardening:` — tracks the ratchet loop until a standing check exists |
 
 Rules:
 - Deferred security findings use a generic ticket and an opaque `PRIV-` pointer; never copy findings verbatim (ADR-0110).
 - Ticket titles in English, one actionable sentence.
 - Record ticket IDs back into the persisted report's "Action wiring" section.
-- `bun scripts/ticket.ts` is workspace-root only (L0); in variant projects, record
+- The ticket helper is workspace-root only (L0); in variant projects, record
   deferred items in the report + memory log instead.
 
 ## Step 6 — Post-Fix Verification
@@ -244,3 +256,11 @@ ticket was not landed.
 - **upgrade-project**: delivers template updates to the project
 - Loop: project-review (diagnose) → project-resync (fleet sync/backport) → upgrade-project (deliver) → project-review baseline-only (verify).
 - **meeting-facilitation**: Antigravity/Gemini dispatch path for Step 3
+
+## Output Format
+
+Produce a prioritized findings report.
+
+## Execution Steps
+
+Follow the baseline, specialist review, synthesis, and verification steps below.

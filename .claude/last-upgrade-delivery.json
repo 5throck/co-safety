@@ -1,38 +1,28 @@
 {
   "schemaVersion": 3,
-  "timestamp": "2026-12-27T01:02:15.336Z",
+  "timestamp": "2026-12-27T01:43:23.395Z",
   "project": "co-safety",
   "templateVersion": "0.37.0",
-  "templateSha": "dc32ea7cff51d3aab758f83259b053e33fdee310",
-  "baseSha": "b4db9acc2c8cbb1e4e8731c4ad425a7604c408c8",
+  "templateSha": "87f3d0718b605a57c80aecc5d1f2f58995269303",
+  "baseSha": "2b2d1b50d17cba9ccc9d52143cedb0a449879742",
   "files": [
     ".agents/skills/project-review/SKILL.md",
-    ".agents/skills/script-lifecycle-manager/SKILL.md",
     ".agents/skills/skill-lifecycle-manager/SKILL.md",
     ".agents/skills/sync/SKILL.md",
     ".claude/skills/project-review/SKILL.md",
-    ".claude/skills/script-lifecycle-manager/SKILL.md",
     ".claude/skills/skill-lifecycle-manager/SKILL.md",
     ".claude/skills/sync/SKILL.md",
     ".codex/skills/project-review/SKILL.md",
-    ".codex/skills/script-lifecycle-manager/SKILL.md",
     ".codex/skills/skill-lifecycle-manager/SKILL.md",
     ".codex/skills/sync/SKILL.md",
     ".gemini/skills/project-review/SKILL.md",
-    ".gemini/skills/script-lifecycle-manager/SKILL.md",
     ".gemini/skills/skill-lifecycle-manager/SKILL.md",
     ".gemini/skills/sync/SKILL.md",
     ".hermes/skills/project-review/SKILL.md",
-    ".hermes/skills/script-lifecycle-manager/SKILL.md",
     ".hermes/skills/skill-lifecycle-manager/SKILL.md",
     ".hermes/skills/sync/SKILL.md",
     "skills/SKILLS.md",
-    "skills/coke-oven-pah-heat-stress-planner/SKILL.md",
-    "skills/evidence-collection-hot-work-permit/SKILL.md",
-    "skills/painting-coating-fire-toxic-planner/SKILL.md",
     "skills/project-review/SKILL.md",
-    "skills/rolling-stock-maintenance-loto-planner/SKILL.md",
-    "skills/script-lifecycle-manager/SKILL.md",
     "skills/skill-lifecycle-manager/SKILL.md",
     "skills/sync/SKILL.md",
     "template-version.txt"
@@ -134,29 +124,29 @@
       "blob": "eb06910ef5d8531e9f54fc9ee42e1caaafafe573"
     },
     "skills/project-review/SKILL.md": {
-      "hash": "8fe78e931ebc192ac6a4cf1a98947dbd69f9912b6a602348da43ae4d743064ce",
+      "hash": "29d3fa70b6f076c7a019a05eaeb7f1c4817e998c537994c9d0e24d0c9a5b9d6b",
       "templateVersion": "0.37.0",
-      "blob": "2dd9e7c98d9cc9bac30d5763d560bd3b999eddee"
+      "blob": "a41a5e5222dc6c435e3007aa988ad63214b13a3a"
     },
     "skills/rolling-stock-maintenance-loto-planner/SKILL.md": {
       "hash": "9e2267029167534de02a4f4df43dd46e191b65d25bfb68c523c44f08e7c9025f",
       "templateVersion": "0.37.0",
       "blob": "034fa92ae3606feb6fbdb5e97d8fb1b6a7a1ac85"
     },
+    "skills/skill-lifecycle-manager/SKILL.md": {
+      "hash": "e09d0fdfd006a7ab0a140a2904a4592d498f6e280217454eb7e063f056487d58",
+      "templateVersion": "0.37.0",
+      "blob": "221a7e6ea5b31c294371ee28ee360b5e35831871"
+    },
+    "skills/sync/SKILL.md": {
+      "hash": "203139cb4c548a6118a4a079d3a67185e9bf303c1f99400565cb5d339ae09659",
+      "templateVersion": "0.37.0",
+      "blob": "d13a8a96eb1fe429f28629d5a5975125ba1c6430"
+    },
     "skills/script-lifecycle-manager/SKILL.md": {
       "hash": "26a77b75d31cbbf92bffb955249ab473273248cd17bbfc7d0f2734ccb19d33c7",
       "templateVersion": "0.37.0",
       "blob": "636ef8a546be814d9f8e8ddc91471a04fb1b18ad"
-    },
-    "skills/skill-lifecycle-manager/SKILL.md": {
-      "hash": "24ddd3a651d406cf4dc28009e5d9dfbb25d2e43f9f3aef451c2500190d9e64da",
-      "templateVersion": "0.37.0",
-      "blob": "61c0198f3490660e9526fe5aa7c33d4e0276765a"
-    },
-    "skills/sync/SKILL.md": {
-      "hash": "f225030ceb5497c52983592c265610410e6beaabd9cc28a95859e9ab1b913c80",
-      "templateVersion": "0.37.0",
-      "blob": "113cc3976d92d80ba0220950f860eb1bd502c7b6"
     },
     ".gemini/settings.json": {
       "hash": "931f5bcb802a31228ace17076007da1218bec54657cd8e0ed4ee8c57026e5923",
@@ -4207,48 +4197,6 @@
       "severity": "INFO"
     },
     {
-      "path": "skills/team-builder/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "DRIFT_PRESERVE",
-      "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
-      "severity": "WARN"
-    },
-    {
-      "path": "skills/skill-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "e09d0fdfd006a7ab0a140a2904a4592d498f6e280217454eb7e063f056487d58",
-        "templateVersion": "0.37.0",
-        "blob": "221a7e6ea5b31c294371ee28ee360b5e35831871"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/project-review/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "29d3fa70b6f076c7a019a05eaeb7f1c4817e998c537994c9d0e24d0c9a5b9d6b",
-        "templateVersion": "0.37.0",
-        "blob": "a41a5e5222dc6c435e3007aa988ad63214b13a3a"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/translate/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "DRIFT_PRESERVE",
-      "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
-      "severity": "WARN"
-    },
-    {
       "path": "skills/gateguard/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
@@ -4271,19 +4219,6 @@
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/sync/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "203139cb4c548a6118a4a079d3a67185e9bf303c1f99400565cb5d339ae09659",
-        "templateVersion": "0.37.0",
-        "blob": "d13a8a96eb1fe429f28629d5a5975125ba1c6430"
-      },
-      "severity": "INFO"
     },
     {
       "path": "skills/documentation-writing/SKILL.md",
@@ -4724,9 +4659,9 @@
       "verdict": "SYNC_TEMPLATE_ADVANCE",
       "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "25781718201784954b293a58374cefed1b84ca25c9f0b4a853c1f7002f59ff3e",
+        "hash": "e3dec7735fe3725bae44c6c37e8b4589fc0844ba45e4341ba490c4d275bf229a",
         "templateVersion": "0.37.0",
-        "blob": "bbbfbb61f550a1ddcd3bd1ffb370ecc62559a644"
+        "blob": "e416bfa618156093eb1fafc763cdaf9d17227963"
       },
       "severity": "INFO"
     },
@@ -4753,19 +4688,6 @@
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/script-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "VARIANT SKILLS",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "be68f43a3c999bab157fba30fbbac3ba24a6856ddc9e61d987b540bc97bc1dc1",
-        "templateVersion": "0.37.0",
-        "blob": "419d88a1badb099fe7f8a4a8243773d1e6cbf31c"
-      },
-      "severity": "INFO"
     },
     {
       "path": "skills/contractor-onboarding/SKILL.md",
@@ -4843,27 +4765,27 @@
       "path": "skills/skill-lifecycle-manager/SKILL.md",
       "policy": "SYNC",
       "pass": "VARIANT SKILLS",
-      "verdict": "DRIFT_PRESERVE",
-      "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
+      "verdict": "SYNC_TEMPLATE_ADVANCE",
+      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "e09d0fdfd006a7ab0a140a2904a4592d498f6e280217454eb7e063f056487d58",
+        "hash": "24ddd3a651d406cf4dc28009e5d9dfbb25d2e43f9f3aef451c2500190d9e64da",
         "templateVersion": "0.37.0",
-        "blob": "221a7e6ea5b31c294371ee28ee360b5e35831871"
+        "blob": "61c0198f3490660e9526fe5aa7c33d4e0276765a"
       },
-      "severity": "WARN"
+      "severity": "INFO"
     },
     {
       "path": "skills/project-review/SKILL.md",
       "policy": "SYNC",
       "pass": "VARIANT SKILLS",
-      "verdict": "DRIFT_PRESERVE",
-      "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
+      "verdict": "SYNC_TEMPLATE_ADVANCE",
+      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "29d3fa70b6f076c7a019a05eaeb7f1c4817e998c537994c9d0e24d0c9a5b9d6b",
+        "hash": "8fe78e931ebc192ac6a4cf1a98947dbd69f9912b6a602348da43ae4d743064ce",
         "templateVersion": "0.37.0",
-        "blob": "a41a5e5222dc6c435e3007aa988ad63214b13a3a"
+        "blob": "2dd9e7c98d9cc9bac30d5763d560bd3b999eddee"
       },
-      "severity": "WARN"
+      "severity": "INFO"
     },
     {
       "path": "skills/translate/SKILL.md",
@@ -4888,9 +4810,9 @@
       "verdict": "SYNC_TEMPLATE_ADVANCE",
       "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "71622a1720ad4d4fb700146e1d5388eb5e1f6d22a0636e978be4e1f6105a2b6f",
+        "hash": "9e2267029167534de02a4f4df43dd46e191b65d25bfb68c523c44f08e7c9025f",
         "templateVersion": "0.37.0",
-        "blob": "1b476fe3bec3da81bb3c3cb3b93f800db5bed761"
+        "blob": "034fa92ae3606feb6fbdb5e97d8fb1b6a7a1ac85"
       },
       "severity": "INFO"
     },
@@ -5029,9 +4951,9 @@
       "verdict": "SYNC_TEMPLATE_ADVANCE",
       "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "769f7719beaf91e01dc9bb19db91eff244dcb10d0dafa4c534953c37b56d7d9f",
+        "hash": "73d00bd2c78d561c61cdd7cce6cc2fda83cb08aff2cf3b9ca4312f78b1b4ce4a",
         "templateVersion": "0.37.0",
-        "blob": "bb7232723be29fadb3296ad0ca636538322a12ca"
+        "blob": "b357b95e4fdf25252de52f02f022e0a28f066563"
       },
       "severity": "INFO"
     },
@@ -5151,14 +5073,14 @@
       "path": "skills/sync/SKILL.md",
       "policy": "SYNC",
       "pass": "VARIANT SKILLS",
-      "verdict": "DRIFT_PRESERVE",
-      "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
+      "verdict": "SYNC_TEMPLATE_ADVANCE",
+      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "203139cb4c548a6118a4a079d3a67185e9bf303c1f99400565cb5d339ae09659",
+        "hash": "f225030ceb5497c52983592c265610410e6beaabd9cc28a95859e9ab1b913c80",
         "templateVersion": "0.37.0",
-        "blob": "d13a8a96eb1fe429f28629d5a5975125ba1c6430"
+        "blob": "113cc3976d92d80ba0220950f860eb1bd502c7b6"
       },
-      "severity": "WARN"
+      "severity": "INFO"
     },
     {
       "path": "skills/painting-coating-fire-toxic-planner/SKILL.md",
@@ -5167,9 +5089,9 @@
       "verdict": "SYNC_TEMPLATE_ADVANCE",
       "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
       "baseline": {
-        "hash": "115e22eff9c1136065f9410934485a18cc5ab4380f18e3dc0ee3adda6940493b",
+        "hash": "4ef41478ceb46e2a941c9130f29debf57cdf4c7c4440d661f740d6b30db2b0e9",
         "templateVersion": "0.37.0",
-        "blob": "2b548a61ffc59598de993561f99bb4c4a94db962"
+        "blob": "eb06910ef5d8531e9f54fc9ee42e1caaafafe573"
       },
       "severity": "INFO"
     },
@@ -6674,5 +6596,5 @@
     }
   ],
   "templateDirty": false,
-  "engineVersion": "1.153.1"
+  "engineVersion": "1.153.2"
 }
