@@ -9,6 +9,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-29](2026-12-29.md) | chore(co-safety): upgrade template to 0.37.0 |
 | [2026-12-27](2026-12-27.md) | docs(skills): workspace sync (103 files) |
 | [2026-12-23](2026-12-23.md) | docs(skills): workspace sync (30 files) |
 | [2026-12-22](2026-12-22.md) | chore: upgrade template to 0.35.1 (scaffold invariants) |

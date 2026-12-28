@@ -1,33 +1,52 @@
 {
   "schemaVersion": 3,
-  "timestamp": "2026-12-27T01:43:23.395Z",
+  "timestamp": "2026-12-28T18:21:09.578Z",
   "project": "co-safety",
   "templateVersion": "0.37.0",
-  "templateSha": "87f3d0718b605a57c80aecc5d1f2f58995269303",
-  "baseSha": "2b2d1b50d17cba9ccc9d52143cedb0a449879742",
+  "templateSha": "64ea2420466e2ec043b154516bd16a58423defbd",
+  "baseSha": "a45152f0fadf27f27e3cb51e68d403fb60c0d990",
   "files": [
-    ".agents/skills/project-review/SKILL.md",
-    ".agents/skills/skill-lifecycle-manager/SKILL.md",
-    ".agents/skills/sync/SKILL.md",
-    ".claude/skills/project-review/SKILL.md",
-    ".claude/skills/skill-lifecycle-manager/SKILL.md",
-    ".claude/skills/sync/SKILL.md",
-    ".codex/skills/project-review/SKILL.md",
-    ".codex/skills/skill-lifecycle-manager/SKILL.md",
-    ".codex/skills/sync/SKILL.md",
-    ".gemini/skills/project-review/SKILL.md",
-    ".gemini/skills/skill-lifecycle-manager/SKILL.md",
-    ".gemini/skills/sync/SKILL.md",
-    ".hermes/skills/project-review/SKILL.md",
-    ".hermes/skills/skill-lifecycle-manager/SKILL.md",
-    ".hermes/skills/sync/SKILL.md",
-    "skills/SKILLS.md",
-    "skills/project-review/SKILL.md",
-    "skills/skill-lifecycle-manager/SKILL.md",
-    "skills/sync/SKILL.md",
-    "template-version.txt"
+    ".claude/settings.json",
+    ".gemini/settings.json",
+    ".github/gitleaks-full.toml",
+    ".trail/hook.cjs",
+    "CODEX.md",
+    "GEMINI.md",
+    "HERMES.md",
+    "docs/context.md",
+    "docs/workspace-schema.json",
+    "scripts/SCRIPTS.md",
+    "scripts/hooks/delete-guard.ts",
+    "scripts/hooks/gateguard-fact-force.ts",
+    "scripts/hooks/pm-dispatch-gate.ts",
+    "scripts/hooks/post-write-lifecycle-check.ts",
+    "scripts/lib/hook-dedupe.ts",
+    "scripts/lib/trail-block-parity.ts",
+    "scripts/lib/upgrade-policy.ts",
+    "scripts/validate-templates.ts",
+    "skills/coke-oven-pah-heat-stress-planner/SKILL.md",
+    "skills/evidence-collection-hot-work-permit/SKILL.md",
+    "skills/painting-coating-fire-toxic-planner/SKILL.md",
+    "skills/rolling-stock-maintenance-loto-planner/SKILL.md",
+    "template-version.txt",
+    ".agents/hooks.json"
   ],
   "baselines": {
+    ".agents/hooks.json": {
+      "hash": "f6825898dd49a9851d5be307a5981c4967cffc79bbd5d60835fe84afc116a351",
+      "templateVersion": "0.37.0",
+      "blob": "904a0dc579b74892f295881e2e6b07727a54ab15"
+    },
+    ".claude/settings.json": {
+      "hash": "b666b52c9338289c1ddabe81c927c85d6151470dfcf2f616319d90d1d5e28fa6",
+      "templateVersion": "0.37.0",
+      "blob": "6e2cf97948517e167034d842ba3f2ba8554cf44a"
+    },
+    ".gemini/settings.json": {
+      "hash": "a988c8aa913a47de8d305d0da80b97208449dc7de652955cf9686aec966ea03e",
+      "templateVersion": "0.37.0",
+      "blob": "b7efa18297445d0b5aca4e0e815fde272e32e90e"
+    },
     ".githooks/commit-msg": {
       "hash": "6375ca75a1fa6cf1547835b64f2b36c549b4faf4aa4aab0fccc4e88e06451f54",
       "templateVersion": "0.37.0",
@@ -54,14 +73,19 @@
       "blob": "33e6efac6aef611705b461350bf07d2713d0609e"
     },
     ".github/gitleaks-full.toml": {
-      "hash": "973cd001b213387308272783fc656017e4f464101e2349794884a034126ad025",
+      "hash": "81509c22dedae3a37df00f867a64bb06efbcac249e8c35a56e0cdfa65b6e6d69",
       "templateVersion": "0.37.0",
-      "blob": "c2b044a4a98f6cb6d8ec85c0fb02bdaf40ce069c"
+      "blob": "74adcc2b0f6e71d23ba6ade53830501d8c540201"
     },
     ".gitignore": {
       "hash": "74d184ce4bed729a00c226b3bccaf2dc9805b258657ad120dbb70d191da2cf03",
       "templateVersion": "0.37.0",
       "blob": "0c6b5f30d6424efb0524998b19c9795e91410f73"
+    },
+    ".trail/hook.cjs": {
+      "hash": "2d78625a6640e25eecd712a04d98132f7a7727a69868d8387dd43ee6ffb36eab",
+      "templateVersion": "0.37.0",
+      "blob": "6c2f6949862a8194d7173ad97596ad088889ce25"
     },
     "AGENTS.md": {
       "hash": "4ed369513716e8625acf912210e2c8d1ec05c9153fbfde6e4626ed5316b74f08",
@@ -74,19 +98,19 @@
       "blob": "6ebe451ee59bf61164b59246fa5b0bcc1bff8cf6"
     },
     "CODEX.md": {
-      "hash": "0feb16022a6e0b05971523f29d27e1f35b593fcef56993ff0732325d9134d871",
+      "hash": "85e8a6efc882ef4da64e5e9c4eaec2eea0844c337608407b3c91f2ecc599f5f0",
       "templateVersion": "0.37.0",
-      "blob": "96e09cb56ebb632fe05bca1fcf528938d69e0b00"
+      "blob": "bef892125d81e3599bfb93395cc500c45c842ca3"
     },
     "GEMINI.md": {
-      "hash": "4815ef06887b883bc4b20bc8f127367b5f15f78164c64cbf191d09624b99d281",
+      "hash": "e577f5bfe0d5de6f7b4d942fdb2c3be3af8407c4d4458805c8eee3a1e09f7a5a",
       "templateVersion": "0.37.0",
-      "blob": "e59515cb9e72bf537e9a3e2ed4d70f70459ed152"
+      "blob": "9cbc19cc8821011c98770fa680251e7292c2a185"
     },
     "HERMES.md": {
-      "hash": "1e6ac0667423eeb8f2cf3cf5b8cbbc3d0bb4634b8aed3d92a44b312775b9588f",
+      "hash": "c6507ff23bfd2d1accee00a1db15a754335bcf76541862a2dbe77ba0871a4652",
       "templateVersion": "0.37.0",
-      "blob": "5015cc14e5888e210549d4afdd1ec32cb729b289"
+      "blob": "113111d0b0a75586b69efabe84fa07a9a88a7566"
     },
     "agents/pm.md": {
       "hash": "0ecf5616020fac6a1fb88cb121603d88861a5440c0eb13cc24c72f1f67448f64",
@@ -98,6 +122,11 @@
       "templateVersion": "0.37.0",
       "blob": "1a5f631bf52af452c6d07036a0dc8eff690e2df6"
     },
+    "docs/context.md": {
+      "hash": "fa681943365ab161a4fac6559ede354a4886a4a7c6858c7561d47a6b442e76fc",
+      "templateVersion": "0.37.0",
+      "blob": "e84d6cb1a584a670d18ccf39f7be2c74588df3a8"
+    },
     "docs/phase-definitions.md": {
       "hash": "cee7378bbbe3dc5a1964e0a5b5a1d681f49048b92bcb71fd9cea001d00310235",
       "templateVersion": "0.37.0",
@@ -108,30 +137,75 @@
       "templateVersion": "0.37.0",
       "blob": "9faba3c5bb16197509b7b11ea72ae249c7405a85"
     },
-    "skills/coke-oven-pah-heat-stress-planner/SKILL.md": {
-      "hash": "e3dec7735fe3725bae44c6c37e8b4589fc0844ba45e4341ba490c4d275bf229a",
+    "docs/workspace-schema.json": {
+      "hash": "25d980fac450cc3a32e721dc6c66df326226a0d25e3b4f713046e1a9c454f7d8",
       "templateVersion": "0.37.0",
-      "blob": "e416bfa618156093eb1fafc763cdaf9d17227963"
+      "blob": "4c9a31e9bde6614cc9dd81dc1688d86380eae634"
+    },
+    "scripts/hooks/delete-guard.ts": {
+      "hash": "592c79dad879367f229f81bb030d10c080339cce083add349e905353f4726a13",
+      "templateVersion": "0.37.0",
+      "blob": "92f921e7c56c19f937b82e07889f901cbf95eded"
+    },
+    "scripts/hooks/gateguard-fact-force.ts": {
+      "hash": "24a4e7169ce6d8fdbeeef5aa7282e810bd36ea34a473e0f063a8d3dc95f67c17",
+      "templateVersion": "0.37.0",
+      "blob": "eb99fd9dd615205ab9b886679ede3e75b1622863"
+    },
+    "scripts/hooks/pm-dispatch-gate.ts": {
+      "hash": "1585db3bf96bd07c82a96e578712b781f39a731c5408ee9ee46398efefd7e7fa",
+      "templateVersion": "0.37.0",
+      "blob": "3339ff0313dbb01f164e7ab3cb72cbb0509a0677"
+    },
+    "scripts/hooks/post-write-lifecycle-check.ts": {
+      "hash": "08d65b28eebc477b0894558bd3d9bbb1d225da8d5d75e094eca9aba372a1fe17",
+      "templateVersion": "0.37.0",
+      "blob": "d631257dd428acece70b5dcae89d6abc67fb0e4f"
+    },
+    "scripts/lib/hook-dedupe.ts": {
+      "hash": "c3b8765355ff584c38645f6307d760c4c19cf8fee5c9882e20fc359a162dee4b",
+      "templateVersion": "0.37.0",
+      "blob": "11343144a9237d532910f861613c6dd48622313f"
+    },
+    "scripts/lib/trail-block-parity.ts": {
+      "hash": "aab3c39ab6d3e33e7dcb7c925ba01a9c4193ef8bca271861f4b5f35b3a5a1f7e",
+      "templateVersion": "0.37.0",
+      "blob": "db4b3cab49ce59dbc3cfc5ad876dfbd5b4ae518d"
+    },
+    "scripts/lib/upgrade-policy.ts": {
+      "hash": "1a1d2f48b727283cfaaf58026fdd2db8110a1bdbd1aa25f1cb7acd5415bec672",
+      "templateVersion": "0.37.0",
+      "blob": "373f11b69ad8d001f2d6c9899415874ddbe06aa5"
+    },
+    "scripts/validate-templates.ts": {
+      "hash": "554534fe1e538b18c6ff8dda0e4419839d0377ff9f61740834c024ea0deb46f9",
+      "templateVersion": "0.37.0",
+      "blob": "13fe964a4127debfccfedd7cb7c57de7922b2864"
+    },
+    "skills/coke-oven-pah-heat-stress-planner/SKILL.md": {
+      "hash": "8c9ce57fd9fbf6cf349dbf0c774371826e93550dc54f8ad143952c2602520764",
+      "templateVersion": "0.37.0",
+      "blob": "45c488781ef36b5874a51109dbf4f732f81a1bcc"
     },
     "skills/evidence-collection-hot-work-permit/SKILL.md": {
-      "hash": "73d00bd2c78d561c61cdd7cce6cc2fda83cb08aff2cf3b9ca4312f78b1b4ce4a",
+      "hash": "856852331be899bb79bb729d71ad6acd32bd6b7cbde6cfabc5fdba1fc4948d62",
       "templateVersion": "0.37.0",
-      "blob": "b357b95e4fdf25252de52f02f022e0a28f066563"
+      "blob": "f94af393f03f55057784a03cc1a4a26ed15ac356"
     },
     "skills/painting-coating-fire-toxic-planner/SKILL.md": {
-      "hash": "4ef41478ceb46e2a941c9130f29debf57cdf4c7c4440d661f740d6b30db2b0e9",
+      "hash": "bb1f056d0c76fd9e45af6a36cac41bc863f89fcd4538018c890336af2d1a50fe",
       "templateVersion": "0.37.0",
-      "blob": "eb06910ef5d8531e9f54fc9ee42e1caaafafe573"
+      "blob": "39bbdd78eeff92f52d6113c007d55eca74520b4e"
+    },
+    "skills/rolling-stock-maintenance-loto-planner/SKILL.md": {
+      "hash": "63d168b3a48fe04fbb94d6fead891619bddb4a07962ca9557b6b4bc6933b3a03",
+      "templateVersion": "0.37.0",
+      "blob": "f174da2395ffb54cbbcce02010543f98d37f491e"
     },
     "skills/project-review/SKILL.md": {
       "hash": "29d3fa70b6f076c7a019a05eaeb7f1c4817e998c537994c9d0e24d0c9a5b9d6b",
       "templateVersion": "0.37.0",
       "blob": "a41a5e5222dc6c435e3007aa988ad63214b13a3a"
-    },
-    "skills/rolling-stock-maintenance-loto-planner/SKILL.md": {
-      "hash": "9e2267029167534de02a4f4df43dd46e191b65d25bfb68c523c44f08e7c9025f",
-      "templateVersion": "0.37.0",
-      "blob": "034fa92ae3606feb6fbdb5e97d8fb1b6a7a1ac85"
     },
     "skills/skill-lifecycle-manager/SKILL.md": {
       "hash": "e09d0fdfd006a7ab0a140a2904a4592d498f6e280217454eb7e063f056487d58",
@@ -147,11 +221,6 @@
       "hash": "26a77b75d31cbbf92bffb955249ab473273248cd17bbfc7d0f2734ccb19d33c7",
       "templateVersion": "0.37.0",
       "blob": "636ef8a546be814d9f8e8ddc91471a04fb1b18ad"
-    },
-    ".gemini/settings.json": {
-      "hash": "931f5bcb802a31228ace17076007da1218bec54657cd8e0ed4ee8c57026e5923",
-      "templateVersion": "0.37.0",
-      "blob": "1608e2b97106eb9320ad13fba3ecf06cc5991496"
     },
     "docs/README.template.md": {
       "hash": "49b7b01d693c9eaa9036970e6e7543bb4062379b3e677a02a86b197653ca53fb",
@@ -213,11 +282,6 @@
       "templateVersion": "0.37.0",
       "blob": "76a8991eb9f5b401045a8020670f598c219135cf"
     },
-    "docs/context.md": {
-      "hash": "e337c856e19bc9b12964eb2b04ab229c248ad5cd39de20c766d88851048b44d1",
-      "templateVersion": "0.37.0",
-      "blob": "1cb4a3b8193f551b76caca0b9d7c2abea5bee9cb"
-    },
     "docs/lifecycle/skills/org-readiness-assessment.md": {
       "hash": "8bcf8b93f117a53fbeba862e3d527d16fda87aec87b93c8a232cd2e025ac1af2",
       "templateVersion": "0.37.0",
@@ -273,11 +337,6 @@
       "templateVersion": "0.37.0",
       "blob": "b8307fb116476d43c3f3f2eff9eeb918f715f2e8"
     },
-    "scripts/hooks/gateguard-fact-force.ts": {
-      "hash": "052b678f8dbc6fe7a02a0c5bd4bbb9444a8854f30eada480ce001206c1bd8245",
-      "templateVersion": "0.37.0",
-      "blob": "531702b4ae88a69125d0fe603df7b20082ae5592"
-    },
     "scripts/hooks/pre-push.ts": {
       "hash": "4bd67d89adecfc76b815ca97b869b10c81363c65a45cfe4fc06f049a31a79003",
       "templateVersion": "0.37.0",
@@ -313,11 +372,6 @@
       "templateVersion": "0.37.0",
       "blob": "f294947665f86b756d72f8900ac782d120c7ee2a"
     },
-    "scripts/lib/upgrade-policy.ts": {
-      "hash": "b2937843b69fadcf448978dafb61697df6f798f7d1472fb8a4ffc3f27d0df1a5",
-      "templateVersion": "0.37.0",
-      "blob": "b8ccb8bfaa7b7130f55d8a00998e9453d1a977a9"
-    },
     "scripts/lib/variant-delivery.ts": {
       "hash": "95f9ccbdb83e61375bb5d505b7f8b05ae2e5da88ce13a5da6afab05e482fe453",
       "templateVersion": "0.37.0",
@@ -347,11 +401,6 @@
       "hash": "56ee74e140d29ce882a038e9f4a82a25659acb2eb33a0117e900d6ba52cd8ef4",
       "templateVersion": "0.37.0",
       "blob": "d31962bd5fb51688479531ee1e20aa32792c6dae"
-    },
-    "scripts/validate-templates.ts": {
-      "hash": "2a2fba44afe839369f1f7ca045aa354bfbb09df58ba60e78ce858c4adaf3f409",
-      "templateVersion": "0.37.0",
-      "blob": "77edb633e0fa33cebab0f83a81fe79e379c03b17"
     },
     "scripts/validate-variant-readiness.ts": {
       "hash": "869d2740c34cffb6544f03a69c01b7b96e12e00144a675171bba38f8f07bd04d",
@@ -388,11 +437,6 @@
       "templateVersion": "0.35.1",
       "blob": "81fa65f302a9a09147cf1e76db6c3486892e0542"
     },
-    "docs/workspace-schema.json": {
-      "hash": "09df6a0edc9b1d6dde06e66556bda5941fdb9d4773d021f045a5b9ae84bbb245",
-      "templateVersion": "0.35.1",
-      "blob": "aff0c050e412d28266f9d231bcc3e27f0ff10077"
-    },
     "scripts/dev-sync.ts": {
       "hash": "e51e64807ca1ceeb7b8472eaf58a01f9249a3c15d585e6f241833d38d01a8e16",
       "templateVersion": "0.35.1",
@@ -407,11 +451,6 @@
       "hash": "c0b2156914539a66dde882740eae3c79f1730ce1d856428864b4b80ef9b0c801",
       "templateVersion": "0.35.1",
       "blob": "6557adaf7f79e7a70a2a1ba3d797cd8fe7c2d15d"
-    },
-    ".claude/settings.json": {
-      "hash": "eddf6db691ab640b353c4b1bb75985f4770a8a6ff72c9d0608132a3f9d1bd2cb",
-      "templateVersion": "0.35.1",
-      "blob": "8cf74953a64f3b29b41b0e59c112aa07327190dd"
     },
     "docs/ai-governance/assessment.json": {
       "hash": "136f596ebf6027f7c059c8fe9af8f7710c3b800aa9e637fc35e1479efdfc1e2f",
@@ -953,16 +992,6 @@
       "templateVersion": "0.32.2",
       "blob": "151a45e55d5ecc7160d648d156858bcd41ad2715"
     },
-    "scripts/hooks/delete-guard.ts": {
-      "hash": "052c86ca8878c9c53c6b88faf1bcc8843d9f1b82057f1ae32de9cecae579e0dc",
-      "templateVersion": "0.32.2",
-      "blob": "738d070993fcda9277bcb858b1dcc7a584c65bf5"
-    },
-    "scripts/hooks/pm-dispatch-gate.ts": {
-      "hash": "4a9669b20f84ea83901b5220241607fa25b84f8417e0d9b8b30d18fb9b695889",
-      "templateVersion": "0.32.2",
-      "blob": "3d607a640569f0097b85a93e962a90075d3f1716"
-    },
     "scripts/lib/skills-used.ts": {
       "hash": "39520e5867682e6a1216a056f862e964227d02c9018a03a7f0da3f32b5526871",
       "templateVersion": "0.32.2",
@@ -1027,11 +1056,6 @@
       "hash": "72ef6fbedf1261f597756ecea1ad5e58c52fb6d584680272219bafbc147c57b7",
       "templateVersion": "0.32.2",
       "blob": "0eb484ee0c086aed69ed1a820d5e1d375635334e"
-    },
-    "scripts/hooks/post-write-lifecycle-check.ts": {
-      "hash": "612af440a2fbf0deb21497c4e51645d3f5cbde99c8cc4c5c6e049b3acbe926d9",
-      "templateVersion": "0.32.2",
-      "blob": "d839b188872cf8eadb83fb206701abcff5f42cf3"
     },
     "scripts/hooks/pre-commit.ts": {
       "hash": "8af9c4b03780e6a44ae84b07172b4b76a9cc5769cd0b1cc188ed82a4b73f2d89",
@@ -1304,11 +1328,6 @@
       "hash": "0bc4f52ab132de3cbec4c6faad17ff36956d15ef7dffb1f2322fe3a1d4af2e40",
       "templateVersion": "0.30.0",
       "blob": "0f81bc15d39f952bf7968ca7ac0e4b61f8b0de71"
-    },
-    "scripts/lib/hook-dedupe.ts": {
-      "hash": "7ddd04198a167c913dcd287bd65c6d50ba75ca6f079923ff3c869ffa2fc75d60",
-      "templateVersion": "0.30.0",
-      "blob": "1d6e5bae2d7ec4b96ad455142fd151bef82de767"
     },
     "scripts/validate-raci.ts": {
       "hash": "d6c1f86190e5b07e8a24e59c4ffe9c3aa7a93fec93fe08b01db4cd365e9e3606",
@@ -2115,11 +2134,6 @@
       "templateVersion": "0.30.0",
       "blob": "858779936dc5a086f5969ade65891601552c58f6"
     },
-    "scripts/lib/trail-block-parity.ts": {
-      "hash": "f8404f8b6817340b4bd754e5f057aa6eba471065ef4a958f8fa85bf7f507c1a3",
-      "templateVersion": "0.30.0",
-      "blob": "b739ed9fa737717d48b59ba0ea3e833d5ffd5c89"
-    },
     "scripts/lib/workspace-hygiene.ts": {
       "hash": "078939702307cf55476e61229e2d0f22d73503e17ceeae9af0fbcf5498d847ff",
       "templateVersion": "0.30.0",
@@ -2360,10 +2374,6 @@
     },
     ".trail/README.md": {
       "hash": "771c7c79b1a3829fa9c9bd74b4eca69d9cfb73430fb43b5e8dfd72661d414258",
-      "templateVersion": "0.29.0"
-    },
-    ".trail/hook.cjs": {
-      "hash": "21f9c887f80c0a4d21bc75fe7a257a48f19f563956f92fe4d2cdefbfed788147",
       "templateVersion": "0.29.0"
     },
     "PROMOTION_CHECKLIST.md": {
@@ -3023,7 +3033,7 @@
       "policy": "LOCAL_PATCH",
       "pass": "LOCAL_PATCH_COVERAGE",
       "verdict": "LOCAL_PATCH_COVERAGE",
-      "detail": "7 of 8 project-authored block(s) (26 of 27 line(s)) carry no LOCAL-PATCH marker — register each intentional divergence with LOCAL-PATCH(upstream-request: <id|pending>) or port it template-side (sync-overwrite-policy §6); report-only, never blocks",
+      "detail": "8 of 9 project-authored block(s) (27 of 28 line(s)) carry no LOCAL-PATCH marker — register each intentional divergence with LOCAL-PATCH(upstream-request: <id|pending>) or port it template-side (sync-overwrite-policy §6); report-only, never blocks",
       "severity": "WARN"
     },
     {
@@ -3287,7 +3297,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (36 line(s)) absent from the project copy after '### Legal Disclaimer' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (53 line(s)) absent from the project copy after '### Legal Disclaimer' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3303,7 +3313,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "REGION_IN_SYNC",
-      "detail": "126 of 176 out-of-zone lines byte-equal — in-sync regions carry no write channel; 29 divergent block(s) below",
+      "detail": "115 of 176 out-of-zone lines byte-equal — in-sync regions carry no write channel; 35 divergent block(s) below",
       "severity": "INFO"
     },
     {
@@ -3326,8 +3336,24 @@
       "path": "GEMINI.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (1 line(s)) after '## Role Declaration' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (8 line(s)) absent from the project copy after '## Role Declaration' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (2 line(s)) absent from the project copy after '## Role Declaration' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_AHEAD_REGION",
+      "detail": "template line-block (7 line(s)) absent from the project copy after '### 1. Active Antigravity Tool Suite Mapping & Safeguards' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3335,7 +3361,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "EVOLVED_REGION",
-      "detail": "project-authored line-block (1 line(s)) after '### 1. Active Antigravity Tool Suite Mapping & Safeguards' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
+      "detail": "project-authored line-block (4 line(s)) after '### 1. Active Antigravity Tool Suite Mapping & Safeguards' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
       "severity": "WARN"
     },
     {
@@ -3343,7 +3369,15 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (1 line(s)) absent from the project copy after '#### ⚠️ Surgical Multi-Replace Offset Safeguard' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (4 line(s)) absent from the project copy after '### 1. Active Antigravity Tool Suite Mapping & Safeguards' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (5 line(s)) after '### 1. Active Antigravity Tool Suite Mapping & Safeguards' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
       "severity": "WARN"
     },
     {
@@ -3351,7 +3385,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (3 line(s)) absent from the project copy after '#### ⚠️ Grep Search 50-Match Cap Safeguard' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (6 line(s)) absent from the project copy after '#### ⚠️ Windows Terminal & Code Page Safeguard' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3398,8 +3432,16 @@
       "path": "GEMINI.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (1 line(s)) after '#### Invoke Subagent (`invoke_subagent`)' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (1 line(s)) absent from the project copy after '#### Invoke Subagent (`invoke_subagent`)' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (2 line(s)) absent from the project copy after '#### Invoke Subagent (`invoke_subagent`)' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3440,6 +3482,22 @@
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
       "detail": "template line-block (19 line(s)) absent from the project copy after '## Agent Teams vs. Antigravity Agent Manager' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (1 line(s)) after '### Antigravity Parallel Agent Workflow' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
+      "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_AHEAD_REGION",
+      "detail": "template line-block (1 line(s)) absent from the project copy after '### GEMINI.md Equivalent Settings' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3535,8 +3593,24 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (37 line(s)) absent from the project copy after '### Legal Disclaimer' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (54 line(s)) absent from the project copy after '### Legal Disclaimer' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-GEMINI — project block diverged from the template and was restamped (19 line(s) → 19 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-GEMINI — project block diverged from the template and was restamped (11 line(s) → 11 line(s))",
+      "severity": "INFO"
     },
     {
       "path": "GEMINI.md",
@@ -3551,7 +3625,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "REGION_IN_SYNC",
-      "detail": "31 of 58 out-of-zone lines byte-equal — in-sync regions carry no write channel; 12 divergent block(s) below",
+      "detail": "30 of 58 out-of-zone lines byte-equal — in-sync regions carry no write channel; 15 divergent block(s) below",
       "severity": "INFO"
     },
     {
@@ -3568,6 +3642,22 @@
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
       "detail": "template line-block (2 line(s)) absent from the project copy after '# CODEX.md' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (1 line(s)) after '## Role Declaration' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
+      "severity": "WARN"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_AHEAD_REGION",
+      "detail": "template line-block (1 line(s)) absent from the project copy after '## Role Declaration' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3654,8 +3744,40 @@
       "path": "CODEX.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "TEMPLATE_AHEAD_REGION",
+      "detail": "template line-block (17 line(s)) absent from the project copy after '## Trail — repo context graph' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-CODEX — project block diverged from the template and was restamped (92 line(s) → 92 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "SKELETON_COLLISION",
+      "detail": "skeleton insert/replace skipped by guard — SKELETON REPLACE SKIPPED (project-edited section): codex-s2 in: CODEX.md — not an earlier template body; compare it with the template by hand",
+      "severity": "WARN"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
+      "severity": "INFO"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "TOOL_ERA_SWAP",
+      "pass": "MERGE",
+      "verdict": "ADOPT",
+      "detail": "tool-owned trail doc block refreshed to the template block (trail upgrade propagation)",
       "severity": "INFO"
     },
     {
@@ -3663,7 +3785,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "REGION_IN_SYNC",
-      "detail": "49 of 53 out-of-zone lines byte-equal — in-sync regions carry no write channel; 7 divergent block(s) below",
+      "detail": "49 of 53 out-of-zone lines byte-equal — in-sync regions carry no write channel; 8 divergent block(s) below",
       "severity": "INFO"
     },
     {
@@ -3711,7 +3833,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (1 line(s)) absent from the project copy after '## Hermes Platform Mechanics' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (2 line(s)) absent from the project copy after '## Hermes Platform Mechanics' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -3726,8 +3848,24 @@
       "path": "HERMES.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "TEMPLATE_AHEAD_REGION",
+      "detail": "template line-block (17 line(s)) absent from the project copy after '## Trail — repo context graph' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "HERMES.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
+      "severity": "INFO"
+    },
+    {
+      "path": "HERMES.md",
+      "policy": "TOOL_ERA_SWAP",
+      "pass": "MERGE",
+      "verdict": "ADOPT",
+      "detail": "tool-owned trail doc block refreshed to the template block (trail upgrade propagation)",
       "severity": "INFO"
     },
     {
@@ -4119,7 +4257,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "DOCS_MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
-      "detail": "template line-block (45 line(s)) absent from the project copy after '### Evidence Requirements' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "detail": "template line-block (62 line(s)) absent from the project copy after '### Evidence Requirements' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
       "severity": "WARN"
     },
     {
@@ -4165,6 +4303,110 @@
       "pass": "PRESERVE",
       "verdict": "SKIP",
       "detail": "preserve-listed — project-owned; only the marked disclaimer block is written (DISCLAIMER pass)",
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/hooks/delete-guard.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.2.1 → 1.3.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "052c86ca8878c9c53c6b88faf1bcc8843d9f1b82057f1ae32de9cecae579e0dc",
+        "templateVersion": "0.32.2",
+        "blob": "738d070993fcda9277bcb858b1dcc7a584c65bf5"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/hooks/gateguard-fact-force.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.3.5 → 1.6.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "052b678f8dbc6fe7a02a0c5bd4bbb9444a8854f30eada480ce001206c1bd8245",
+        "templateVersion": "0.37.0",
+        "blob": "531702b4ae88a69125d0fe603df7b20082ae5592"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/hooks/pm-dispatch-gate.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.3.1 → 1.4.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "4a9669b20f84ea83901b5220241607fa25b84f8417e0d9b8b30d18fb9b695889",
+        "templateVersion": "0.32.2",
+        "blob": "3d607a640569f0097b85a93e962a90075d3f1716"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/hooks/post-write-lifecycle-check.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.3.0 → 1.4.1 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "612af440a2fbf0deb21497c4e51645d3f5cbde99c8cc4c5c6e049b3acbe926d9",
+        "templateVersion": "0.32.2",
+        "blob": "d839b188872cf8eadb83fb206701abcff5f42cf3"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/lib/hook-dedupe.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.4.0 → 1.5.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "7ddd04198a167c913dcd287bd65c6d50ba75ca6f079923ff3c869ffa2fc75d60",
+        "templateVersion": "0.30.0",
+        "blob": "1d6e5bae2d7ec4b96ad455142fd151bef82de767"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/lib/trail-block-parity.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.1.0 → 1.2.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "f8404f8b6817340b4bd754e5f057aa6eba471065ef4a958f8fa85bf7f507c1a3",
+        "templateVersion": "0.30.0",
+        "blob": "b739ed9fa737717d48b59ba0ea3e833d5ffd5c89"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/lib/upgrade-policy.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.71.1 → 1.72.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "b2937843b69fadcf448978dafb61697df6f798f7d1472fb8a4ffc3f27d0df1a5",
+        "templateVersion": "0.37.0",
+        "blob": "b8ccb8bfaa7b7130f55d8a00998e9453d1a977a9"
+      },
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/validate-templates.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "ADOPT",
+      "detail": "1.103.0 → 1.104.0 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "2a2fba44afe839369f1f7ca045aa354bfbb09df58ba60e78ce858c4adaf3f409",
+        "templateVersion": "0.37.0",
+        "blob": "77edb633e0fa33cebab0f83a81fe79e379c03b17"
+      },
       "severity": "INFO"
     },
     {
@@ -4762,32 +5004,6 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/skill-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "VARIANT SKILLS",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "24ddd3a651d406cf4dc28009e5d9dfbb25d2e43f9f3aef451c2500190d9e64da",
-        "templateVersion": "0.37.0",
-        "blob": "61c0198f3490660e9526fe5aa7c33d4e0276765a"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/project-review/SKILL.md",
-      "policy": "SYNC",
-      "pass": "VARIANT SKILLS",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "8fe78e931ebc192ac6a4cf1a98947dbd69f9912b6a602348da43ae4d743064ce",
-        "templateVersion": "0.37.0",
-        "blob": "2dd9e7c98d9cc9bac30d5763d560bd3b999eddee"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "skills/translate/SKILL.md",
       "policy": "SYNC",
       "pass": "VARIANT SKILLS",
@@ -5070,19 +5286,6 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/sync/SKILL.md",
-      "policy": "SYNC",
-      "pass": "VARIANT SKILLS",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "f225030ceb5497c52983592c265610410e6beaabd9cc28a95859e9ab1b913c80",
-        "templateVersion": "0.37.0",
-        "blob": "113cc3976d92d80ba0220950f860eb1bd502c7b6"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "skills/painting-coating-fire-toxic-planner/SKILL.md",
       "policy": "SYNC",
       "pass": "VARIANT SKILLS",
@@ -5235,16 +5438,16 @@
       "path": ".gemini/settings.json",
       "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "JSON_IN_SYNC",
-      "detail": "in sync — deep merge is a no-op; 1 project-only entry preserved: mcpServers.kr_safety",
+      "verdict": "MERGE",
+      "detail": "settings deep-merged — project-only entries preserved: mcpServers.kr_safety, hooks.SessionStart[], hooks.SessionStart[], hooks.BeforeTool[], hooks.BeforeTool[], hooks.BeforeTool[], hooks.AfterTool[]",
       "severity": "INFO"
     },
     {
       "path": ".claude/settings.json",
       "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "JSON_IN_SYNC",
-      "detail": "in sync — deep merge is a no-op; 2 project-only entries preserved: permissions.allow[], mcpServers",
+      "verdict": "MERGE",
+      "detail": "settings deep-merged — project-only entries preserved: permissions.allow[], permissions.allow[], hooks.PreToolUse[], mcpServers",
       "severity": "INFO"
     },
     {
@@ -6042,11 +6245,32 @@
       "severity": "INFO"
     },
     {
+      "path": ".agents/hooks.json",
+      "policy": "SYNC",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "NEW",
+      "detail": "delivered — project copy absent",
+      "severity": "INFO"
+    },
+    {
       "path": ".agents/mcp.json",
       "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
       "verdict": "JSON_IN_SYNC",
       "detail": "in sync — deep merge is a no-op; no project-only entries",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/context.md",
+      "policy": "SYNC",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "ADOPT",
+      "detail": "v2.36 → v2.38 — version-gated delivery over the delivered baseline",
+      "baseline": {
+        "hash": "e337c856e19bc9b12964eb2b04ab229c248ad5cd39de20c766d88851048b44d1",
+        "templateVersion": "0.37.0",
+        "blob": "1cb4a3b8193f551b76caca0b9d7c2abea5bee9cb"
+      },
       "severity": "INFO"
     },
     {
@@ -6056,6 +6280,166 @@
       "verdict": "SEED_SKIP",
       "detail": "project workspace file exists — seed-only claim withheld (never overwritten, never pruned)",
       "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "MERGE",
+      "detail": "schema merge — landed: —; preserved: —; landed template deltas: 9; template changes withheld (project-wins): 10",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-price.skill_manifest.description — project \"Optional variant skill manifest: named skill groups with descriptions and keepInVariant/prune hints consumed by the va… (155 chars) vs template \"Variant skill manifest: the skills the variant declares as skill_manifest.variant_specific[] — the shape every templat… (186 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-price.skill_manifest.required_fields — project [\"name\",\"skills\"] vs template [\"variant_specific\"]",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-price.skill_manifest.notes — project \"skills entries carry {name, description}; keepInVariant lists template-shipped skill dirs preserved during promotion p… (126 chars) vs template \"variant_specific[] entries carry name (required) plus the per-entry fields the fleet actually uses: layer (root | work… (858 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.script_manifest.notes — project \"local maps script names to script_manifest entries; every declared path must exist and carry an @version header. provi… (522 chars) vs template \"local maps script names to script_manifest entries; every declared path must exist and carry an @version header. provi… (522 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.skill_manifest.description — project \"Optional variant skill manifest: named skill groups with descriptions and keepInVariant/prune hints consumed by the va… (155 chars) vs template \"Variant skill manifest: the skills the variant declares as skill_manifest.variant_specific[] — the shape every templat… (186 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.skill_manifest.required_fields — project [\"name\",\"skills\"] vs template [\"variant_specific\"]",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.skill_manifest.notes — project \"skills entries carry {name, description}; keepInVariant lists template-shipped skill dirs preserved during promotion p… (126 chars) vs template \"variant_specific[] entries carry name (required) plus the per-entry fields the fleet actually uses: layer (root | work… (858 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.gemini.agents.evidence — project \"subagents are defined at runtime via define_subagent/invoke_subagent (JSON config, not files); no .gemini/agents conve… (179 chars) vs template \"subagents are defined at runtime via define_subagent/invoke_agent (JSON config, not files); no .gemini/agents conventi… (176 chars)",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.gemini-cli.agents.evidence — project \"shares Gemini CLI runtime subagent mechanics (define_subagent/invoke_subagent); no file-based agent surface\" vs template \"shares Gemini CLI runtime subagent mechanics (define_subagent/invoke_agent); no file-based agent surface\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.antigravity.hooks.supported — project false vs template true",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.antigravity.hooks.evidence — project \"no hook-surface evidence in-tree (design 2026-10-28-platform-agent-mirror §3)\" vs template \".agents/hooks.json workspace hooks (PreToolUse/PostToolUse/SessionStart; folder trust required); .gemini/settings.json… (214 chars)",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.codex.agents.evidence — project \"no native subagent tool — each plan row is executed sequentially in-session (CODEX.md execution mechanics, explicit)\" vs template \"runtime multi-agent tool spawn_agent exists in codex-rs (rust-v0.180.0, feature-gated); no file-based agent-definition… (268 chars)",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.hermes.hooks.supported — project false vs template true",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.hermes.hooks.evidence — project \"no hook system; advisory enforcement only (ADR-0088, MCP-governance design)\" vs template \"user-config shell hooks in ~/.hermes/config.yaml (pre_tool_call/post_tool_call/pre_llm_call/on_session_start) with fir… (284 chars)",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.zcode.hooks.supported — project false vs template true",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): platform_surfaces.platforms.zcode.hooks.evidence — project \"no .zcode hook surface in-tree; harness settings live outside the repo\" vs template \"hooks block in <repo>/.zcode/config.json or ~/.zcode/cli/config.json (hooks.enabled: true) and plugin hooks/hooks.json… (285 chars)",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.version — project \"1.3.0\" vs template \"1.5.0\"",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.domains — project [\"co-develop\",\"co-design\",\"co-security\",\"co-abap\",\"co-architect\",\"co-consult\",\"co-deck\",\"co-game\",\"co-hr\",\"co-price\",\"c… (139 chars) vs template [\"co-develop\",\"co-design\",\"co-security\",\"co-abap\",\"co-architect\",\"co-consult\",\"co-deck\",\"co-game\",\"co-hr\",\"co-price\",\"c… (161 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.entries — project [{\"asset\":\"accessibility-audit\",\"domain\":\"co-design\",\"hub_variant\":\"co-design\",\"category\":\"hub-doctrine\",\"verticals\":[\"… (35312 chars) vs template [{\"asset\":\"accessibility-audit\",\"domain\":\"co-design\",\"hub_variant\":\"co-design\",\"category\":\"hub-doctrine\",\"verticals\":[\"… (39688 chars)",
+      "severity": "WARN"
     },
     {
       "path": "docs/lifecycle/agents/automation-engineer.md",
@@ -6443,10 +6827,10 @@
     },
     {
       "path": ".codex/hooks.json",
-      "policy": "ADD_IF_MISSING",
+      "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "SEED_SKIP",
-      "detail": "project copy exists — add-if-missing seed withheld (project-owned config)",
+      "verdict": "JSON_IN_SYNC",
+      "detail": "in sync — deep merge is a no-op; 2 project-only entries preserved: hooks.SessionStart[], hooks.UserPromptSubmit[]",
       "severity": "INFO"
     },
     {
@@ -6501,8 +6885,8 @@
       "path": ".trail/hook.cjs",
       "policy": "ADD_IF_MISSING",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "SEED_SKIP",
-      "detail": "project copy exists — add-if-missing seed withheld (project-owned config)",
+      "verdict": "ADOPT",
+      "detail": "tool-owned trail wiring refreshed to the template copy (trail upgrade propagation)",
       "severity": "INFO"
     },
     {
@@ -6596,5 +6980,5 @@
     }
   ],
   "templateDirty": false,
-  "engineVersion": "1.153.2"
+  "engineVersion": "1.153.3"
 }
