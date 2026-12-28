@@ -2,4 +2,4 @@ variant=co-safety
 version=0.37.0
 platform=all
 country=KR
-upgraded=2026-12-27T01:43:23.226Z
+upgraded=2026-12-28T18:21:09.443Z
